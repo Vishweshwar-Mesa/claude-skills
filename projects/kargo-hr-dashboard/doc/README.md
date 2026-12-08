@@ -62,20 +62,20 @@ Eight automated tests cover the rules that must never break: redaction, the deci
 
 > **Note** This was a course assignment, so the repo also holds the course's case data. The page here describes the build in my own words.
 
-## Source case on Mesa Nexus
+## Source case from Mesa
 
 Where this build started.
 
 This project answers a Mesa School of Business assignment: **Term 1 Case 02: the Hiring Backlog** (AI and its Application, 28 Sep 2026). A Series A logistics software company growing from 40 to 70 people has no HR function, so its founder is the hiring manager for every role. Two product roles have been open for eleven weeks: sixty applications, nineteen opened, no offers, and two strong candidates lost to slow replies. The problem is not volume but that every review starts from scratch. The task: build a tool that screens CVs against the role and the profile of past successful hires, and leaves the decision with the founder.
 
-| What Mesa provided on Nexus | Type |
+| What Mesa provided | Type |
 |---|---|
 | Problem statement (PDF, 3 pages) | Brief |
 | Components map (PNG): the blank map to fill in | Template |
 | Seed data: resumes, job descriptions, past hires (three link folders) | Data |
 | Session deck (PDF) | Slides |
 
-> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.
+> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students. This page describes them in my own words and shows what I built; the originals stay on Nexus.
 
 ## Code and how to reuse it
 

@@ -55,9 +55,18 @@ The repo has a test suite including the write-safety test, an eval folder, and a
 
 - [ ] The sign-in on the test build is open by design; real use needs proper auth.
 
-## Where this build came from
+## Source case from Mesa
 
-Built as the end-term assignment for the AI and its Applications course, for a seller of workforce software. The brief is not on the course page in Nexus, so this page describes only what was built.
+Where this build started.
+
+This project answers a Mesa School of Business assignment: **Final examination problem statement: B2B Account Signal Monitor** (AI and its Applications, 10 Oct 2026). A salesperson selling workforce management software in India manages ten accounts and loses on timing: outreach with no trigger is noise, and outreach two weeks after a trigger is too late. Triggers include headcount expansion, a new HR or operations head, workforce digitalisation statements, funding rounds and operational problems, scattered across news and posts. The system should watch accounts, tell him twice a week which are warm and why, let quiet accounts drop in priority, and email a Monday and Thursday Hot List with a one-line summary and a drafted outreach angle each. The key rule: it may write only signal-derived columns and must never overwrite his own notes, last-contact dates or commentary. Exam rules: live external data where possible, Gemini Flash for all AI tasks, deploy on Vercel with a GitHub repo and a components map.
+
+| What Mesa provided | Type |
+|---|---|
+| Problem statement booklet (PDF, emailed by the instructor) | Brief |
+| End-of-term build details (document) | Instructions |
+
+> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students. This page describes them in my own words and shows what I built; the originals stay on Nexus.
 
 ## Code and how to reuse it
 

@@ -59,19 +59,19 @@ The re-score was evaluated against 19 labelled test calls: 19 of 19 agreed with 
 - [ ] Finish verifying the live phone webhook end to end (a signature problem was fixed but not re-verified when the notes were last updated).
 - [ ] Lock the login to an allow-list before real use.
 
-## Source case on Mesa Nexus
+## Source case from Mesa
 
 Where this build started.
 
 This project answers a Mesa School of Business assignment: **Term 1 Case 03: Unanswered Enquiries** (AI and its Application, 7 Oct 2026). A design studio with 60 people and 14 designers gets enquiries by phone, WhatsApp and a web form, but its front desk covers only 10am to 7pm and a third of enquiries arrive outside those hours. The founder's own numbers showed an enquiry answered within an hour converts at about four times the rate of one answered the next day, and roughly half get no reply within 48 hours. When an enquiry does reach a designer it is a forwarded message with no context, so the first call is spent re-asking what the front desk already asked. The task: build an agent that answers, qualifies and hands over cleanly.
 
-| What Mesa provided on Nexus | Type |
+| What Mesa provided | Type |
 |---|---|
 | Problem statement (PDF, 2 pages): the studio, its numbers and the ask | Brief |
 | Seed data (external link folder) | Data |
 | Platform invite codes (spreadsheet) | Access |
 
-> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.
+> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students. This page describes them in my own words and shows what I built; the originals stay on Nexus.
 
 ## Code and how to reuse it
 

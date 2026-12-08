@@ -56,7 +56,7 @@ It was verified by hand during the build, and the repo's context file logs the b
 
 ## Where this build came from
 
-A personal build from my own idea, not a course case: two people who cannot agree what to watch.
+A starter build, not tied to a case brief I could find. It is kept here as a worked example: two people who cannot agree what to watch.
 
 ## Code and how to reuse it
 

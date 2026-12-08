@@ -53,18 +53,18 @@ The repo has unit tests plus demo and end-to-end checks, a synthetic 30-applican
 
 - [ ] Money terms in the onboarding demo are blank on purpose, because no real terms were given.
 
-## Source case on Mesa Nexus
+## Source case from Mesa
 
 Where this build started.
 
 This project answers a Mesa School of Business assignment: **AI x Ops Hackathon, Case 1** (Operations and Supply Chain, 26 Oct 2026). A team hackathon: submit a working MVP, a one-minute demo and an eight-slide deck, with the MVP kept live for judges to test with their own data.
 
-| What Mesa provided on Nexus | Type |
+| What Mesa provided | Type |
 |---|---|
 | Hackathon overview document | Brief |
 | Submission format: doc with demo, MVP and deck links | Instructions |
 
-> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.
+> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students. This page describes them in my own words and shows what I built; the originals stay on Nexus.
 
 ## Code and how to reuse it
 

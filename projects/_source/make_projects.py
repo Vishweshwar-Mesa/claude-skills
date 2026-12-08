@@ -68,10 +68,10 @@ def sec(i, title, dek, *blocks, nav=None):
 
 
 def case_sec(course, title, when, summary, items):
-    return sec("case", "Source case on Mesa Nexus", "Where this build started.",
+    return sec("case", "Source case from Mesa", "Where this build started.",
                P(f"This project answers a Mesa School of Business assignment: **{title}** ({course}, {when}). {summary}"),
-               table(["What Mesa provided on Nexus", "Type"], items),
-               callout("The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.", "Why the originals are not here"),
+               table(["What Mesa provided", "Type"], items),
+               callout("The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students. This page describes them in my own words and shows what I built; the originals stay on Nexus.", "Why the originals are not here"),
                nav="Source case")
 
 
@@ -304,7 +304,7 @@ mk("movie-match", "Movie-Match", "Movie Match",
        sec("tests", "Testing and what I learned", None,
            P("It was verified by hand during the build, and the repo's context file logs the bugs found and fixed. There is no automated test suite yet."),
            lst(("open", "Add tests for the matching logic and the round transitions."))),
-       origin_sec('A personal build from my own idea, not a course case: two people who cannot agree what to watch.'),
+       origin_sec('A starter build, not tied to a case brief I could find. It is kept here as a worked example: two people who cannot agree what to watch.'),
        repo_sec("Movie-Match", "`CLAUDE.md` holds the full flow, the design philosophy and the build notes."),
    ])
 
@@ -348,7 +348,7 @@ mk("account-signal-monitor", "account-signal-monitor", "Account Signal Monitor",
        sec("tests", "Testing and what I learned", None,
            P("The repo has a test suite including the write-safety test, an eval folder, and a documented checklist, decisions log, components map and demo script. The components map is kept as an image in the docs."),
            lst(("open", "The sign-in on the test build is open by design; real use needs proper auth."))),
-       origin_sec('Built as the end-term assignment for the AI and its Applications course, for a seller of workforce software. The brief is not on the course page in Nexus, so this page describes only what was built.'),
+       case_sec('AI and its Applications', 'Final examination problem statement: B2B Account Signal Monitor', '10 Oct 2026', 'A salesperson selling workforce management software in India manages ten accounts and loses on timing: outreach with no trigger is noise, and outreach two weeks after a trigger is too late. Triggers include headcount expansion, a new HR or operations head, workforce digitalisation statements, funding rounds and operational problems, scattered across news and posts. The system should watch accounts, tell him twice a week which are warm and why, let quiet accounts drop in priority, and email a Monday and Thursday Hot List with a one-line summary and a drafted outreach angle each. The key rule: it may write only signal-derived columns and must never overwrite his own notes, last-contact dates or commentary. Exam rules: live external data where possible, Gemini Flash for all AI tasks, deploy on Vercel with a GitHub repo and a components map.', [['Problem statement booklet (PDF, emailed by the instructor)', 'Brief'], ['End-of-term build details (document)', 'Instructions']]),
        repo_sec("account-signal-monitor", "Read `docs/PROJECT_CONTEXT.md` first, then `docs/DECISIONS.md` and `docs/BUILD_CHECKLIST.md`."),
    ])
 
@@ -393,7 +393,7 @@ mk("glowleaf-creator-outreach", "glowleaf-creator-outreach", "Creator Outreach",
              "A 54-second demo video and a full set of docs (architecture, guardrails, runbook, API, cost, testing) sit in the repo."),
            lst(("done", "Guardrail table verified against tests and evals."),
                ("open", "More real reply wording to widen the labeller's examples."))),
-       origin_sec('Built for a Mesa mid-term build assignment graded out of 100 marks: a working public link, case tests, expected outputs, exception handling, a demo video, a GitHub repo and a matching deployment. The case brief is not on Nexus, so this page describes only what was built.'),
+       case_sec('AI with Mihirr Sose', 'Term 2 Mid-term Build: Glowleaf Skincare', '28 Nov 2026', "A Mumbai skincare brand runs about four influencer campaigns a month, each needing 12 to 15 micro-creators. The brand manager emails every creator herself and negotiates fees one by one, so locking a campaign takes about nine days and roughly one deal in four closes above the approved rate. The owner wants deals closed in a day. The manager uploads a roster workbook (creators with standard and maximum fees, plus the campaign invitations) and hears back once. Rules: offer the standard fee, agree up to a creator's approved maximum, never beyond it; treat unclear replies as a no after one clarification; send one reminder; respect opt-outs; escalate anything the brief does not cover, such as exclusivity or content reuse. Output is one email per escalation and a single summary with one line per invitation. An incomplete file means nothing is sent.", [['Problem statement (PDF), one per section', 'Brief'], ['Input template (spreadsheet)', 'Template'], ['Evaluation rubrics (document)', 'Rubric'], ['Submission form', 'Form']]),
        repo_sec("glowleaf-creator-outreach", "The README has the API table and quick start that needs no keys."),
    ])
 

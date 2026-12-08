@@ -48,3 +48,8 @@
 - What: "Where this build came from" on Phlatbot (AI course MRS assessment), Movie Match (personal build), Account Signal Monitor (end-term assignment) and Creator Outreach (mid-term build). No briefs published; none exist on Nexus for these.
 - Why: owner wants only his briefs summaries and his solutions, labelled honestly.
 - How: `origin_sec` helper in projects/_source/make_projects.py, regenerated and re-published.
+
+## 2026-12-08 - Briefs found for Creator Outreach and Signal Monitor
+- What: Source-case sections with own-words briefs for Creator Outreach (Term 2 mid-term build, from the Drive folder linked in a Nexus announcement) and Account Signal Monitor (final examination problem statement, emailed 10 Oct). Movie Match note corrected to "starter build". Phlatbot brief (AI MRS build) not found in Nexus, Gmail or Drive; origin note kept. Section renamed "Source case from Mesa".
+- Why: owner said the briefs sit in announcements and emails; searched Nexus notifications and announcements, Gmail and Drive.
+- How: read the PDFs, updated projects/_source/make_projects.py, regenerated and re-published. Originals not republished.

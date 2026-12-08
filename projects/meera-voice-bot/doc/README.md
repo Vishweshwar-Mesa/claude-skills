@@ -54,20 +54,20 @@ It was checked by hand against real notes while building. The repo has no automa
 - [ ] Add tests for the junk filter and the scoring threshold.
 - [ ] Log rejected notes so the threshold can be tuned from real data.
 
-## Source case on Mesa Nexus
+## Source case from Mesa
 
 Where this build started.
 
 This project answers a Mesa School of Business assignment: **Term 1 Case 01: the Content Backlog** (AI and its Application, 22 Sep 2026). The founder of a skincare brand has a strong, science-led voice and a LinkedIn post that drove 340 profile visits in two days, but has not posted in eleven weeks. She drops two or three notes a week into a Telegram channel (about sixty captured fragments in eight months, none became posts) and has forty abandoned drafts; a hired writer did not fix it. She wants to keep the Telegram habit and have a system pick the notes worth developing, draft a post that references something current, and aim for three posts a week. The task: write an automation brief, work through the nine checks, map the components, and set up a Telegram bot.
 
-| What Mesa provided on Nexus | Type |
+| What Mesa provided | Type |
 |---|---|
 | Problem statement (PDF, 2 pages) with four deliverables: automation brief, nine checks, components map, Telegram bot | Brief |
 | Solution template (DOCX) | Template |
 | Telegram setup guide (PDF) | Pre-read |
 | Seed data (PDF) and a test cases folder | Data |
 
-> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.
+> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students. This page describes them in my own words and shows what I built; the originals stay on Nexus.
 
 ## Code and how to reuse it
 

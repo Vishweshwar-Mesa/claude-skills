@@ -183,7 +183,7 @@
   },
   {
    "id": "case",
-   "title": "Source case on Mesa Nexus",
+   "title": "Source case from Mesa",
    "blocks": [
     {
      "type": "p",
@@ -192,7 +192,7 @@
     {
      "type": "table",
      "head": [
-      "What Mesa provided on Nexus",
+      "What Mesa provided",
       "Type"
      ],
      "rows": [
@@ -208,7 +208,7 @@
     },
     {
      "type": "callout",
-     "text": "The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.",
+     "text": "The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students. This page describes them in my own words and shows what I built; the originals stay on Nexus.",
      "label": "Why the originals are not here"
     }
    ],
