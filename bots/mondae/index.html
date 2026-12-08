@@ -1,0 +1,813 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mondae</title>
+<meta name="claude:search" content="Overview page for Mondae, a personal automation system of ten scheduled tasks that watch a school LMS, Gmail, Calendar, Drive and meeting notes. It explains why it exists, how it works, the component map, tech stack, each task, checks, skills in use, shared memory files, a prompt to replicate it, and open items. Styled as a dark and light documentation page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout concept: four-column ops map (connectors -> tasks -> shared memory -> outputs), read left to right, over a single scrolling page of cards and tables */
+:root{
+  --bg:#11161D; --surface:#182029; --surface-2:#1F2833; --surface-3:#242F3B;
+  --fg:#E8E3D8; --fg-dim:#9AA3AD; --rule:#2A3440;
+  --accent:#D9A14D; --accent-ink:#2A1E0C;
+  --good:#5FB88A; --good-ink:#0E2119;
+  --info:#6FA8D8; --info-ink:#0E1C27;
+  --gap:#D97757; --gap-ink:#2A150C;
+  --mono:#C7D0DA;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F0EEE8; --surface:#FFFFFF; --surface-2:#E8E4DB; --surface-3:#DED8C9;
+    --fg:#1C2127; --fg-dim:#5B6670; --rule:#D8D3C6;
+    --accent:#B4793A; --accent-ink:#FBF1E2;
+    --good:#2F8F63; --good-ink:#E4F3EB;
+    --info:#2E6DA4; --info-ink:#E6EFF6;
+    --gap:#B85A36; --gap-ink:#F6E7DE;
+    --mono:#3A4450;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F0EEE8; --surface:#FFFFFF; --surface-2:#E8E4DB; --surface-3:#DED8C9;
+  --fg:#1C2127; --fg-dim:#5B6670; --rule:#D8D3C6;
+  --accent:#B4793A; --accent-ink:#FBF1E2;
+  --good:#2F8F63; --good-ink:#E4F3EB;
+  --info:#2E6DA4; --info-ink:#E6EFF6;
+  --gap:#B85A36; --gap-ink:#F6E7DE;
+  --mono:#3A4450;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;padding-inline:20px;max-width:100%;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",ui-serif,serif;font-weight:600;text-wrap:balance;margin:0}
+code,.mono,.cadence,.pathname{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--mono)}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);z-index:10;padding-block:12px;margin-inline:-20px;padding-inline:20px}
+.topbar{max-width:980px;margin:0 auto;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.topbar .brand{font-family:"Fraunces";font-weight:700;font-size:1.2rem;letter-spacing:.2px}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--fg-dim)}
+.topbar nav a{color:var(--fg-dim);text-decoration:none}
+.topbar nav a:hover{color:var(--accent)}
+
+.hero{padding-block:52px 34px}
+.hero .kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.hero h1{font-size:clamp(2rem,5vw,2.9rem);margin-bottom:14px}
+.hero p.lead{max-width:62ch;color:var(--fg-dim);font-size:1.08rem}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.meta-pill{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 16px;min-width:108px}
+.meta-pill .n{font-family:"Fraunces";font-weight:700;font-size:1.5rem}
+.meta-pill .l{font-size:.72rem;color:var(--fg-dim);letter-spacing:.04em;text-transform:uppercase}
+
+section{padding-block:38px;border-top:1px solid var(--rule)}
+section > h2{font-size:1.5rem;margin-bottom:6px}
+section > p.dek{color:var(--fg-dim);max-width:68ch;margin:0 0 22px}
+
+figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 18px}
+figure + figure{margin-top:16px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{margin-top:12px;font-size:.88rem;color:var(--fg-dim)}
+.diagram-label{font-size:11px}
+
+.task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:760px){.task-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.task-grid{grid-template-columns:1fr}}
+.task-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.task-card .idx{font-family:"IBM Plex Mono";font-size:.75rem;color:var(--fg-dim)}
+.task-card h3{font-size:1.02rem;line-height:1.3}
+.task-card .cadence{font-size:.78rem;background:var(--surface-2);border-radius:6px;padding:3px 8px;display:inline-block;align-self:flex-start}
+.task-card p{font-size:.88rem;color:var(--fg-dim);margin:0}
+.task-card .io{font-size:.76rem;color:var(--fg-dim);border-top:1px dashed var(--rule);padding-top:8px;margin-top:2px}
+.badge{font-size:.68rem;padding:2px 7px;border-radius:5px;letter-spacing:.03em;text-transform:uppercase;display:inline-block}
+.badge.cloud{background:var(--info-ink);color:var(--info)}
+.badge.device{background:var(--gap-ink);color:var(--gap)}
+
+.callout{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;margin-bottom:22px;font-size:.93rem}
+.callout strong{color:var(--accent)}
+
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+table th{text-align:left;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-dim);padding:10px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
+table td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+table tr:last-child td{border-bottom:none}
+table td.pathname{font-size:.84rem}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.built{background:var(--good-ink);color:var(--good)}
+.pill.interactive{background:var(--info-ink);color:var(--info)}
+.pill.gap{background:var(--gap-ink);color:var(--gap)}
+.pill.deleted{background:var(--gap-ink);color:var(--gap)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+.open-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.open-list li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.open-list .mark{color:var(--gap);font-size:1.1rem;line-height:1.3}
+.open-list .mark.done{color:var(--good)}
+
+.limit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:4px}
+@media (max-width:640px){.limit-grid{grid-template-columns:1fr}}
+.limit-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;min-width:0}
+.limit-card h3{font-size:.95rem;margin-bottom:6px;font-family:"Fraunces";font-weight:600}
+.limit-card p{font-size:.86rem;color:var(--fg-dim);margin:0}
+
+.group-row td{background:var(--surface-2);font-size:.76rem;letter-spacing:.03em;text-transform:uppercase;font-weight:600;padding:9px 14px}
+.group-row.kill td{color:#C8687A}
+.group-row.sizing td{color:#C9A23D}
+.group-row.boundary td{color:#5C94C4}
+.chk-title{font-weight:600;display:block}
+.chk-q{display:block;font-style:italic;color:var(--fg-dim);font-size:.82rem;margin-top:2px}
+.verdict{font-weight:700;font-size:.82rem}
+.verdict.yes{color:var(--good)}
+.verdict.no{color:var(--gap)}
+.callout.cut{border-left-color:var(--gap)}
+.callout.cut strong{color:var(--gap)}
+
+.how-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.how-steps li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.how-steps .num{font-family:"Fraunces";font-weight:700;color:var(--accent);font-size:1.15rem;min-width:22px;line-height:1.3}
+.how-steps .t{font-weight:600;display:block;margin-bottom:3px}
+.how-steps .d{font-size:.88rem;color:var(--fg-dim);margin:0}
+
+.term-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:700px){.term-grid{grid-template-columns:1fr}}
+.term-card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.term-card h3{font-size:1.05rem;margin-bottom:4px}
+.term-card .sub{font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;display:block}
+.term-card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--fg-dim);display:flex;flex-direction:column;gap:6px}
+.term-card a{font-size:.88rem}
+
+.replicate-block{background:var(--surface-2);border:1px solid var(--rule);border-radius:12px;padding:20px;position:relative}
+.replicate-block pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;line-height:1.6;margin:0;color:var(--fg);max-height:620px;overflow-y:auto}
+.copy-btn{position:sticky;float:right;top:0;background:var(--surface-3);border:1px solid var(--rule);color:var(--fg-dim);font-size:.75rem;padding:6px 14px;border-radius:8px;cursor:pointer;font-family:"IBM Plex Sans";margin-bottom:10px}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent)}
+.copy-btn.copied{color:var(--good);border-color:var(--good)}
+
+footer{padding-block:34px 60px;color:var(--fg-dim);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+
+<header class="top">
+  <div class="topbar">
+    <span class="brand">Mondae</span>
+    <nav>
+      <a href="#why">Why</a>
+      <a href="#how">How</a>
+      <a href="#architecture">Component map</a>
+      <a href="#stack">Tech stack</a>
+      <a href="#flow">Stack by flow</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#jtbd">Jobs to be done</a>
+      <a href="#term2">Term 2</a>
+      <a href="#checks">Nine checks</a>
+      <a href="#prebuild">5 pre-build steps</a>
+      <a href="#skills">Skills in use</a>
+      <a href="#playbook">Build playbook skill</a>
+      <a href="#memory">Shared memory</a>
+      <a href="#replicate">Replicate this</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="hero" style="border-top:none">
+  <div class="kicker">A student's Cowork automation &middot; Mesa School of Business</div>
+  <h1>Mondae runs the owner's school life so they don't have to check five apps for it.</h1>
+  <p class="lead">Ten scheduled tasks watch Nexus, Gmail, Calendar, Drive and Granola, coordinate through a set of shared memory files instead of talking to each other directly, and only ever reach the owner through a chat message, a calendar event, a draft, a filed document, or their live attendance tracker. This page is the single, continuously updated source of truth for how it's built &mdash; it gets revised whenever the system changes, not rewritten from scratch.</p>
+  <div class="meta-row">
+    <div class="meta-pill"><span class="n">10</span><span class="l">Scheduled tasks</span></div>
+    <div class="meta-pill"><span class="n">6</span><span class="l">Connectors + browser</span></div>
+    <div class="meta-pill"><span class="n">11</span><span class="l">Shared memory files</span></div>
+    <div class="meta-pill"><span class="n">0</span><span class="l">Emails sent to others</span></div>
+  </div>
+  <p style="margin:22px 0 0;font-size:.85rem;color:var(--fg-dim)">Created by <strong style="color:var(--fg)">Vishweshwar Gupta Komaravelli</strong> &middot; Feedback: <a href="https://github.com/Vishweshwar-Mesa/claude-skills/issues" rel="noopener">open an issue on GitHub</a></p>
+</section>
+
+<section id="why">
+  <h2>Why this exists</h2>
+  <p class="dek">The owner built Mondae to stop checking Nexus, Gmail, Calendar, Drive and Granola separately every day. It retrieves information, drafts emails, schedules reminders, tracks a live attendance tracker, and stops before anything irreversible &mdash; six specific jobs, listed below, tracked against what it actually does further down this page (<a href="#jtbd" style="color:var(--accent)">Jobs to be done</a>).</p>
+  <p style="margin-bottom:0"><em>Ask my stuff and get a cited answer or an honest refusal, brief me before class, draft this but never send it, add this to my calendar, a Monday digest with no repeats, and a live Term 2 attendance tracker</em> &mdash; plus one job it hasn't solved yet, cost visibility, listed as a gap rather than faked.</p>
+</section>
+
+<section id="how">
+  <h2>How it actually works</h2>
+  <p class="dek">The mechanics behind the "why," in the order they happen every time any task fires. The detailed component map and tech-stack-by-flow sections below walk the same loop in more technical depth.</p>
+  <ol class="how-steps">
+    <li><span class="num">1</span><div><span class="t">A task wakes up on its own schedule, with zero memory of its last run.</span><p class="d">Every firing is a fresh Cowork session. Nothing is remembered as conversation &mdash; only what a previous firing wrote to a shared memory file.</p></div></li>
+    <li><span class="num">2</span><div><span class="t">It reads whatever shared memory it needs for context first.</span><p class="d">Before touching any live source, it reads the relevant memory files (e.g. <code>alert-dedup</code>, <code>nexus-audit</code>) so it knows what's already been flagged, filed, or sent.</p></div></li>
+    <li><span class="num">3</span><div><span class="t">It checks the live source it's responsible for.</span><p class="d">The Nexus API or browser, Gmail, Google Calendar, Google Drive, or Granola &mdash; whichever connector that task owns &mdash; for anything new since the last time it ran.</p></div></li>
+    <li><span class="num">4</span><div><span class="t">It decides what's actually worth surfacing.</span><p class="d">Dedup against <code>alert-dedup</code> so nothing is flagged twice across tasks, filters out noise (marketing, receipts, already-seen items), and applies the cost/scope limits set during the 2026-10-20 and 2026-11-03 credit cuts.</p></div></li>
+    <li><span class="num">5</span><div><span class="t">It writes back to shared memory, not to another task.</span><p class="d">Tasks never call each other directly. A task writes its findings to a named file; whichever task cares about that file reads it next, on its own independent schedule.</p></div></li>
+    <li><span class="num">6</span><div><span class="t">It only ever reaches the owner through something reviewable.</span><p class="d">A chat message, a Gmail draft (never sent), a calendar event, a filed Drive doc, or a dashboard update. Nothing irreversible happens without them seeing it first &mdash; except calendar corrections: since 4 Dec 2026 the Nexus API check fixes the calendar to match Nexus on its own, including deleting stale Nexus-mirror events, and tells them right after (see <a href="#checks" style="color:var(--accent)">Nine checks</a>).</p></div></li>
+  </ol>
+</section>
+
+<section id="architecture">
+  <h2>Component map</h2>
+  <p class="dek">Tasks never call each other. Each one reads and writes a shared memory file, and the next task that cares reads it on its own schedule &mdash; that's the entire coordination mechanism. The attendance task (added 2026-11-04) used to be the one exception, writing straight to a Dashboard artifact's database; that artifact was retired 2026-11-13 in favor of a separate live-pull artifact the owner built themself, so the task now coordinates through a plain memory file like everything else &mdash; it raises alerts and refreshes that page's snapshot overnight, it no longer owns a dashboard.</p>
+
+  <figure style="padding:0;overflow:hidden">
+    <svg viewBox="0 0 1110 630" role="img" aria-label="Components map: Nexus triggers the full check task, which triages against shared memory and dedup rules, draws context from shared memory files, drafts output via Gmail, Calendar and Drive, and stops at a review gate where the owner acts themself.">
+      <!-- header bar -->
+      <rect x="0" y="0" width="1110" height="36" fill="#141B24"/>
+      <g font-size="11" fill="#9AA3AD" font-family="IBM Plex Mono, monospace">
+        <text x="75" y="22" text-anchor="middle">ACTOR</text>
+        <text x="230" y="22" text-anchor="middle">TRIGGER</text>
+        <text x="390" y="22" text-anchor="middle">INPUT</text>
+        <text x="550" y="22" text-anchor="middle">CONTEXT</text>
+        <text x="710" y="22" text-anchor="middle">PROCESSING</text>
+        <text x="870" y="22" text-anchor="middle">AI</text>
+        <text x="1030" y="22" text-anchor="middle">OUTPUT</text>
+      </g>
+
+      <!-- row tints (content area only, x=150..1110) -->
+      <rect x="150" y="36"  width="960" height="97" fill="#8277FF" opacity="0.10"/>
+      <rect x="150" y="133" width="960" height="97" fill="#5AA0E6" opacity="0.10"/>
+      <rect x="150" y="230" width="960" height="97" fill="#E6B43C" opacity="0.12"/>
+      <rect x="150" y="327" width="960" height="97" fill="#5AC88C" opacity="0.10"/>
+      <rect x="150" y="424" width="960" height="97" fill="#DC6EB4" opacity="0.10"/>
+      <rect x="150" y="521" width="960" height="97" fill="#E68C46" opacity="0.12"/>
+
+      <!-- actor label column -->
+      <g>
+        <rect x="0" y="36"  width="150" height="97" fill="#141B24"/>
+        <rect x="0" y="133" width="150" height="97" fill="#141B24"/>
+        <rect x="0" y="230" width="150" height="97" fill="#141B24"/>
+        <rect x="0" y="327" width="150" height="97" fill="#141B24"/>
+        <rect x="0" y="424" width="150" height="97" fill="#141B24"/>
+        <rect x="0" y="521" width="150" height="97" fill="#141B24"/>
+      </g>
+      <g font-size="12.5" fill="#ECE7DC" text-anchor="middle">
+        <text x="75" y="80">Nexus LMS</text>
+        <text x="75" y="177">Nexus API check</text>
+        <text x="75" y="274">Gating &amp; dedup</text>
+        <text x="75" y="371">Shared memory</text>
+        <text x="75" y="468">Gmail &middot; Calendar &middot; Drive</text>
+        <text x="75" y="565">Review gate</text>
+      </g>
+      <g font-size="10.5" fill="#8A93A0" text-anchor="middle" font-style="italic">
+        <text x="75" y="96">Source</text>
+        <text x="75" y="193">Capture + decide</text>
+        <text x="75" y="290">Triage</text>
+        <text x="75" y="387">Context</text>
+        <text x="75" y="484">Draft</text>
+        <text x="75" y="581">the owner</text>
+      </g>
+
+      <!-- boundary line before Review gate -->
+      <line x1="0" y1="521" x2="1110" y2="521" stroke="#D9A14D" stroke-width="2" stroke-dasharray="6 5"/>
+
+      <defs>
+        <marker id="cmarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#9AA3AD"/>
+        </marker>
+      </defs>
+
+      <!-- Row1 box: Trigger col -->
+      <rect x="160" y="48" width="140" height="58" rx="8" fill="#1A1F33" stroke="#8277FF" stroke-width="1.4"/>
+      <text x="230" y="72" text-anchor="middle" font-size="11" fill="#ECE7DC">New assignment, deadline,</text>
+      <text x="230" y="87" text-anchor="middle" font-size="11" fill="#ECE7DC">or Nexus calendar drifts</text>
+
+      <!-- Row2 box: Input col -->
+      <rect x="320" y="145" width="140" height="58" rx="8" fill="#141E29" stroke="#5AA0E6" stroke-width="1.4"/>
+      <text x="390" y="169" text-anchor="middle" font-size="11" fill="#ECE7DC">Reads Nexus pages; decides</text>
+      <text x="390" y="184" text-anchor="middle" font-size="11" fill="#ECE7DC">full audit vs quick check</text>
+
+      <!-- Row3 box: Processing col -->
+      <rect x="640" y="242" width="140" height="58" rx="8" fill="#231C0C" stroke="#E6B43C" stroke-width="1.4"/>
+      <text x="710" y="263" text-anchor="middle" font-size="11" fill="#ECE7DC">Cost heuristic + dedup:</text>
+      <text x="710" y="278" text-anchor="middle" font-size="11" fill="#ECE7DC">what's new, what's urgent,</text>
+      <text x="710" y="293" text-anchor="middle" font-size="11" fill="#ECE7DC">what's already flagged</text>
+
+      <!-- Row4 box: Context col -->
+      <rect x="480" y="339" width="140" height="58" rx="8" fill="#0F2419" stroke="#5AC88C" stroke-width="1.4"/>
+      <text x="550" y="363" text-anchor="middle" font-size="11" fill="#ECE7DC">nexus-audit &middot; alert-dedup</text>
+      <text x="550" y="378" text-anchor="middle" font-size="11" fill="#ECE7DC">documents-log &middot; course-resources</text>
+
+      <!-- Row5 box: AI col -->
+      <rect x="800" y="436" width="140" height="58" rx="8" fill="#2A1120" stroke="#DC6EB4" stroke-width="1.4"/>
+      <text x="870" y="457" text-anchor="middle" font-size="11" fill="#ECE7DC">Creates deadline event,</text>
+      <text x="870" y="472" text-anchor="middle" font-size="11" fill="#ECE7DC">drafts assignment email,</text>
+      <text x="870" y="487" text-anchor="middle" font-size="11" fill="#ECE7DC">or files a doc &mdash; never sent</text>
+
+      <!-- Row6 box: Output col -->
+      <rect x="960" y="533" width="140" height="58" rx="8" fill="#241507" stroke="#E68C46" stroke-width="1.6"/>
+      <text x="1030" y="554" text-anchor="middle" font-size="11" fill="#ECE7DC">Reviews digest, edits or</text>
+      <text x="1030" y="569" text-anchor="middle" font-size="11" fill="#ECE7DC">sends drafts themself,</text>
+      <text x="1030" y="584" text-anchor="middle" font-size="11" fill="#ECE7DC">is told of calendar changes</text>
+
+      <!-- connective dashed arrows -->
+      <g stroke="#9AA3AD" stroke-width="1.2" fill="none" stroke-dasharray="4 3">
+        <path d="M230 106 L230 124 L390 124 L390 143" marker-end="url(#cmarr)"/>
+        <path d="M460 174 L620 174 L620 221 L640 221" marker-end="url(#cmarr)"/>
+        <path d="M640 271 L550 271 L550 337" marker-end="url(#cmarr)"/>
+        <path d="M620 368 L780 368 L780 416 L800 416" marker-end="url(#cmarr)"/>
+        <path d="M870 494 L870 513 L1030 513 L1030 531" marker-end="url(#cmarr)"/>
+      </g>
+      <circle cx="230" cy="106" r="3.5" fill="#8277FF"/>
+      <circle cx="390" cy="174" r="3.5" fill="#5AA0E6"/>
+      <circle cx="640" cy="271" r="3.5" fill="#E6B43C"/>
+      <circle cx="550" cy="368" r="3.5" fill="#5AC88C"/>
+      <circle cx="870" cy="494" r="3.5" fill="#DC6EB4"/>
+    </svg>
+    <figcaption>Components map: one representative path through Mondae, from a Nexus change to a human decision. Everything above the amber dashed line runs unattended; nothing below it happens without the owner.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 760 150" role="img" aria-label="Class briefs scheduler finds upcoming sessions and spawns a one-shot reminder timed for 45 minutes before class, which fires once and messages the owner, then disables itself.">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <text x="380" y="22" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6">HOW "BRIEF ME BEFORE CLASS" ACTUALLY TIMES ITSELF</text>
+
+      <rect x="30" y="45" width="170" height="54" rx="9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <text x="115" y="68" text-anchor="middle" font-size="12.5" fill="currentColor">Hourly firing</text>
+      <text x="115" y="84" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">checks next ~2h10m window</text>
+
+      <line x1="200" y1="72" x2="288" y2="72" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr2)"/>
+      <text x="244" y="62" text-anchor="middle" font-size="10.5" fill="currentColor">finds session</text>
+
+      <rect x="290" y="35" width="190" height="74" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+      <text x="385" y="60" text-anchor="middle" font-size="12.5" fill="var(--accent)">Sends the brief itself</text>
+      <text x="385" y="77" text-anchor="middle" font-size="11" fill="var(--accent)" opacity="0.85">once pre-read material</text>
+      <text x="385" y="93" text-anchor="middle" font-size="11" fill="var(--accent)" opacity="0.85">is actually found</text>
+
+      <line x1="480" y1="72" x2="568" y2="72" stroke="currentColor" stroke-width="1.3" marker-end="url(#arr2)"/>
+      <text x="524" y="62" text-anchor="middle" font-size="10.5" fill="currentColor">45&ndash;105min lead</text>
+
+      <rect x="570" y="45" width="165" height="54" rx="9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <text x="652" y="68" text-anchor="middle" font-size="12.5" fill="currentColor">the owner, in chat + email</text>
+      <text x="652" y="84" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">logged, never repeated</text>
+    </svg>
+    <figcaption><strong>Retired 2026-12-01, kept for history.</strong> Pre-reads are now emailed by the Nexus API check at 7:20 and 14:20 IST. Redesigned 2026-10-20: it used to spawn a one-shot child trigger per session (buggy, caused duplicate messages). Now the hourly task sends the brief itself, trading exact 45-minute timing for 45&ndash;105 minutes, with no child triggers at all. A miss is silent and simply re-checked next hour &mdash; it stays unlogged until material is actually found (changed 2026-11-04).</figcaption>
+  </figure>
+</section>
+
+<section id="stack">
+  <h2>Tech stack</h2>
+  <p class="dek">Ten tools and connectors, each doing one job. Nothing here was installed &mdash; it's all native to the Cowork environment this runs in. No servers the owner manages, no deploy step, no database he provisioned.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:26%">Tool</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cowork</strong></td><td>Hosts every scheduled task; fires each one as a fresh, isolated session on its own cron</td></tr>
+      <tr><td><strong>Claude Sonnet 5</strong></td><td>The model behind every firing &mdash; reads pages, decides what's urgent, drafts, writes</td></tr>
+      <tr><td><strong>Mesa Nexus MCP connector</strong></td><td>Direct API access to schedule, assignments, attendance, grades, course content, announcements and notifications &mdash; added 2026-10-13/24, now the primary way most tasks touch Nexus</td></tr>
+      <tr><td><strong>Built-in browser</strong></td><td>Logged in as the owner; now needed only for what the Nexus API doesn't expose &mdash; Startup Leader, Mentorship, Office Hours, Community posts, and program blocks like BSL with zero API content. Since 2026-12-01 no scheduled task uses it, so those items are currently unwatched</td></tr>
+      <tr><td><strong>Gmail connector</strong></td><td>Reads mail, creates drafts, sends self-addressed alerts &mdash; never sends to anyone else</td></tr>
+      <tr><td><strong>Google Calendar connector</strong></td><td>Reads and writes deadline and session events</td></tr>
+      <tr><td><strong>Google Drive connector</strong></td><td>Files Granola meeting notes into course folders &mdash; the only Drive-write path left (see the 2026-11-03 cut below)</td></tr>
+      <tr><td><strong>Granola connector</strong></td><td>Pulls meeting transcripts and notes for Drive filing and digests</td></tr>
+      <tr><td><strong>Memory filesystem</strong></td><td>Plain-text files scoped to this project &mdash; the only channel most tasks use to coordinate</td></tr>
+      <tr><td><strong>Attendance tracker artifact</strong></td><td>Mesa Attendance Tracker (Live): a separate artifact the owner built and maintains themself, pulling Term 2 attendance straight from the Nexus MCP connector in their own browser session when opened, with a snapshot fallback that task&nbsp;10 refreshes overnight &mdash; replaces the Dashboard-artifact version retired 2026-11-13</td></tr>
+      <tr><td><strong>Claude Docs + Artifact</strong></td><td>Hosts the living Documents Index and publishes reference pages like this one</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure style="margin-top:18px">
+    <svg viewBox="0 0 900 500" role="img" aria-label="Five layers stacked top to bottom: scheduler, session runtime, tool layer split into browser, connectors and memory, external systems, and the owner at the base receiving every output.">
+      <defs>
+        <marker id="larr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#9AA3AD"/>
+        </marker>
+      </defs>
+
+      <rect x="260" y="10" width="380" height="54" rx="9" fill="#1A1F33" stroke="#8277FF" stroke-width="1.4"/>
+      <text x="450" y="32" text-anchor="middle" font-size="12.5" fill="#ECE7DC">Scheduler</text>
+      <text x="450" y="48" text-anchor="middle" font-size="10.5" fill="#9AA3AD">Cowork cron triggers, hourly minimum &middot; one-shots for exact timing</text>
+
+      <line x1="450" y1="64" x2="450" y2="86" stroke="#9AA3AD" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#larr)"/>
+
+      <rect x="260" y="88" width="380" height="54" rx="9" fill="#141E29" stroke="#5AA0E6" stroke-width="1.4"/>
+      <text x="450" y="110" text-anchor="middle" font-size="12.5" fill="#ECE7DC">Session runtime</text>
+      <text x="450" y="126" text-anchor="middle" font-size="10.5" fill="#9AA3AD">Claude Sonnet 5, fresh session per firing, no memory between runs</text>
+
+      <line x1="450" y1="142" x2="450" y2="164" stroke="#9AA3AD" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#larr)"/>
+
+      <text x="450" y="178" text-anchor="middle" font-size="10.5" fill="#9AA3AD">TOOL LAYER</text>
+      <rect x="60" y="188" width="240" height="64" rx="9" fill="#231C0C" stroke="#E6B43C" stroke-width="1.4"/>
+      <text x="180" y="212" text-anchor="middle" font-size="12" fill="#ECE7DC">Browser + Nexus API</text>
+      <text x="180" y="228" text-anchor="middle" font-size="10" fill="#9AA3AD">browser for the API's gaps &mdash;</text>
+      <text x="180" y="241" text-anchor="middle" font-size="10" fill="#9AA3AD">needs the desktop app online</text>
+
+      <rect x="330" y="188" width="240" height="64" rx="9" fill="#0F2419" stroke="#5AC88C" stroke-width="1.4"/>
+      <text x="450" y="212" text-anchor="middle" font-size="12" fill="#ECE7DC">MCP connectors</text>
+      <text x="450" y="228" text-anchor="middle" font-size="10" fill="#9AA3AD">Gmail &middot; Calendar &middot;</text>
+      <text x="450" y="241" text-anchor="middle" font-size="10" fill="#9AA3AD">Drive &middot; Granola</text>
+
+      <rect x="600" y="188" width="240" height="64" rx="9" fill="#2A1120" stroke="#DC6EB4" stroke-width="1.4"/>
+      <text x="720" y="212" text-anchor="middle" font-size="12" fill="#ECE7DC">Memory + dashboard DB</text>
+      <text x="720" y="228" text-anchor="middle" font-size="10" fill="#9AA3AD">project-scoped files,</text>
+      <text x="720" y="241" text-anchor="middle" font-size="10" fill="#9AA3AD">read/write across tasks</text>
+
+      <line x1="180" y1="252" x2="180" y2="274" stroke="#9AA3AD" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#larr)"/>
+      <line x1="450" y1="252" x2="450" y2="274" stroke="#9AA3AD" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#larr)"/>
+      <line x1="720" y1="252" x2="650" y2="274" stroke="#9AA3AD" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#larr)"/>
+
+      <text x="450" y="290" text-anchor="middle" font-size="10.5" fill="#9AA3AD">EXTERNAL SYSTEMS</text>
+      <rect x="60" y="300" width="200" height="50" rx="8" fill="#241507" stroke="#E68C46" stroke-width="1.3"/>
+      <text x="160" y="330" text-anchor="middle" font-size="11.5" fill="#ECE7DC">Nexus LMS</text>
+      <rect x="280" y="300" width="200" height="50" rx="8" fill="#241507" stroke="#E68C46" stroke-width="1.3"/>
+      <text x="380" y="330" text-anchor="middle" font-size="11.5" fill="#ECE7DC">Gmail &middot; Calendar &middot; Drive</text>
+      <rect x="500" y="300" width="340" height="50" rx="8" fill="#241507" stroke="#E68C46" stroke-width="1.3"/>
+      <text x="670" y="330" text-anchor="middle" font-size="11.5" fill="#ECE7DC">Granola</text>
+
+      <line x1="450" y1="352" x2="450" y2="374" stroke="#9AA3AD" stroke-width="1.3" marker-end="url(#larr)"/>
+
+      <rect x="200" y="378" width="500" height="70" rx="10" fill="#1E1810" stroke="#D9A14D" stroke-width="1.8"/>
+      <text x="450" y="406" text-anchor="middle" font-size="13.5" fill="#ECE7DC">the owner</text>
+      <text x="450" y="424" text-anchor="middle" font-size="10.5" fill="#9AA3AD">Every chat message, draft, event, filed doc and dashboard update lands here &mdash; and stops here</text>
+    </svg>
+    <figcaption>System layers: what schedules, what runs, what it reaches with, what it touches outside Cowork, and who decides what happens next.</figcaption>
+  </figure>
+
+  <div class="limit-grid" style="margin-top:18px">
+    <div class="limit-card">
+      <h3>Hourly minimum on schedules</h3>
+      <p>Cowork won't fire a recurring task more often than once an hour. "45 minutes before class" needed a scheduler that sends the brief itself on a wider window, not a tighter poll.</p>
+    </div>
+    <div class="limit-card">
+      <h3>No token/spend ledger</h3>
+      <p>There's no cost/spend log built into Cowork. Run history is visible; real cost per task isn't &mdash; the one honest gap in this stack.</p>
+    </div>
+    <div class="limit-card">
+      <h3>The browser needs the desktop app</h3>
+      <p>Browser-dependent work only works while the owner's Claude desktop app is online. Every such task checks for that first and degrades to a plain notice if it isn't.</p>
+    </div>
+    <div class="limit-card">
+      <h3>Some program blocks have zero API content</h3>
+      <p>BSL, Startup Leader, Idea Lab Sprint and Sector Spotlight return nothing from <code>get_course_content</code> &mdash; confirmed again 2026-11-10. Their material lives only in Community posts and announcements, tracked by keyword, not by course sync.</p>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>Tech stack, by task flow</h2>
+  <p class="dek">The same tools above, but read as a pipeline: which task fires when, what it touches to do its job, and where it leaves a trace for the next task &mdash; in the order a typical day actually runs.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Time (IST)</th><th>Task</th><th>Touches</th><th>Reads</th><th>Writes</th><th>Reaches the owner via</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">7:20 / 14:20 / 21:20</td><td>Nexus API check</td><td>Nexus API only (cloud, no browser), Calendar, Gmail</td><td class="pathname">nexus-api-state, nexus-audit</td><td class="pathname">nexus-api-state, nexus-audit, alert-dedup, documents-log, pending-calendar-deletes</td><td>chat &middot; Calendar (auto-corrected to Nexus) &middot; Gmail drafts + pre-read email</td></tr>
+      
+      
+      
+      <tr><td class="mono">4&times;/day</td><td>Time-sensitive email watch</td><td>Gmail</td><td class="pathname">alert-dedup</td><td class="pathname">email-watch-status, alert-dedup, documents-log</td><td>chat</td></tr>
+      <tr><td class="mono">14:30 / 20:00</td><td>Granola sync + evening digest</td><td>Granola, Drive</td><td class="pathname">term1-filed-meetings, drive-structure</td><td class="pathname">term1-filed-meetings</td><td>Drive docs + chat (last firing)</td></tr>
+      <tr><td class="mono">8:41</td><td>BSL updates tracker</td><td>Nexus API, Gmail, Granola, Calendar (read-only)</td><td class="pathname">bsl-tracker-status (never yet written)</td><td class="pathname">bsl-tracker-status</td><td>chat, only when something is new</td></tr>
+      <tr><td class="mono">21:17</td><td>Playbook live update</td><td>Granola, Claude Docs</td><td class="pathname">the playbook doc's Update log</td><td class="pathname">the playbook doc</td><td>chat, only when the doc changed</td></tr>
+      <tr><td class="mono">~21:42</td><td>End of Day Summary</td><td>&mdash; (compiler, never re-scans)</td><td class="pathname">documents-log, nexus-audit, email-watch-status, alert-dedup</td><td class="pathname">Documents Index doc; trims documents-log</td><td>chat + Claude Doc</td></tr>
+      <tr><td class="mono">21:52</td><td>Attendance Threshold Alerts</td><td>Nexus API, live-artifact snapshot edit</td><td class="pathname">attendance-dashboard-status (prior day)</td><td class="pathname">attendance-dashboard-status</td><td>chat + email alert &middot; refreshes live tracker's snapshot</td></tr>
+      <tr><td class="mono">23:30</td><td>Next-Day Calendar Check</td><td>Nexus API, Calendar, Gmail</td><td class="pathname">&mdash; (fresh diff each run)</td><td class="pathname">&mdash;</td><td>chat + immediate email on any change; chat-only all-clear otherwise</td></tr>
+      <tr><td class="mono">Fridays</td><td>Weekly LinkedIn post topic</td><td>&mdash; (reads memory only)</td><td class="pathname">nexus-audit, term1-filed-meetings</td><td class="pathname">weekly-review-status</td><td>chat</td></tr>
+      <tr><td class="mono">Sun 8:47</td><td>Weekly Nexus Deadline Brief</td><td>&mdash; (reads memory only)</td><td class="pathname">nexus-audit, alert-dedup</td><td class="pathname">&mdash;</td><td>PDF file</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:.85rem;color:var(--fg-dim);margin-top:14px;margin-bottom:0">Reading top to bottom traces an actual weekday: Nexus gets checked and the day's calendar/assignments settle first, pre-reads and the morning summary come out of that same run, then watches run through the day, the day closes with a single compiled summary that never re-touches a source system, and attendance alerts fire last once the day's sessions are done.</p>
+</section>
+
+<section id="tasks">
+  <h2>The ten scheduled tasks</h2>
+  <p class="dek">All ten are cloud-only and none depends on the owner's laptop. Changed 2026-12-01: the old device-bound Nexus check kept auto-disabling whenever the laptop was unreachable, so its API work moved to a cloud-only task and the browser-only items (Office Hours, Mentor slots, Startup Leader weeks, Community posts) are currently unwatched. Added 2026-12-08: task 10, a dedicated 11:30pm check of tomorrow's calendar only. And as of 2026-12-08 every task's own stored prompt carries the same standing banner verbatim: firing on schedule is never the success criterion &mdash; only the correct, verified real-world outcome counts.</p>
+  <div class="task-grid">
+
+    <div class="task-card">
+      <span class="idx">01</span>
+      <h3>Nexus API check <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">3&times;/day, 7:20/14:20/21:20 IST &middot; replaced the device-bound Nexus full check 2026-12-01</span>
+      <p>The one task that follows Nexus. Reads the 14-day schedule, assignments, announcements and notifications, and stops early when nothing changed, to save credits. <strong>Calendar follows Nexus strictly (the owner, 2026-12-04):</strong> it creates, edits and deletes Google Calendar events to match Nexus without asking, deletes only Nexus-mirror events (never their personal ones or live DEADLINE events) after re-checking that day on Nexus, and sends one message per run listing every change. Also: deadline events and assignment drafts, attendance and grades on change, pre-read email at 7:20 and 14:20 when material exists, a 7:20 morning summary and the Monday digest, which absorbed the retired Brief Me Before Class, Daily Pre-Read Email and Morning digest tasks. The buffer rule keys off Nexus's own <code>instructor</code> field, never the title (fixed 2026-11-18).</p>
+      <div class="io">writes <code>nexus-api-state</code>, <code>nexus-audit</code>, <code>alert-dedup</code>, <code>documents-log</code>, <code>pending-calendar-deletes</code></div>
+    </div>
+
+    
+
+    <div class="task-card">
+      <span class="idx">02</span>
+      <h3>Time-sensitive email watch <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">4&times;/day, 6:40/12:40/17:40/21:40 IST (cut from 6&times; on 2026-12-01)</span>
+      <p>Scans Gmail for genuine deadlines/opt-ins/RSVPs. Its leftover device-outage watchdog is obsolete (the device-bound task it watched was deleted 2026-12-01) and is still to be removed from the prompt.</p>
+      <div class="io">writes <code>email-watch-status</code>, <code>alert-dedup</code>, <code>documents-log</code></div>
+    </div>
+
+    
+
+    <div class="task-card">
+      <span class="idx">03</span>
+      <h3>Granola sync + evening digest <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">2&times;/day, 14:30 and 20:00 IST (cut from 3&times; on 2026-12-01)</span>
+      <p>Files new Granola meeting notes into the matching course's Drive folder, matched by instructor identity (fixed 2026-11-02 after a 3-week Term 2 misfiling bug). Evening digest on the day's last firing.</p>
+      <div class="io">writes <code>term1-filed-meetings</code></div>
+    </div>
+
+    <div class="task-card">
+      <span class="idx">04</span>
+      <h3>Weekly LinkedIn post topic <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">Fridays</span>
+      <p>Proposes post topics from recent Mesa/Term 2 activity &mdash; case builds, mentorship, AI/automation work &mdash; never posts anything itself. Dropped its Chakhana read 2026-11-13 once that venture wrapped up.</p>
+      <div class="io">reads/writes <code>weekly-review-status</code>, <code>nexus-audit</code>, <code>term1-filed-meetings</code></div>
+    </div>
+
+    <div class="task-card">
+      <span class="idx">05</span>
+      <h3>End of Day Summary <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">Daily, ~9:42pm IST</span>
+      <p>Compiler-only &mdash; never re-scans sources. Rolls today's findings into one nightly message + the standing Documents Index doc, then trims the daily log.</p>
+      <div class="io">reads <code>documents-log</code> &middot; writes the Documents Index</div>
+    </div>
+
+    <div class="task-card">
+      <span class="idx">06</span>
+      <h3>Weekly Nexus Deadline Brief <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">Sundays, ~8:47am IST</span>
+      <p>Builds a branded PDF &mdash; status summary + master deadline tracker &mdash; delivered as a file.</p>
+      <div class="io">reads <code>nexus-audit</code>, <code>alert-dedup</code> &middot; delivers a PDF</div>
+    </div>
+
+    
+
+    <div class="task-card">
+      <span class="idx">07</span>
+      <h3>Attendance Threshold Alerts <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">Daily, ~9:52pm IST &middot; added 2026-11-04, repurposed 2026-11-13</span>
+      <p>Re-pulls Term 2 attendance from Nexus and alerts on newly-at-risk or newly-unrecoverable courses against both the 75% target and the 50% re-exam-fee line. Also refreshes the embedded snapshot inside the live attendance artifact overnight, so it's never stuck on stale data when nobody has the page open. No longer feeds a dashboard of its own.</p>
+      <div class="io">writes <code>attendance-dashboard-status</code> &middot; edits the live tracker's snapshot block</div>
+    </div>
+
+    <div class="task-card">
+      <span class="idx">08</span>
+      <h3>Playbook live update <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">Daily, 21:17 IST &middot; created 2026-11-05</span>
+      <p>Picks up new Granola notes from the course mentor's AI sessions and adds only what they stated to the owner's build playbook doc. It leaves out marks, deadlines and doubtful claims, lists what it left out, and messages the owner only when it changed the doc.</p>
+      <div class="io">reads Granola &middot; edits the playbook doc and its Update log</div>
+    </div>
+
+    <div class="task-card">
+      <span class="idx">09</span>
+      <h3>BSL updates tracker <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">Daily, 8:41 IST &middot; cut from more frequent 2026-12-01</span>
+      <p>Read-only sweep of Nexus, Gmail, Granola and Calendar for anything BSL, the case partner company, mentor or POC related, filing new mentor-call notes. Treats Nexus silence as unknown, since BSL deliverables mostly arrive on WhatsApp and email. </p>
+      <div class="io">should write <code>bsl-tracker-status</code> (no file exists yet)</div>
+    </div>
+
+    <div class="task-card">
+      <span class="idx">10</span>
+      <h3>Next-Day Calendar Check <span class="badge cloud">cloud</span></h3>
+      <span class="cadence">Daily, 11:30pm IST &middot; created 2026-12-08</span>
+      <p>Created the night of the incident below, at the owner's explicit request: 7:20am is too late to notice a bad calendar before class. Checks ONLY tomorrow's Nexus schedule against tomorrow's Google Calendar, matches sessions by ID/title (never list position), reads back every write to confirm it landed, and on any change emails them immediately as well as messaging them &mdash; never deduped. If nothing needed changing it still sends an explicit all-clear message, so silence is never mistaken for the task not having run.</p>
+      <div class="io">reads/writes nothing new &mdash; Nexus + Calendar + Gmail only</div>
+    </div>
+
+  </div>
+  <p style="font-size:.85rem;color:var(--fg-dim);margin-top:16px;margin-bottom:0">Retired: <strong>Clean This Up</strong> (Drive inbox extractor) &mdash; deleted 2026-10-21, never processed a real file in its lifetime. <strong>Weekly case competition calendar check</strong> &mdash; deleted 2026-10-09 per explicit request. Retired 2026-12-01 with the owner's approval: the device-bound <strong>Nexus full check</strong>, <strong>Brief Me Before Class</strong>, <strong>Daily Pre-Read Email</strong>, <strong>Morning digest</strong> and a junk placeholder task; their jobs now sit inside the cloud-only Nexus API check.</p>
+</section>
+
+<section id="jtbd">
+  <h2>Jobs to be done</h2>
+  <p class="dek">Six jobs, tracked on outcome alone, for the owner's own day-to-day use &mdash; not against any outside spec or submission. Mapped once to Mesa's Case 4 bonus checklist on 2026-10-09; Mondae predates that assignment and was never built as a submission for it.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Job to be done</th><th>Status</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Ask my stuff, cited or refused</td><td><span class="pill interactive">interactive</span></td><td>Any chat can search Drive/Nexus/Gmail and cite the source, or say plainly when something isn't found.</td></tr>
+      <tr><td>Brief me before class</td><td><span class="pill built">built</span></td><td>Task&nbsp;01 emails the day's pre-reads at 7:20 and 14:20 IST once material exists (the hourly brief task was retired 2026-12-01).</td></tr>
+      <tr><td>Clean this up</td><td><span class="pill deleted">deleted</span></td><td>Removed 2026-10-21 after confirming it never processed a real file since being built 2026-10-09.</td></tr>
+      <tr><td>Draft this, never send</td><td><span class="pill built">built</span></td><td>Task&nbsp;01 drafts assignment-prep emails, never sent.</td></tr>
+      <tr><td>Add this to my calendar</td><td><span class="pill interactive">interactive</span></td><td>Ask in chat; checks for conflicts before creating the event.</td></tr>
+      <tr><td>Monday digest, no repeats</td><td><span class="pill built">built</span></td><td>Task&nbsp;01's weekly pass, retimed and deduped against last Monday.</td></tr>
+      <tr><td>Cost visibility</td><td><span class="pill gap">gap</span></td><td>No token/spend ledger exists in Cowork; run history via scheduled-task listing is the nearest substitute.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="term2">
+  <h2>Term 2, specifically</h2>
+  <p class="dek">Two Term-2-specific threads Mondae tracks outside the core nine-task machinery, because they're where the owner's actual time and risk sit right now.</p>
+  <div class="term-grid">
+    <div class="term-card">
+      <span class="sub">Attendance</span>
+      <h3>Mesa Attendance Tracker (Live)</h3>
+      <p style="color:var(--fg-dim);font-size:.88rem;margin:0 0 10px">A standalone artifact the owner built and maintains themself, not a Mondae task output. It pulls Term 2 attendance straight from the Nexus MCP connector inside their own browser session each time he opens it, with a snapshot shown instead whenever the live pull fails or hasn't run &mdash; task&nbsp;10 keeps that snapshot fresh overnight (~9:52pm IST) so it's never badly stale. Replaced the Cowork Dashboard-artifact version (which got its own chart-based redesign 2026-11-13, then was permanently deleted the same day once this one existed).</p>
+      <ul>
+        <li>Card-per-course layout with a headline &ldquo;classes you can still miss&rdquo; number, not a table</li>
+        <li>The viewer-side live pull itself (<code>window.claude.use('mcp')</code> inside the page) hasn't been exercised against a real Nexus connection yet &mdash; worth opening the page once to confirm it works rather than always landing on the nightly snapshot</li>
+      </ul>
+    </div>
+    <div class="term-card">
+      <span class="sub">Business Strategy Lab</span>
+      <h3>BSL case</h3>
+      <p style="color:var(--fg-dim);font-size:.88rem;margin:0 0 10px">The owner's final BSL case assignment was confirmed 2026-11-10 (their #1 ranked choice), teamed with one partner, per Mesa's standard 2-person BSL team structure. A mentor and internal POC are assigned per team; Insight Document due 12 Nov 2026.</p>
+      <ul>
+        <li>BSL has zero API course content &mdash; same as Startup Leader, Idea Lab Sprint, Sector Spotlight</li>
+        <li>Tracked instead via Nexus announcements/notifications, flagged whenever "BSL" or the assigned case's name appears</li>
+        <li>Case materials and mentor/POC names live only in Community posts, never in the course API</li>
+        <li>Next dates on Nexus: final deck + MVP due Sat 12 Dec, 12:00 PM; BSL Demo Day Mon 14 Dec. Watched daily by task&nbsp;09</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="checks">
+  <h2>Nine checks</h2>
+  <p class="dek">The same kill-switch / sizing / boundary framework used to grade whether an automation should exist at all, applied honestly to Mondae as it stands today.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:18%">Check</th><th>Your evidence from the system</th><th style="width:9%">Pass / Fail</th></tr></thead>
+    <tbody>
+      <tr class="group-row kill"><td colspan="3">Kill switches &mdash; any No = do not build</td></tr>
+      <tr><td><span class="chk-title">01 Problem real</span><span class="chk-q">Is there documented, ongoing evidence of pain?</span></td><td>Deadlines and pre-reads buried across Nexus, Gmail and Drive, checked manually five times a day before Mondae existed; missed/at-risk items were the recurring pattern this was built to stop.</td><td class="verdict yes">YES</td></tr>
+      <tr><td><span class="chk-title">02 Workflow repeated</span><span class="chk-q">Does this task recur regularly?</span></td><td>Daily Nexus checks, daily digests, email watches, a weekly review, and now a daily attendance refresh &mdash; all were manual habits before automation, each with its own recurring cadence.</td><td class="verdict yes">YES</td></tr>
+      <tr><td><span class="chk-title">03 Input available</span><span class="chk-q">Do all inputs exist and are they accessible now?</span></td><td>Nexus (API + built-in browser for its gaps), Gmail, Google Calendar, Google Drive and Granola are all connected and live on the Mesa account today.</td><td class="verdict yes">YES</td></tr>
+
+      <tr class="group-row sizing"><td colspan="3">Sizing &mdash; any No = build something smaller</td></tr>
+      <tr><td><span class="chk-title">04 Output valuable</span><span class="chk-q">Would someone pay for or act on your output?</span></td><td>The owner acts on it daily &mdash; attends sessions off the brief, submits assignments off the deadline events, sends drafts themself, plans around the attendance tracker.</td><td class="verdict yes">YES</td></tr>
+      <tr><td><span class="chk-title">05 Impact measurable</span><span class="chk-q">Can you track improvement with a number?</span></td><td><code>nexus-audit.md</code> and the attendance-status snapshot already log attendance %, days-overdue and submission status over time &mdash; the data exists, though no single before/after number has been pulled yet.</td><td class="verdict yes">YES</td></tr>
+      <tr><td><span class="chk-title">08 ROI worth it</span><span class="chk-q">Does the benefit clearly outweigh build and running cost?</span></td><td>Running cost is scheduled-task credits only (actively cut 2026-10-20 and 2026-11-03); benefit is five apps' worth of daily manual checking removed and zero missed deadlines since launch. Clear.</td><td class="verdict yes">YES</td></tr>
+
+      <tr class="group-row boundary"><td colspan="3">Boundary &mdash; any No = build the tool, human stays here</td></tr>
+      <tr><td><span class="chk-title">06 Failure risk OK</span><span class="chk-q">If the AI gets it wrong, what's the consequence?</span></td><td>Worst case for most tasks is a wrong note in a digest or a duplicate draft &mdash; low stakes, self-corrected on the next read.</td><td class="verdict yes">YES</td></tr>
+      <tr><td><span class="chk-title">07 Judgment protected</span><span class="chk-q">Does a human review before anything consequential happens?</span></td><td>Changed 2026-12-04, at the owner's explicit instruction: the Nexus API check follows Nexus strictly and corrects Google Calendar on its own, including deleting events no longer on Nexus, then notifies them. The gate was removed because asking first left stale events (Demo Day, Building Time) on their calendar. Guardrails: it only deletes Nexus-mirror events (never their personal events or live DEADLINE events), re-checks that day on Nexus first, and logs every change to <code>pending-calendar-deletes.md</code>. Calendar events are recoverable, so the risk is low; the rule's first real run is tonight.</td><td class="verdict yes">YES</td></tr>
+      <tr><td><span class="chk-title">09 Owner clear</span><span class="chk-q">Is one person accountable for the output?</span></td><td>The owner reviews and acts on everything Mondae produces; no output reaches anyone else without them.</td><td class="verdict yes">YES</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout" style="margin-top:18px">
+    <strong>Changed 2026-12-04:</strong> check 07, Judgment protected, still passes, but the review gate on calendar deletes was deliberately moved from ask-first to notify-after by the owner. Every send, reply and submission is still their alone. All nine checks pass as built.
+  </div>
+</section>
+
+<section id="prebuild">
+  <h2>The 5 pre-build steps</h2>
+  <p class="dek">the course mentor's framework, from Mesa's Term 2 AI course (sequence: 9 checks &rarr; pre-build decisions &rarr; components map). The 9 checks ask "can you build this with AI"; these 5 ask the harder question &mdash; "will building it actually change anything" &mdash; applied honestly to Mondae as it stands, not retrofitted to look complete.</p>
+  <ol class="how-steps">
+    <li><span class="num">1</span><div><span class="t">Outcome definition &mdash; not time saved, the real thing that changes</span><p class="d">The outcome isn't "checks five apps so I don't have to" (that's time saved, the same intermediate metric the Klarna case warns against). It's: zero missed deadlines/sessions, and Term 2 attendance never crossing the 50% re-exam-fee line or falling below the 75% target. Most of Mondae's nine tasks still optimize for the intermediate metric (digests sent, drafts created); the attendance alerting is the one piece actually built around the real outcome.</p></div></li>
+    <li><span class="num">2</span><div><span class="t">Baseline &mdash; never formally measured before launch</span><p class="d">No "before" number was ever pulled &mdash; no missed-deadlines-per-month count, no pre-Mondae attendance trend. What exists instead is anecdotal: five apps checked manually, items falling through before this was built. Gap, same as Option C's single-incident baseline in the framework example: honest, but weaker than Option A's documented 28&ndash;34 lakh figure.</p></div></li>
+    <li><span class="num">3</span><div><span class="t">Workflow redesign &mdash; mapped, with the human kept exactly where judgment matters</span><p class="d">Upstream: Nexus postings, Gmail, Calendar, Granola notes. Automation scope: capture, dedup, draft, file, refresh. Downstream, kept human: every send, every reply, every submission (calendar deletes of stale Nexus-mirror events were delegated to the automation on 2026-12-04, with a message right after). This is the one step Mondae does cleanly &mdash; it's the whole point of the review-gate design in the <a href="#architecture" style="color:var(--accent)">component map</a>.</p></div></li>
+    <li><span class="num">4</span><div><span class="t">Measurement plan &mdash; the data exists, the plan doesn't</span><p class="d"><code>nexus-audit.md</code> and <code>attendance-dashboard-status.md</code> log the raw numbers over time (attendance %, days-overdue, submission status), but nobody has defined what "working" looks like as a tracked metric &mdash; e.g. missed-deadlines-per-month trending to zero, or attendance holding above 75% through end of term. The live tracker page, paired with this task's threshold alerts, is the closest thing to a real measurement surface; it still needs a stated target and a review cadence, not just raw data sitting there.</p></div></li>
+    <li><span class="num">5</span><div><span class="t">Kill criterion &mdash; not formally defined anywhere</span><p class="d">The closest thing today is treating any blank, silent, or wrong output as a signal to stop and investigate &mdash; that's a correctness check, not an outcome one. A real kill criterion would be, e.g.: if a course's attendance crosses the 50% line without the daily alert firing, or if three or more deadline events are missed in a term despite the full-check task reporting SUCCEEDED every time, stop and redesign that task rather than patch around it.</p></div></li>
+  </ol>
+  <div class="callout cut" style="margin-top:18px">
+    <strong>Where this leaves Mondae:</strong> steps 3 is solid, step 1 is half-solid (true for the attendance tracking, not yet for the other nine tasks), and steps 2, 4 and 5 are gaps &mdash; no real baseline, no stated success metric beyond raw logs, no defined kill criterion. Worth treating as the next round of hardening, the same way the Nine checks' "THE CUT" became the open item it is today.
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills in use</h2>
+  <p class="dek">Claude Skills (not Mesa course skills) that the owner runs on top of Mondae and their other builds &mdash; tracked here since joining Mesa, and updated whenever a new one is adopted. Each skill has its own why/how doc, linked in its row (those pages are private until shared). Mesa Deal Desk's capture skill is the course's own, not the owner's, and is left off this list.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th style="width:24%">Skill</th><th style="width:20%">Source</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>mesa-ai-build-checks-and-guardrails</strong></td><td>The owner's own, built from the course mentor's Mesa AI sessions. Reviewed and split into core + references 2026-12-08</td><td>Runs the 9 checks, 5 pre-build steps, components map, guardrails and evals in one pass whenever the owner says "build checks," "build guardrails," or starts a Mesa AI case/build &mdash; the same two frameworks behind the <a href="#checks" style="color:var(--accent)">Nine checks</a> and <a href="#prebuild" style="color:var(--accent)">5 pre-build steps</a> sections above. Doc: <a href="https://claude.ai/artifact/GDW3aziaJ19j47M6ZTTuK2" style="color:var(--accent)">skill doc</a>.</td></tr>
+      <tr><td><strong>design-inspiration</strong></td><td>The owner's own, created with Claude in chat (Oct 2026). Cleaned up 2026-12-08</td><td>Finds real UI/UX references and agrees a design direction before writing any layout/styling code; always ships light and dark themes. Doc: <a href="https://claude.ai/artifact/GDEDv4ny4JQbhD1ctpvbs4" style="color:var(--accent)">skill doc</a>.</td></tr>
+      <tr><td><strong>website-breakdown</strong></td><td>In the owner's skill list; origin not confirmed. Tested and fixed 2026-12-08</td><td>Breaks a website down into an inventory of motions and interactions with a clickable explorer, then writes a build prompt for the items he picks. Doc: <a href="https://claude.ai/artifact/CbdCwzP62vxsyxZTDfieGi" style="color:var(--accent)">skill doc</a>.</td></tr>
+      <tr><td><strong>build-documentation</strong></td><td>The owner's own, created 2026-12-08</td><td>Generates a Mondae-style page, a README and (for skills) an install zip for any bot, agent, skill or build. This page is the model it follows. Doc: <a href="https://claude.ai/artifact/PNeRVLdfXpDG7YtH8kBEaN" style="color:var(--accent)">skill doc</a>.</td></tr>
+      <tr><td><strong>skill-breakdown</strong></td><td>Created 2026-12-08</td><td>Scans a downloaded skill without running it: file inventory, hard rules and guardrails, bug sweep, security sweep and a verdict. Doc: <a href="https://claude.ai/artifact/XC4kdgq1DPx8aVqtq1dAYM" style="color:var(--accent)">skill doc</a>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="playbook">
+  <h2>Build playbook skill</h2>
+  <p class="dek">The reusable skill that applies the course mentor's build rules to every Mesa case and every new build, so the 9 checks, 5 pre-build steps and components map are never skipped. Added 13 Nov 2026.</p>
+  <ul class="open-list">
+    <li><span class="mark">&#8250;</span><span><strong>Skill name:</strong> <code>Mesa AI Build checks and guardrails</code> (<code>mesa-ai-build-checks-and-guardrails</code>). Fires when the owner says <em>build checks</em>, <em>build guardrails</em> or <em>build requirements</em>, or starts a Mesa AI case or a new app, automation or agent.</span></li>
+    <li><span class="mark">&#8250;</span><span><strong>What each phrase runs:</strong> build checks = Part A (Automation Brief, 9 checks plus the Cut, 5 pre-build steps, components map, first Claude Code prompt, evals deploy gate). Build guardrails = Part B (guardrails, quantified feedback loop, evals, agents, cost, scraping, after launch), asking the owner about anything missing. Build requirements = A then B, then the output pack.</span></li>
+    <li><span class="mark">&#8250;</span><span><strong>Rules:</strong> Part A is compulsory and kept in full, nothing invented (evidence only from the case or the owner's answers); Part B is a question bank, asked in batches of up to 4. A failed kill-switch check stops the build.</span></li>
+    <li><span class="mark">&#8250;</span><span><strong>How it stays current:</strong> Step 0 of the skill reads the live playbook doc (Claude Docs, <em>the course mentor's AI Building Playbook &ndash; Rules &amp; Guardrails</em>) before every run, and the doc wins over the skill's built-in baseline. A scheduled task (daily, 21:17 IST) pulls new the course mentor sessions from Granola and adds only what they stated, with a dated Update log row. A skill file cannot edit itself, so the built-in baseline only changes when it is re-saved; the doc carries the newer rules in between.</span></li>
+    <li><span class="mark">&#8250;</span><span><strong>Claude Code companion:</strong> a <code>CLAUDE.md</code> template that gates code behind the brief, 9 checks, 5 steps and components map, runs a guardrail audit (present, missing, weak) before each commit, and keeps <code>docs/PROJECT_CONTEXT.md</code> plus an append-only <code>docs/CHANGE_LOG.md</code> (what, why, how, files, guardrails affected, how to revert) so any other Claude Code session can read the project's state.</span></li>
+    <li><span class="mark">&#8250;</span><span><strong>Portable copy:</strong> a downloadable zip of the skill with a snapshot of the playbook (13 Nov 2026) for uploading to a different Claude; the snapshot does not update itself.</span></li>
+    <li><span class="mark">&#8250;</span><span><strong>Source material:</strong> the course mentor's AI sessions (7 Oct to 12 Nov 2026) and MESA Case 01 (Meera and the Content Backlog) problem statement and answer key. Homework from 12 Nov: run the Nexus VC deal-evaluation case through the 9 checks, components map and evals table.</span></li>
+  </ul>
+</section>
+
+<section id="memory">
+  <h2>Shared memory files</h2>
+  <p class="dek">The only channel every task uses to coordinate &mdash; one task writes, another reads, on its own schedule. The attendance task used to be the one exception, writing straight to a Dashboard artifact's database; since that artifact was retired 2026-11-13 it writes a plain memory file like everything else, plus a nightly edit to the separate live tracker's own snapshot.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>File</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td class="pathname">nexus-api-state.md</td><td>Tiny fingerprint the Nexus API check compares against each run (assignment, announcement and schedule ids), so a run with no changes exits early</td></tr>
+      <tr><td class="pathname">pending-calendar-deletes.md</td><td>Log of calendar corrections the Nexus API check made, and any it couldn't</td></tr>
+      <tr><td class="pathname">alert-dedup.md</td><td>Stops the same urgent item being flagged twice across tasks</td></tr>
+      <tr><td class="pathname">nexus-audit.md</td><td>Daily/per-firing LMS snapshot &mdash; calendar, assignments, attendance, grades, announcements</td></tr>
+      <tr><td class="pathname">course-resources.md</td><td>Baseline of every course's Resources tab, diffed each full audit</td></tr>
+      <tr><td class="pathname">email-watch-status.md</td><td>Gmail time-sensitive watch log</td></tr>
+      <tr><td class="pathname">term1-filed-meetings.md</td><td>Granola-meeting-to-Drive filing dedup log, now covers both terms</td></tr>
+      <tr><td class="pathname">drive-structure.md</td><td>Mesa &gt; Term &gt; Course &gt; Meeting Notes folder-ID map &mdash; the only Drive-filing mechanism left</td></tr>
+      <tr><td class="pathname">morning-digest-status.md</td><td>Retired 2026-12-01 (morning digest is now part of the Nexus API check)</td></tr>
+      <tr><td class="pathname">preread-email-status.md</td><td>Retired 2026-12-01 (pre-read email is now tracked inside nexus-api-state)</td></tr>
+      <tr><td class="pathname">documents-log.md</td><td>Every document found during the day, trimmed nightly after mirroring into the Documents Index doc</td></tr>
+      <tr><td class="pathname">class-brief-sent.md</td><td>Retired 2026-12-01 (the Brief Me Before Class task was deleted)</td></tr>
+      <tr><td class="pathname">attendance-dashboard-status.md</td><td>Daily snapshot the Attendance Threshold Alerts task writes &mdash; per-course attended/remaining, used for alerting and for refreshing the live tracker's embedded snapshot</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:.85rem;color:var(--fg-dim);margin-top:14px;margin-bottom:0">Retired but kept for history: <code>clean-this-up-status.md</code> (dead task, deleted) and <code>case-competition-calendar.md</code> (task deleted, nothing reads it).</p>
+</section>
+
+<section id="replicate">
+  <h2>Replicate this</h2>
+  <p class="dek">A single prompt that rebuilds the whole system from scratch in a new Cowork project &mdash; same ten tasks, same guardrails, same shared-memory coordination. Nothing to upload or attach: just copy the text below and paste it as a normal chat message. Paste it into a fresh chat with the same connectors available, and answer the placeholders it asks for.</p>
+
+  <ol class="how-steps" style="margin-bottom:22px">
+    <li><span class="num">1</span><div><span class="t">Connect your tools first, before pasting anything &mdash; and do it on your school account.</span><p class="d">In Cowork, connect Gmail, Google Calendar, Google Drive, your school's LMS if it has its own connector (ask Claude to check, or search for it by name), and a meeting-notes tool if you use one for classes or group work (Granola, Otter, Fireflies, or similar &mdash; skip this one if you don't use any) &mdash; using your school email account rather than a personal one &mdash; that's where your course mail, calendar invites and Drive folders actually live, and it keeps school automation separate from personal inbox/calendar clutter. Connect before pasting the prompt, not after: the build step itself needs to call these tools &mdash; to read your real course list, create an actual Drive folder structure, create a real calendar event to test &mdash; and if a connector isn't live yet, it can't verify any of that and will either skip it, guess, or stop and ask again later anyway.</p></div></li>
+    <li><span class="num">2</span><div><span class="t">Start a fresh chat in its own Cowork project.</span><p class="d">Don't paste it into an existing conversation with other context in it &mdash; a clean project keeps its shared memory files from colliding with anything else.</p></div></li>
+    <li><span class="num">3</span><div><span class="t">Paste the prompt below, as-is.</span><p class="d">It will ask you a round of questions first (what to call the system, your name and school, your LMS, your email, your course list, your timezone, and whether you want an attendance tracker). Answer honestly and specifically &mdash; vague answers here mean vague tasks later.</p></div></li>
+    <li><span class="num">4</span><div><span class="t">Let it build, then read the one-page summary it gives you.</span><p class="d">Check the task list it describes against what you actually asked for before moving on &mdash; it's much easier to correct scope now than after ten tasks are already scheduled.</p></div></li>
+    <li><span class="num">5</span><div><span class="t">Check each scheduled task's approval setting.</span><p class="d">Some actions (like a calendar delete) are designed to stop and wait for your yes &mdash; make sure that's actually how it's configured, not set to approve everything automatically.</p></div></li>
+    <li><span class="num">6</span><div><span class="t">Watch it closely for the first week.</span><p class="d">Treat early outputs as a draft of the system, not a finished one. When something's wrong (a missed event, a wrong time, a duplicate alert), tell it to fix the root cause in the task's own prompt &mdash; not just this one output &mdash; the same way this page documents real fixes rather than one-off patches.</p></div></li>
+  </ol>
+
+  <div class="replicate-block">
+    <button class="copy-btn" onclick="window.mondaeCopy(this)">Copy prompt</button>
+    <pre id="replicate-text">Build me a personal automation system like this one (modeled on a system called &quot;Mondae&quot;): a set of Cowork scheduled tasks that run my school life on top of an LMS, Gmail, Google Calendar, Google Drive and a meeting-notes tool, coordinating only through shared project memory files, never by calling each other directly.
+
+BEFORE building anything, ask me for:
+- What I want to call this system &mdash; give it its own name and use that name throughout (the original is called &quot;Mondae&quot;; this one should get its own)
+- My name, and my school/program name (for addressing me correctly and labeling drafts, digests and files)
+- My school's LMS name and whether it has an MCP/API connector, or only a logged-in browser session
+- My school email address (for drafts and self-addressed alerts &mdash; never send to anyone else without my explicit go-ahead each time)
+- My current term's course list and Drive folder structure (or ask to create one: Root &gt; Term &gt; Course &gt; Meeting Notes)
+- My timezone
+- Whether I want an attendance tracker, and if so, my attendance target % and any secondary threshold (e.g. a re-exam-fee cutoff)
+- Any live project/case assignment I want tracked by keyword from announcements (name + any known teammate/case name)
+
+STANDING RULES (apply to every task, no exceptions):
+1. A task firing on schedule and reporting success is NOT evidence it worked. Only demonstrable, real output counts. If output is blank, silent, or wrong, investigate and report root cause &mdash; don't just note the failure.
+2. Never disable, delete, or change the cadence of any task without asking me first.
+3. Never send an email or message to anyone but me. Gmail actions are create_draft only, never send, except for self-addressed alerts to my own inbox.
+4. Any calendar DELETE must be confirmed with me before it happens, not just reported after.
+5. Every task writes its state to a named shared memory file under this project, never relies on the task's own run history or conversation memory (each firing starts with zero memory of the last run).
+6. Keep cost in mind: don't re-scan a source system in a compiler-only task (digests, summaries) &mdash; read only from memory files already written by another task.
+7. When something fails silently for multiple runs while still reporting SUCCEEDED, the fix is to periodically compare against the real external state (e.g. list the actual Drive folder, not just trust the written log) &mdash; call this out explicitly in any task that files or copies things externally.
+
+BUILD THESE TASKS (adjust cadence to my timezone's school hours):
+1. Full LMS check, 3x/day on weekday school hours. Each firing: diff the calendar against what's already on my Google Calendar and push corrections; check assignments and auto-create draft emails + deadline calendar events for new ones; check attendance and grades (never predict unreleased grades); check announcements and notifications. Once a day only, do a browser-based pass for anything the API doesn't expose. Write everything to a dated audit memory file.
+2. Hourly class-brief task: look ~2 hours ahead, and for any session with pre-read material now available that hasn't been briefed yet, message me and email me the material. If nothing's found yet, say nothing and recheck next hour &mdash; don't nag.
+3. Email watch, every ~2-3 hours during the day: scan my school Gmail for genuinely time-sensitive items only (deadlines, RSVPs, opt-ins &mdash; not receipts or marketing). Dedup against a shared alert log so nothing is flagged twice across tasks.
+4. Morning digest, once daily: compile yesterday's/today's audit findings into one message. Compiler only &mdash; don't re-scan anything.
+5. Meeting-notes sync, a few times a day: file new meeting notes into the matching course's Drive folder, matched by instructor/course identity (not keyword similarity &mdash; that's how mis-filing bugs happen). Send a recap on the day's last firing.
+6. A weekly digest (pick a day): propose a short recap or post-topic idea from the week's activity, read-only, never posts or sends anything itself.
+7. End-of-day summary, once daily, compiler-only: roll the day's findings into one nightly message, mirror it into a standing running doc, then trim the daily log to a rolling window (e.g. 7 days).
+8. A weekly deadline brief (pick a day): build a short status file (PDF if possible) of every open deadline from the audit data, flagging anything stale or ambiguous as VERIFY, and deliver it as a file.
+9. A once-daily consolidated pre-read email: list every session happening today with its pre-read material, or skip the email entirely if nothing's found for any session today (don't send a "nothing found" email).
+10. If I asked for an attendance tracker: a once-daily refresh task that pulls current attendance per course, updates a small dashboard (tiles + a per-course table + a what-if planner), and alerts me only when a course newly crosses the target % or the secondary threshold I gave you. Keep closed terms shown as final-only, not re-computed.
+
+SHARED MEMORY FILES to create and keep current (one fact-domain per file, read before writing, update rather than overwrite where possible):
+- alert-dedup &mdash; cross-task log of what's already been flagged, so nothing repeats
+- lms-audit &mdash; the latest full snapshot: calendar, assignments, attendance, grades, announcements
+- email-watch-status &mdash; last Gmail check timestamp + what's already flagged
+- documents-log &mdash; rolling log of documents/links found, trimmed nightly into the standing doc
+- drive-structure &mdash; the folder-ID map for filing meeting notes
+- course-resources &mdash; baseline of each course's resources, to diff against on each full check
+- class-brief-sent / morning-digest-status / preread-email-status &mdash; send-once guards so nothing double-sends
+- attendance-dashboard-status &mdash; if built, the latest per-course attendance snapshot
+
+If I named a live project or case assignment to track: create one memory file for it, and have the email-watch and full-check tasks flag anything mentioning its name or keywords from announcements/notifications, since some program blocks have no course-content API coverage at all and this is the only way to catch updates.
+
+Build everything to run as isolated, fresh-session scheduled tasks with no direct task-to-task calls. When you're done, give me a one-page summary of what you built, under the name I gave it, its cadence, and what each task reads and writes &mdash; and keep that summary current every time something changes, the same way this page is kept current for Mondae, the system this one is modeled on.</pre>
+  </div>
+</section>
+
+<footer>
+  <span>Mondae &middot; Mesa School of Business &middot; by Vishweshwar Gupta Komaravelli</span>
+  <span>Last updated 2026-12-08</span>
+</footer>
+
+</div>
+
+<script>
+window.mondaeCopy = function(btn){
+  try{
+    var text = document.getElementById('replicate-text').innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = 'Copy prompt'; btn.classList.remove('copied'); }, 1800);
+      }).catch(function(){ btn.textContent = 'Select the text above'; });
+    } else {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById('replicate-text'));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Selected — Cmd/Ctrl+C';
+    }
+  }catch(e){
+    btn.textContent = 'Select the text above';
+  }
+};
+</script>
+
+</body></html>
