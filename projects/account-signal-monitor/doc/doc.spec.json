@@ -1,0 +1,212 @@
+{
+ "title": "Account Signal Monitor: project case study",
+ "brand": "Account Signal Monitor",
+ "kicker": "Project case study \u00b7 sales intelligence \u00b7 fresh buying signals, ranked every morning",
+ "headline": "A monitor that watches 50 target accounts daily, finds verified trigger events in the news, ranks each account from 1 to 10, and emails a Hot List every morning.",
+ "lead": "Reaching out with no reason is noise, and two weeks late is too late. This app finds real events, scores them in code (not by the model), explains why an account matters now, and never overwrites anything the seller wrote. Notes, CRM fields and system fields are separated and the separation is enforced three ways.",
+ "pills": [
+  {
+   "n": "50",
+   "l": "Accounts watched"
+  },
+  {
+   "n": "2",
+   "l": "Daily jobs"
+  },
+  {
+   "n": "6+7",
+   "l": "Gates plus validators"
+  },
+  {
+   "n": "3",
+   "l": "Ways ownership is enforced"
+  }
+ ],
+ "search": "Case study of a B2B account signal monitor: daily news ingest, verification gates, Gemini fact extraction, scoring in code, time decay, morning Hot List email, CRM sync, write-safety guarantees.",
+ "footer": "Account Signal Monitor \u00b7 project case study",
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "why",
+   "title": "The brief",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The target was a seller of time, attendance, shifts, leave and payroll software to mid-market companies in India. The tool had to be trustworthy enough to act on: verified events only, a stored reason for every score, and no surprises in the seller's own data."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Goal",
+      "How the build serves it"
+     ],
+     "rows": [
+      [
+       "Timely",
+       "Ingest at 06:00 and a morning job at 08:00 India time, every day"
+      ],
+      [
+       "Verified",
+       "Six gates in code, then fact extraction into a fixed schema, then seven validators"
+      ],
+      [
+       "Explainable",
+       "Every score has a stored breakdown shown as why this rating"
+      ],
+      [
+       "Respectful of the seller's work",
+       "The system can only write its own columns"
+      ]
+     ]
+    }
+   ],
+   "dek": "A seller of workforce software needs to know the moment an account has a reason to talk."
+  },
+  {
+   "id": "how",
+   "title": "How it works",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Discover.",
+       "d": "News is found through RSS search, with a fallback source, then fetched from the publisher, respecting robots rules and throttling."
+      },
+      {
+       "t": "Verify and extract.",
+       "d": "Gates reject weak items; Gemini extracts facts into a fixed JSON schema; validators check the result."
+      },
+      {
+       "t": "Cluster.",
+       "d": "One story from several outlets counts once."
+      },
+      {
+       "t": "Score in code.",
+       "d": "Best event plus half the second best, plus fit, relationship, activity, convergence and competitor mention, with time decay. Bands: Hot, Warm, Cold."
+      },
+      {
+       "t": "Lanes.",
+       "d": "Prospects get outreach; customers get churn risk, expansion or re-engage."
+      },
+      {
+       "t": "Morning email.",
+       "d": "A Hot List of the top 10, never padded: new accounts, updates on accounts already sent, and a one-line still on the list. A send lock prevents doubles."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Stack and parts",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Part",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "Next.js on Vercel with scheduled jobs",
+       "Dashboard, ingest and the morning job"
+      ],
+      [
+       "Supabase Postgres (with an in-process Postgres for local runs)",
+       "Accounts, events, scores"
+      ],
+      [
+       "Gemini Flash",
+       "Fact extraction only"
+      ],
+      [
+       "cheerio, XML parser, robots parser",
+       "Fetching and reading publisher pages politely"
+      ],
+      [
+       "Resend",
+       "The morning email"
+      ],
+      [
+       "GSAP",
+       "Dashboard motion"
+      ]
+     ],
+     "mono_cols": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "title": "Guardrails",
+   "blocks": [
+    {
+     "type": "limits",
+     "items": [
+      {
+       "title": "Three column groups",
+       "text": "Seller-owned, CRM-owned and system-owned, each written by one party only."
+      },
+      {
+       "title": "Enforced three ways",
+       "text": "In code (it throws), in the database (a trigger) and in a test that checks notes stay byte-identical after a full run."
+      },
+      {
+       "title": "Scoring is not AI",
+       "text": "The model extracts facts; code decides the score."
+      },
+      {
+       "title": "Hot needs a fresh confirmed event",
+       "text": "No Hot rating from fit alone."
+      },
+      {
+       "title": "CI protects the context file",
+       "text": "The build fails if code changes without the project context file."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Testing and what I learned",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The repo has a test suite including the write-safety test, an eval folder, and a documented checklist, decisions log, components map and demo script. The components map is kept as an image in the docs."
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "mark": "open",
+       "text": "The sign-in on the test build is open by design; real use needs proper auth."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repo",
+   "title": "Code and how to reuse it",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The code is public: [account-signal-monitor on GitHub](https://github.com/Vishweshwar-Mesa/account-signal-monitor). Read `docs/PROJECT_CONTEXT.md` first, then `docs/DECISIONS.md` and `docs/BUILD_CHECKLIST.md`."
+    },
+    {
+     "type": "p",
+     "text": "Secrets live in environment variables only; each repo ships a `.env.example` with names and no values. The repo's own context file is the place to start if you want to continue the build."
+    }
+   ],
+   "nav": "Code"
+  }
+ ],
+ "creator": "Vishweshwar Gupta Komaravelli",
+ "feedback_url": "https://github.com/Vishweshwar-Mesa/claude-skills/issues",
+ "feedback_label": "open an issue on GitHub",
+ "repo_url": "https://github.com/Vishweshwar-Mesa/account-signal-monitor"
+}

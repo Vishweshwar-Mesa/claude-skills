@@ -23,6 +23,18 @@ Each thing lives in its own folder with a Mondae-style doc (why, how, component 
 ## Agents
 None filed here yet. Each gets its own `agents/<name>/` folder.
 
+## Projects
+| Project | What it does | Docs |
+|---|---|---|
+| `aangan-inbound-calls-agent` | An AI voice agent answers every call to an interior design firm, qualifies the caller, and hands the right people a booked consultation, a brief and a CRM deal. | [doc](projects/aangan-inbound-calls-agent/doc/README.md) · [page](projects/aangan-inbound-calls-agent/doc/index.html) |
+| `account-signal-monitor` | A monitor that watches 50 target accounts daily, finds verified trigger events in the news, ranks each account from 1 to 10, and emails a Hot List every morning. | [doc](projects/account-signal-monitor/doc/README.md) · [page](projects/account-signal-monitor/doc/index.html) |
+| `franchise-engine` | An engine that screens franchise applicants, enforces a never-two-stores-in-one-pin rule and territory limits, and explains every decision in a reason ledger. AI explains; it never decides. | [doc](projects/franchise-engine/doc/README.md) · [page](projects/franchise-engine/doc/index.html) |
+| `glowleaf-creator-outreach` | Upload a creator roster and every creator gets an invitation, replies are handled within approved fees, and each invitation ends as confirmed, declined, no response or escalated. | [doc](projects/glowleaf-creator-outreach/doc/README.md) · [page](projects/glowleaf-creator-outreach/doc/index.html) |
+| `kargo-hr-dashboard` | A ranked-shortlist tool that scores CVs against a rubric built from past best hires, explains each score with evidence, and never sends anything without a human confirming. | [doc](projects/kargo-hr-dashboard/doc/README.md) · [page](projects/kargo-hr-dashboard/doc/index.html) |
+| `meera-voice-bot` | A Telegram bot that turns a raw note into a LinkedIn post draft in the writer's own voice, and refuses to draft anything not worth posting. | [doc](projects/meera-voice-bot/doc/README.md) · [page](projects/meera-voice-bot/doc/index.html) |
+| `movie-match` | A movie and series matchmaker for two people who can never agree: each answers independently, both swipe, and a match shows exactly where to stream it in India. | [doc](projects/movie-match/doc/README.md) · [page](projects/movie-match/doc/index.html) |
+| `phlatbot` | A flat-search helper that captures each flatmate's constraints, filters listings with plain rules, and runs a blind vote. It never picks a flat for them. | [doc](projects/phlatbot/doc/README.md) · [page](projects/phlatbot/doc/index.html) |
+
 ## Install a skill
 Download `dist/<name>.skill`, then add it in your Claude app under Settings, Skills. Each doc has a Replicate section with the exact steps and the files.
 

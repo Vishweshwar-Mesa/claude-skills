@@ -1,0 +1,200 @@
+{
+ "title": "Phlatmatch: project case study",
+ "brand": "Phlatmatch",
+ "kicker": "Project case study \u00b7 group decision tool \u00b7 flat hunting for three flatmates",
+ "headline": "A flat-search helper that captures each flatmate's constraints, filters listings with plain rules, and runs a blind vote. It never picks a flat for them.",
+ "lead": "Three people looking for one flat means three sets of constraints and endless group chats. Each person gets a private link to set theirs; listings arrive by forwarding them to a Telegram bot; a deterministic engine does the filtering; and the vote is revealed only once everyone has voted.",
+ "pills": [
+  {
+   "n": "3",
+   "l": "People, 3 private links"
+  },
+  {
+   "n": "3",
+   "l": "Narrow AI jobs"
+  },
+  {
+   "n": "Top 3",
+   "l": "Shortlist for voting"
+  },
+  {
+   "n": "6",
+   "l": "Test files"
+  }
+ ],
+ "search": "Case study of a flat-hunting group decision app: per-person private links, hard and soft constraints, deterministic listing filter, Telegram listing intake, blind vote reveal, installable web app.",
+ "footer": "Phlatmatch \u00b7 project case study",
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "why",
+   "title": "The brief",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The tool makes each person's constraints explicit up front, applies them the same way to every listing, and structures a blind vote. The decision stays with the group."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Decision",
+      "Choice"
+     ],
+     "rows": [
+      [
+       "Rent limit",
+       "Each person's share, compared against the monthly rent divided by three"
+      ],
+      [
+       "A factor the listing does not mention",
+       "Counts as zero and shows as no data, distinct from an explicit no"
+      ],
+      [
+       "Missing must-have details",
+       "The bot asks the person who submitted the listing, in one message"
+      ],
+      [
+       "Shortlist",
+       "Top 3 go to a vote; other qualifying listings appear as also qualified"
+      ]
+     ]
+    }
+   ],
+   "dek": "Group decisions fail when preferences stay implicit and the loudest person wins."
+  },
+  {
+   "id": "how",
+   "title": "How it works",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Everyone sets constraints.",
+       "d": "A private link per person opens an installable web app with Home, Constraints, Shortlist and History."
+      },
+      {
+       "t": "Listings come in through Telegram.",
+       "d": "Forward or paste a listing; the bot extracts the fields, asks about anything missing, then waits for a yes or edit."
+      },
+      {
+       "t": "Rules do the filtering.",
+       "d": "Hard constraints are checked deterministically, with fuzzy matching on no-go words that the person confirms in the app."
+      },
+      {
+       "t": "A digest goes out.",
+       "d": "A web push notification tells everyone the shortlist is ready; an empty day says so honestly."
+      },
+      {
+       "t": "Blind vote.",
+       "d": "Votes are revealed together, and the group decides."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Stack and parts",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Part",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "Next.js on Vercel",
+       "The web app; installable to a phone home screen"
+      ],
+      [
+       "Supabase Postgres",
+       "All data, service role only, with migrations in the repo"
+      ],
+      [
+       "Gemini",
+       "Only three jobs: extract listing fields, write the narrative from computed results, classify whether a custom factor is about housing"
+      ],
+      [
+       "Telegram bot",
+       "Listing intake only"
+      ],
+      [
+       "Leaflet maps, web push",
+       "Location view and the digest alert"
+      ]
+     ],
+     "mono_cols": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "title": "Guardrails",
+   "blocks": [
+    {
+     "type": "limits",
+     "items": [
+      {
+       "title": "Never picks a flat",
+       "text": "It structures the choice and stops there."
+      },
+      {
+       "title": "AI kept narrow",
+       "text": "Verdicts are computed by code; the model only extracts and explains."
+      },
+      {
+       "title": "Data locked down",
+       "text": "Row-level security is on with no policies, so only the server can read data."
+      },
+      {
+       "title": "Preview before production",
+       "text": "Work happens on a dev branch with a Vercel preview; main is release only."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Testing and what I learned",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The repo has a Vitest suite covering the rules and the engine. The decisions table in the repo records every choice agreed with the group, which turned out to be the most useful part to write down."
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "mark": "open",
+       "text": "Real-world listing formats vary a lot, so extraction needs more samples over time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repo",
+   "title": "Code and how to reuse it",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The code is public: [Phlatbot on GitHub](https://github.com/Vishweshwar-Mesa/Phlatbot). The README has the full decisions table and the development commands."
+    },
+    {
+     "type": "p",
+     "text": "Secrets live in environment variables only; each repo ships a `.env.example` with names and no values. The repo's own context file is the place to start if you want to continue the build."
+    }
+   ],
+   "nav": "Code"
+  }
+ ],
+ "creator": "Vishweshwar Gupta Komaravelli",
+ "feedback_url": "https://github.com/Vishweshwar-Mesa/claude-skills/issues",
+ "feedback_label": "open an issue on GitHub",
+ "repo_url": "https://github.com/Vishweshwar-Mesa/Phlatbot"
+}

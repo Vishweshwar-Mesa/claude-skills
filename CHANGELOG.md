@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-08 (projects)
+- New kind `project` (projects/<name>/): eight portfolio case studies for public repos (voice agent, hiring dashboard, Telegram post bot, flat-hunt app, movie picker, account signal monitor, creator outreach, franchise engine), each with brief, how it works, stack, guardrails, tests and a link to its GitHub repo. Landing page has a Projects filter; Source button links to the project's own repo.
+- Why: the page doubles as the owner's portfolio. How: read each repo's README and context files, wrote the pages in my own words (no client names, no personal names, no live URLs), scanned for secrets and personal details. Left out by owner's choice: expense-dashboard, broke-meter, chakhanasnacks. Private repos not included.
 ## 2026-12-08 (navigation)
 - Every doc page and the Mondae page now has a sticky "All docs" back link to the landing page; the landing page has search and Skills/Bots/Agents filters with a live count.
 - Why: no way back from a doc, and the landing page was static. How: render_doc.py adds the link from the repo's feedback URL (or home_url in the spec); publish_to_repo.py builds the search and filters; tested locally in a browser. Stays on GitHub Pages (no Vercel needed).

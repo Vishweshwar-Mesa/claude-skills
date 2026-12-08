@@ -1,0 +1,229 @@
+{
+ "title": "Creator Outreach: project case study",
+ "brand": "Creator Outreach",
+ "kicker": "Project case study \u00b7 outreach automation \u00b7 every invitation ends in one clear status",
+ "headline": "Upload a creator roster and every creator gets an invitation, replies are handled within approved fees, and each invitation ends as confirmed, declined, no response or escalated.",
+ "lead": "The manager uploads a sheet and gets one summary within two hours. The key design choice: the AI model only labels replies; a plain rules engine decides every action, so no clever email can talk the system into a higher fee.",
+ "pills": [
+  {
+   "n": "4",
+   "l": "Final statuses"
+  },
+  {
+   "n": "2h",
+   "l": "To one summary"
+  },
+  {
+   "n": "14",
+   "l": "Test files"
+  },
+  {
+   "n": "9+",
+   "l": "Guardrails, each tested"
+  }
+ ],
+ "search": "Case study of a creator outreach automation: roster upload, invitation emails, reply labelling by a model, deterministic fee rules, escalation, opt-out handling, idempotency, evals and cost limits.",
+ "footer": "Creator Outreach \u00b7 project case study",
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "why",
+   "title": "The brief",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The system sends the invitations, reads the replies and either confirms, counters once within the approved fee, or hands the case to a human. The manager gets one clear summary of where everyone ended up."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Final status",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       {
+        "pill": "CONFIRMED",
+        "kind": "yes"
+       },
+       "Agreed within the approved fee"
+      ],
+      [
+       {
+        "pill": "DECLINED",
+        "kind": "no"
+       },
+       "Creator said no or opted out; no more emails"
+      ],
+      [
+       {
+        "pill": "NO_RESPONSE",
+        "kind": "gap"
+       },
+       "No reply after one reminder"
+      ],
+      [
+       {
+        "pill": "ESCALATED",
+        "kind": "partial"
+       },
+       "Needs a human"
+      ]
+     ]
+    }
+   ],
+   "dek": "Negotiating fees with dozens of creators by email is repetitive and easy to get wrong."
+  },
+  {
+   "id": "how",
+   "title": "How it works",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Upload.",
+       "d": "A spreadsheet or JSON with a Creators sheet and an Invitations sheet. An incomplete file blocks all emails and tells the manager."
+      },
+      {
+       "t": "Invite.",
+       "d": "Each creator gets an invitation email, with idempotency keys so nothing sends twice."
+      },
+      {
+       "t": "Label replies.",
+       "d": "The model labels what a reply means. It never sees the maximum fee."
+      },
+      {
+       "t": "Decide.",
+       "d": "A rules engine chooses the action: confirm, one counter, one clarification, one reminder, or escalate."
+      },
+      {
+       "t": "Summarise.",
+       "d": "One creator outreach summary, in the manager's required line format, within two hours."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Stack and parts",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Part",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "Next.js on Vercel",
+       "App, API and scheduled timers"
+      ],
+      [
+       "Supabase Postgres",
+       "Invitations, counters, outbox, suppression list"
+      ],
+      [
+       "Model labeller with an offline fallback",
+       "Labels replies; falls back to rules if no model answers"
+      ],
+      [
+       "Gmail through OAuth, or an email API",
+       "Real sending, or a sandbox that stores and never sends"
+      ],
+      [
+       "zod, Vitest, GitHub Actions",
+       "Validation, tests, CI"
+      ],
+      [
+       "xlsx, GSAP",
+       "Reading rosters and dashboard motion"
+      ]
+     ],
+     "mono_cols": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "title": "Guardrails",
+   "blocks": [
+    {
+     "type": "limits",
+     "items": [
+      {
+       "title": "Fee cap",
+       "text": "Never agree above the maximum; every outgoing email is scanned and blocked if it states a higher fee."
+      },
+      {
+       "title": "Model kept blind",
+       "text": "The model never receives the maximum fee, and its output is validated; invalid output escalates."
+      },
+      {
+       "title": "One chance each",
+       "text": "One counter, one clarification and one reminder per invitation, enforced in the database."
+      },
+      {
+       "title": "Opt-out is final",
+       "text": "A suppression list is checked before every send."
+      },
+      {
+       "title": "Prompt injection",
+       "text": "Replies cannot change the rules because the model only labels."
+      },
+      {
+       "title": "Cost limits",
+       "text": "A cost log per call with an alert level and a kill level."
+      }
+     ]
+    }
+   ],
+   "dek": "Each guardrail exists in code and has a test or an eval."
+  },
+  {
+   "id": "tests",
+   "title": "Testing and what I learned",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Unit tests cover the rules, outbox, labeller and retries, and end-to-end evals run against a local sandbox. A sandbox mode stores emails instead of sending them, so the demo is safe, and a separate live mode sends from the manager's own mailbox. A 54-second demo video and a full set of docs (architecture, guardrails, runbook, API, cost, testing) sit in the repo."
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "mark": "done",
+       "text": "Guardrail table verified against tests and evals."
+      },
+      {
+       "mark": "open",
+       "text": "More real reply wording to widen the labeller's examples."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repo",
+   "title": "Code and how to reuse it",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The code is public: [glowleaf-creator-outreach on GitHub](https://github.com/Vishweshwar-Mesa/glowleaf-creator-outreach). The README has the API table and quick start that needs no keys."
+    },
+    {
+     "type": "p",
+     "text": "Secrets live in environment variables only; each repo ships a `.env.example` with names and no values. The repo's own context file is the place to start if you want to continue the build."
+    }
+   ],
+   "nav": "Code"
+  }
+ ],
+ "creator": "Vishweshwar Gupta Komaravelli",
+ "feedback_url": "https://github.com/Vishweshwar-Mesa/claude-skills/issues",
+ "feedback_label": "open an issue on GitHub",
+ "repo_url": "https://github.com/Vishweshwar-Mesa/glowleaf-creator-outreach"
+}

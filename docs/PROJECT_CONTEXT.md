@@ -11,3 +11,5 @@ Add a thing: `publish_to_repo.py . <folder> <spec> --kind skill|bot|agent`, or `
 Landing page: index.html at the root (built by publish_to_repo.py) lists every doc. Served by GitHub Pages once enabled in Settings > Pages (branch main, folder /root): https://vishweshwar-mesa.github.io/claude-skills/ . Doc pages work as plain web pages (download fallback in render_doc.py).
 
 HARD RULE: any change to a skill, bot or agent must be synced here in the same turn (docs, zip, CHANGELOG, this file, commit, push, verify live page). No asking, no claiming done before the push.
+
+Projects (portfolio): projects/<name>/doc/ holds each case study; generator source in projects/_source/make_projects.py. Public repos only; owner excluded expense-dashboard, broke-meter and chakhanasnacks. Private repos (portkey-passport-site, all-in-capital-screener, sprinto-outreach-agent, freshroots-demand-planning) are not filed until the owner makes them public.

@@ -1,0 +1,204 @@
+{
+ "title": "Franchise Partner Engine: project case study",
+ "brand": "Franchise Partner Engine",
+ "kicker": "Project case study \u00b7 hackathon build \u00b7 fair, explainable franchise selection",
+ "headline": "An engine that screens franchise applicants, enforces a never-two-stores-in-one-pin rule and territory limits, and explains every decision in a reason ledger. AI explains; it never decides.",
+ "lead": "Built for a hackathon case about a fashion retailer scaling through franchise partners, together with a teammate. Upload the applications sheet or load the sample data. A deterministic engine applies the rules, scores each applicant and records why. The app works fully with no AI at all.",
+ "pills": [
+  {
+   "n": "30",
+   "l": "Synthetic applicants in the demo"
+  },
+  {
+   "n": "3",
+   "l": "Demo onboarding records"
+  },
+  {
+   "n": "0",
+   "l": "Status changes by AI"
+  },
+  {
+   "n": "5",
+   "l": "Test files"
+  }
+ ],
+ "search": "Case study of a franchise partner screening engine: Excel upload, deterministic rules, territory capacity, reason ledger, AI explanations that never change a status, onboarding timeline and fallbacks.",
+ "footer": "Franchise Partner Engine \u00b7 project case study",
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "why",
+   "title": "The brief",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The business rule: never two stores in one pin code. Beyond that, territory capacity limits and editable checks. Every applicant needs a status, a score and a plain reason that a reviewer can read and challenge."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Goal",
+      "How the build serves it"
+     ],
+     "rows": [
+      [
+       "Consistent",
+       "One deterministic engine applies the same checks to everyone"
+      ],
+      [
+       "Explainable",
+       "A reason ledger lists every check and its result"
+      ],
+      [
+       "Safe with AI",
+       "AI rewrites explanations, rates business relevance (reviewers can override), and powers chat. It never changes a status or score"
+      ],
+      [
+       "Always demo-able",
+       "Every external dependency has a fallback, so the page never errors"
+      ]
+     ]
+    }
+   ],
+   "dek": "Choosing franchise partners by hand is slow, uneven and hard to defend."
+  },
+  {
+   "id": "how",
+   "title": "How it works",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Load applications.",
+       "d": "Upload the Excel in the template format or load the sample data."
+      },
+      {
+       "t": "Run the engine.",
+       "d": "Rules, territory capacity and editable checks produce statuses and scores."
+      },
+      {
+       "t": "Read the ledger.",
+       "d": "Each applicant has a reason ledger; AI can rewrite it in plain language."
+      },
+      {
+       "t": "Review.",
+       "d": "Reviewers can override relevance ratings and confirm flagged contradictions."
+      },
+      {
+       "t": "Onboard.",
+       "d": "Selected partners move into an onboarding timeline across stores, shown as a Gantt view."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Stack and parts",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Part",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "Next.js on Vercel",
+       "App and guide page"
+      ],
+      [
+       "Neon Postgres, private blob storage",
+       "Data and files, with browser storage as a fallback"
+      ],
+      [
+       "An AI gateway",
+       "Explanations, relevance ratings, chat; validated with zod"
+      ],
+      [
+       "shadcn/ui, zustand, GSAP",
+       "Plain UI, state, motion"
+      ],
+      [
+       "xlsx",
+       "Reading and exporting the applications sheet"
+      ]
+     ],
+     "mono_cols": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "title": "Ground rules",
+   "blocks": [
+    {
+     "type": "limits",
+     "items": [
+      {
+       "title": "No invented facts",
+       "text": "Gaps stay blank and editable; nothing is made up."
+      },
+      {
+       "title": "Official sources only",
+       "text": "General reference material comes from official sources, else the answer says to confirm with the brand's legal or accounting team."
+      },
+      {
+       "title": "AI never decides",
+       "text": "The engine always wins; model output is validated and only changes wording."
+      },
+      {
+       "title": "No login, no paywall",
+       "text": "The link must keep working for reviewers, so every dependency has a fallback."
+      },
+      {
+       "title": "Secrets never committed",
+       "text": "The example env file lists names only."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Testing and what I learned",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The repo has unit tests plus demo and end-to-end checks, a synthetic 30-applicant sheet with deliberate traps, and a change log that every change must update. The most useful lesson: writing the ground rules first made later decisions fast."
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "mark": "open",
+       "text": "Money terms in the onboarding demo are blank on purpose, because no real terms were given."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repo",
+   "title": "Code and how to reuse it",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The code is public: [franchise-engine on GitHub](https://github.com/Vishweshwar-Mesa/franchise-engine). `CLAUDE.md` is the project context file: architecture, decisions, env vars, how to run and deploy, and the change log."
+    },
+    {
+     "type": "p",
+     "text": "Secrets live in environment variables only; each repo ships a `.env.example` with names and no values. The repo's own context file is the place to start if you want to continue the build."
+    }
+   ],
+   "nav": "Code"
+  }
+ ],
+ "creator": "Vishweshwar Gupta Komaravelli",
+ "feedback_url": "https://github.com/Vishweshwar-Mesa/claude-skills/issues",
+ "feedback_label": "open an issue on GitHub",
+ "repo_url": "https://github.com/Vishweshwar-Mesa/franchise-engine"
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiring Dashboard: project case study</title>
+<meta name="claude:search" content="Case study of a hiring dashboard: CV upload, PII redaction before AI, duplicate detection, rubric scoring with evidence quotes, human confirmation before any message, prompt injection scan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11161D;--surface:#182029;--surface-2:#1F2833;--surface-3:#242F3B;--fg:#E8E3D8;--fg-dim:#9AA3AD;--rule:#2A3440;--accent:#D9A14D;--good:#5FB88A;--good-ink:#0E2119;--info:#6FA8D8;--info-ink:#0E1C27;--gap:#D97757;--gap-ink:#2A150C;--mono:#C7D0DA;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#F0EEE8;--surface:#FFFFFF;--surface-2:#E8E4DB;--surface-3:#DED8C9;--fg:#1C2127;--fg-dim:#5B6670;--rule:#D8D3C6;--accent:#B4793A;--good:#2F8F63;--good-ink:#E4F3EB;--info:#2E6DA4;--info-ink:#E6EFF6;--gap:#B85A36;--gap-ink:#F6E7DE;--mono:#3A4450;color-scheme:light}}
+:root[data-theme=light]{--bg:#F0EEE8;--surface:#FFFFFF;--surface-2:#E8E4DB;--surface-3:#DED8C9;--fg:#1C2127;--fg-dim:#5B6670;--rule:#D8D3C6;--accent:#B4793A;--good:#2F8F63;--good-ink:#E4F3EB;--info:#2E6DA4;--info-ink:#E6EFF6;--gap:#B85A36;--gap-ink:#F6E7DE;--mono:#3A4450;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;padding-inline:20px;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",ui-serif,serif;font-weight:600;text-wrap:balance;margin:0}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--mono)}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto}
+header.top{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);z-index:10;padding:12px 20px;margin-inline:-20px}
+.topbar{max-width:980px;margin:0 auto;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.brand{font-family:"Fraunces";font-weight:700;font-size:1.2rem}
+.back{color:var(--accent);text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}.back:hover{text-decoration:underline}
+.topbar nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;flex:1}
+.topbar nav a{color:var(--fg-dim);text-decoration:none}.topbar nav a:hover{color:var(--accent)}
+.theme-btn{background:var(--surface-3);border:1px solid var(--rule);color:var(--fg-dim);font-size:.75rem;padding:4px 12px;border-radius:8px;cursor:pointer}
+.hero{padding-block:52px 34px}
+.kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.hero h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;margin-bottom:14px}
+.lead{max-width:64ch;color:var(--fg-dim);font-size:1.08rem}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.meta-pill{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 16px;min-width:108px}
+.meta-pill .n{font-family:"Fraunces";font-weight:700;font-size:1.5rem}
+.meta-pill .l{font-size:.72rem;color:var(--fg-dim);letter-spacing:.04em;text-transform:uppercase}
+section{padding-block:38px;border-top:1px solid var(--rule)}
+section>h2{font-size:1.5rem;margin-bottom:6px}
+.dek{color:var(--fg-dim);max-width:70ch;margin:0 0 22px}
+.blk{margin-top:18px}.blk:first-of-type{margin-top:0}
+figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:0;overflow:hidden}
+figure svg{width:100%;height:auto;display:block}
+figcaption{padding:12px 18px;font-size:.88rem;color:var(--fg-dim)}
+.how-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.how-steps li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.num{font-family:"Fraunces";font-weight:700;color:var(--accent);font-size:1.15rem;min-width:22px;line-height:1.3}
+.how-steps .t{font-weight:600;display:block;margin-bottom:3px}.how-steps .d{font-size:.88rem;color:var(--fg-dim);margin:0}
+.task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.task-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.task-grid{grid-template-columns:1fr}}
+.task-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.idx{font-family:"IBM Plex Mono";font-size:.75rem;color:var(--fg-dim)}
+.task-card h3{font-size:1.02rem;line-height:1.3}
+.cadence{font-family:"IBM Plex Mono";font-size:.78rem;background:var(--surface-2);border-radius:6px;padding:3px 8px;align-self:flex-start;color:var(--mono)}
+.task-card p{font-size:.88rem;color:var(--fg-dim);margin:0}
+.io{font-size:.76rem;color:var(--fg-dim);border-top:1px dashed var(--rule);padding-top:8px}
+.badge{font-size:.68rem;padding:2px 7px;border-radius:5px;letter-spacing:.03em;text-transform:uppercase;background:var(--info-ink);color:var(--info);margin-left:6px;font-family:"IBM Plex Sans";font-weight:500}
+.callout{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;font-size:.93rem}
+.callout strong.lbl{color:var(--accent)}.callout.cut{border-left-color:var(--gap)}.callout.cut strong.lbl{color:var(--gap)}
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-dim);padding:10px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}tr:last-child td{border-bottom:none}
+.group-row td{background:var(--surface-2);font-size:.76rem;letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+.group-row.kill td{color:#C8687A}.group-row.sizing td{color:#C9A23D}.group-row.boundary td{color:#5C94C4}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.built,.pill.yes,.pill.pass,.pill.done{background:var(--good-ink);color:var(--good)}
+.pill.interactive,.pill.info,.pill.partial{background:var(--info-ink);color:var(--info)}
+.pill.gap,.pill.no,.pill.fail,.pill.deleted,.pill.unverified{background:var(--gap-ink);color:var(--gap)}
+.open-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.open-list li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.mark{color:var(--gap);font-size:1.1rem;line-height:1.3}.mark.done{color:var(--good)}
+.limit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:640px){.limit-grid{grid-template-columns:1fr}}
+.limit-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;min-width:0}
+.limit-card h3{font-size:.95rem;margin-bottom:6px}.limit-card p{font-size:.86rem;color:var(--fg-dim);margin:0}
+.replicate-block{background:var(--surface-2);border:1px solid var(--rule);border-radius:12px;padding:20px}
+.replicate-block pre{white-space:pre-wrap;word-break:break-word;font:400 .78rem/1.6 "IBM Plex Mono",ui-monospace,monospace;margin:0;max-height:620px;overflow-y:auto}
+.copy-btn{float:right;background:var(--surface-3);border:1px solid var(--rule);color:var(--fg-dim);font-size:.75rem;padding:6px 14px;border-radius:8px;cursor:pointer;margin-bottom:10px}
+.sf-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.sf-note{font-size:.8rem;color:var(--fg-dim)}
+.sf-file{border:1px solid var(--rule);border-radius:10px;margin:8px 0;background:var(--surface-2,transparent)}.sf-file summary{cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;font-size:.85rem}
+.sf-path{font-family:'IBM Plex Mono',monospace}.sf-size{color:var(--fg-dim)}.sf-file .replicate-block{margin:0 10px 10px}.sf-file pre{max-height:420px;overflow:auto}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent)}.copy-btn.copied{color:var(--good);border-color:var(--good)}
+p.credit{margin:22px 0 0;font-size:.85rem;color:var(--fg-dim)}p.credit strong{color:var(--fg)}
+footer{padding-block:34px 60px;color:var(--fg-dim);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top"><div class="topbar"><a class="back" href="https://vishweshwar-mesa.github.io/claude-skills/">&larr; All docs</a><span class="brand">Hiring Dashboard</span><nav><a href="#why">The brief</a><a href="#how">How it works</a><a href="#stack">Stack and parts</a><a href="#guard">Guardrails</a><a href="#tests">Testing and what I learned</a><a href="#repo">Code</a></nav><button class="theme-btn" onclick="docTheme()">Theme</button></div></header>
+<div class="wrap">
+<section class="hero" style="border-top:none"><div class="kicker">Project case study · hiring decision support · human always decides</div><h1>A ranked-shortlist tool that scores CVs against a rubric built from past best hires, explains each score with evidence, and never sends anything without a human confirming.</h1><p class="lead">Hiring managers drown in CVs and the loudest CV is not the best one. This tool strips personal details before any AI sees a CV, scores against a rubric derived from what the best past hires actually showed, and gives enough reasoning per candidate to decide in minutes. It was built against a hard three-hour deadline, and the cuts are written down.</p><div class="meta-row"><div class="meta-pill"><span class="n">2</span><span class="l">Role rubrics</span></div><div class="meta-pill"><span class="n">8</span><span class="l">Past-hire profiles used</span></div><div class="meta-pill"><span class="n">8</span><span class="l">Safety tests</span></div><div class="meta-pill"><span class="n">0</span><span class="l">Auto-sends</span></div></div><p class="credit">Created by <strong>Vishweshwar Gupta Komaravelli</strong> &middot; Feedback: <a href="https://github.com/Vishweshwar-Mesa/claude-skills/issues" rel="noopener">open an issue on GitHub</a></p></section>
+<section id="why"><h2>The brief</h2><p class="dek">Shortlisting from a pile of CVs is slow, inconsistent and easy to bias.</p><div class="blk"><p style="margin:0">The principle: the system recommends, a person decides. The rubric comes from the people who actually did well in past hires, never from the job description. Nothing goes to a candidate unless a human explicitly confirms it.</p></div><div class="blk"><div class="table-wrap"><table><thead><tr><th>Goal</th><th>How the build serves it</th></tr></thead><tbody><tr><td>Fair, explainable scores</td><td>Each criterion needs a word-for-word evidence quote from the CV or the score is rejected and retried</td></tr><tr><td>Protect candidates</td><td>Name, email, phone and personal links are removed before any AI call</td></tr><tr><td>No wrong rejections</td><td>No auto-rejection; every decision is a human confirmation</td></tr></tbody></table></div></div></section><section id="how"><h2>How it works</h2><div class="blk"><ol class="how-steps"><li><span class="num">1</span><div><span class="t">Upload.</span><p class="d">CVs go into a private store with no public link.</p></div></li><li><span class="num">2</span><div><span class="t">Extract and redact.</span><p class="d">Text is pulled from the PDF, then personal details are stripped.</p></div></li><li><span class="num">3</span><div><span class="t">Check for duplicates and tampering.</span><p class="d">Duplicates are flagged and a prompt-injection scan runs on every CV.</p></div></li><li><span class="num">4</span><div><span class="t">Score.</span><p class="d">Gemini scores against the role&#x27;s rubric, with an evidence quote per criterion.</p></div></li><li><span class="num">5</span><div><span class="t">Decide.</span><p class="d">A focus view shows one candidate at a time with the reasoning; the reviewer records a decision.</p></div></li><li><span class="num">6</span><div><span class="t">Confirm, then send.</span><p class="d">A decision record must exist before any message is attempted; a unique constraint stops a double send.</p></div></li></ol></div></section><section id="stack"><h2>Stack and parts</h2><div class="blk"><div class="table-wrap"><table><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody><tr><td class=mono>Next.js on Vercel</td><td>The app and the authenticated file route</td></tr><tr><td class=mono>Neon Postgres</td><td>Candidates, scores, decisions</td></tr><tr><td class=mono>Private blob storage</td><td>CV files, served only through a signed-in route</td></tr><tr><td class=mono>Gemini</td><td>Rubric derivation and scoring</td></tr><tr><td class=mono>Email service</td><td>Sending, currently stubbed</td></tr><tr><td class=mono>zod</td><td>Validating every model output</td></tr></tbody></table></div></div></section><section id="guard"><h2>Guardrails</h2><div class="blk"><div class="limit-grid"><div class="limit-card"><h3>Redact before AI</h3><p>Personal details never reach the model; verified with a test CV containing a real-format phone, email and profile link.</p></div><div class="limit-card"><h3>The model never sees the job description</h3><p>Rubrics are derived from past-hire profiles.</p></div><div class="limit-card"><h3>Evidence or no score</h3><p>A criterion without a verbatim quote is rejected.</p></div><div class="limit-card"><h3>Human confirmation</h3><p>No message is ever sent on the model&#x27;s say-so.</p></div><div class="limit-card"><h3>Private files</h3><p>No public URL exists for any CV.</p></div><div class="limit-card"><h3>Injection scan</h3><p>Flags suspicious CV text instead of silently changing the score.</p></div></div></div></section><section id="tests"><h2>Testing and what I learned</h2><div class="blk"><p style="margin:0">Eight automated tests cover the rules that must never break: redaction, the decision state machine, double-send protection and rubric weights. The core loop was run end to end against real services, locally and on the live deployment.</p></div><div class="blk"><div class="table-wrap"><table><thead><tr><th>Cut for time</th><th>Why it was safe to cut</th></tr></thead><tbody><tr><td>Rubric approval screen</td><td>The rubric was derived once and inserted pre-approved by a script</td></tr><tr><td>Writing-style signals on CVs</td><td>Advisory only, not part of the safety loop</td></tr><tr><td>Bias-check page, cost dashboard, retention job</td><td>Needed time, not safety</td></tr><tr><td>Real email sending</td><td>No sending key was available; sends are logged and recorded with a stub id</td></tr></tbody></table></div></div><div class="blk"><div class="callout"><strong class="lbl">Note</strong> This was a course assignment, so the repo also holds the course&#x27;s case data. The page here describes the build in my own words.</div></div></section><section id="repo"><h2>Code and how to reuse it</h2><div class="blk"><p style="margin:0">The code is public: <a href="https://github.com/Vishweshwar-Mesa/kargo-hr-dashboard">kargo-hr-dashboard on GitHub</a>. Read <code>CONTEXT.md</code> first; it has the full build log, every deviation and every bug found.</p></div><div class="blk"><p style="margin:0">Secrets live in environment variables only; each repo ships a <code>.env.example</code> with names and no values. The repo&#x27;s own context file is the place to start if you want to continue the build.</p></div></section>
+<footer><span>Hiring Dashboard · project case study &middot; by Vishweshwar Gupta Komaravelli</span><span>Last updated 2026-12-08</span></footer>
+</div>
+<script>
+function docCopy(btn,id){try{var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy prompt';btn.classList.remove('copied')},1800)}).catch(function(){btn.textContent='Select the text'})}catch(e){btn.textContent='Select the text'}}
+var DOCOK=/\.(png|jpe?g|webp|gif|txt|json|md|csv|html|svg|pdf|zip)$/i;
+function docAnchor(fn,data){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+function docDl(fn,data){if(typeof claude==='undefined'||!claude.use){return Promise.resolve().then(function(){docAnchor(fn,data)})}return claude.use('downloads').then(function(d){if(!d)throw 0;if(!DOCOK.test(fn))fn+='.txt';return d.save({filename:fn,data:data})})}
+function docSave(id,fn){try{var t=document.getElementById(id).innerText;docDl(fn,t).catch(function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=fn;document.body.appendChild(a);a.click();a.remove()})}catch(e){}}
+function docZip(btn,id,fn){try{var r=atob(document.getElementById(id).value.trim()),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);docDl(fn.replace(/\.skill$/,'.zip'),u).catch(function(e){if(e&&e.code==='declined')return;btn.textContent='Download blocked: copy files below'})}catch(e){btn.textContent='Download blocked: copy files below'}}
+function docMail(a){var m=a.getAttribute('data-r').split('').reverse().join('');a.textContent=m;a.href='mailto:'+m;a.removeAttribute('onclick');return false}
+function docTheme(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c)c=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('doc-theme',n)}catch(e){}}
+try{var s=localStorage.getItem('doc-theme');if(s)document.documentElement.setAttribute('data-theme',s)}catch(e){}
+</script></body></html>

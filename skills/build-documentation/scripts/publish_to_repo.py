@@ -26,7 +26,7 @@ import sys
 here = os.path.dirname(os.path.abspath(__file__))
 assets = os.path.join(os.path.dirname(here), "assets")
 IGN = shutil.ignore_patterns("__pycache__", ".git", ".env*", "*.pyc", "config.json", "*.local.*")
-KINDS = {"skill": "skills", "bot": "bots", "agent": "agents"}
+KINDS = {"skill": "skills", "bot": "bots", "agent": "agents", "project": "projects"}
 
 STARTER_README = """# {name} ({kind})
 
@@ -55,7 +55,7 @@ def headline(folder):
 
 
 def links(repo, kind, n):
-    base = {"skill": f"docs/{n}", "bot": f"bots/{n}/doc", "agent": f"agents/{n}/doc"}[kind]
+    base = {"skill": f"docs/{n}", "bot": f"bots/{n}/doc", "agent": f"agents/{n}/doc", "project": f"projects/{n}/doc"}[kind]
     out = []
     if os.path.exists(os.path.join(repo, base, "README.md")):
         out.append(f"[doc]({base}/README.md) · [page]({base}/index.html)")
@@ -99,7 +99,7 @@ def rebuild_index(repo):
         out.append(f"Created by {creator}." + (f" Feedback and issues: {feedback}" if feedback else "") + "\n")
     out.append("Each thing lives in its own folder with a Mondae-style doc (why, how, component map, stack, tests, replicate). "
                "Add one by running the build-documentation skill, never by hand-editing generated docs.\n")
-    names = {"skill": "Skills", "bot": "Bots", "agent": "Agents"}
+    names = {"skill": "Skills", "bot": "Bots", "agent": "Agents", "project": "Projects"}
     for kind, rows in sections:
         out.append(f"## {names[kind]}")
         if not rows:
@@ -142,9 +142,11 @@ def collect(repo):
             creator = creator or spec.get("creator", "")
             feedback = feedback or spec.get("feedback_url", "")
             cands = [f"docs/{n}/index.html"] if kind == "skill" else [f"{folder}/{n}/doc/index.html", f"{folder}/{n}/index.html"]
+            if kind == "project":
+                text, spec = headline(p)
             page = next((c for c in cands if os.path.exists(os.path.join(repo, c))), "")
             z = f"dist/{n}.skill" if kind == "skill" and os.path.exists(os.path.join(repo, "dist", n + ".skill")) else ""
-            items.append(dict(kind=kind, name=n, text=text, page=page, zip=z, src=f"{folder}/{n}", updated=spec.get("updated", "")))
+            items.append(dict(kind=kind, name=n, text=text, page=page, zip=z, src=f"{folder}/{n}", ext=spec.get("repo_url", ""), updated=spec.get("updated", "")))
     return items, creator, feedback
 
 
@@ -152,7 +154,7 @@ def site_index(repo):
     """Root index.html: a landing page so people open the docs instead of browsing files (GitHub Pages serves it)."""
     items, creator, feedback = collect(repo)
     esc = lambda t: (t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-    names = {"skill": "Skills", "bot": "Bots", "agent": "Agents"}
+    names = {"skill": "Skills", "bot": "Bots", "agent": "Agents", "project": "Projects"}
     base = pages_url(feedback)  # absolute links, so the page also works when opened from a download, an email or a chat preview
     repo_url = re.sub(r"/issues/?$", "", feedback or "")  # folders have no page on GitHub Pages, so Source goes to github.com
     blocks = []
@@ -164,7 +166,9 @@ def site_index(repo):
                 acts.append(f'<a class="btn" href="{esc(base + it["page"])}">Open the doc</a>')
             if it["zip"]:
                 acts.append(f'<a class="btn ghost" href="{esc(base + it["zip"])}" download>Download .skill</a>')
-            if repo_url:
+            if it.get("ext"):
+                acts.append(f'<a class="btn ghost" href="{esc(it["ext"])}">GitHub repo</a>')
+            elif repo_url:
                 acts.append(f'<a class="btn ghost" href="{esc(repo_url)}/tree/main/{esc(it["src"])}">Source</a>')
             cards.append(f'<div class="card" data-kind="{kind}" data-text="{esc((it["name"] + " " + it["text"]).lower())}"><h3>{esc(it["name"])}</h3><p>{esc(it["text"])}</p><div class="acts">{"".join(acts)}</div></div>')
         body = "".join(cards) or f'<p class="none">None filed yet.</p>'
@@ -182,8 +186,8 @@ def site_index(repo):
             ".card h3{margin:0;font:600 1rem ui-monospace,monospace}.card p{margin:0;color:var(--dim);font-size:.88rem;flex:1}"
             ".acts{display:flex;gap:8px;flex-wrap:wrap}.btn{background:var(--ac);color:#11161D;text-decoration:none;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:8px}"
             ".btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--rule)}.none,.credit{color:var(--dim);font-size:.88rem}.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 4px}#q{flex:1 1 240px;background:var(--s);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;font:inherit}.chip{background:var(--s);color:var(--fg);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;margin-right:6px}.chip.on{background:var(--ac);color:#11161D;border-color:var(--ac);font-weight:600}.card.hide,section.hide{display:none}a{color:var(--ac)}</style></head><body><div class=\"w\">"
-            "<h1>Skills, bots and agents</h1><p class=\"lead\">Each one has a doc that explains why it exists, how it works, how it was tested and how to copy it. Open the doc; the source and install files are one click away.</p>"
-            "<div class=\"ctl\"><input id=\"q\" type=\"search\" placeholder=\"Search skills, bots and agents\" aria-label=\"Search\"><div id=\"chips\"><button class=\"chip on\" data-k=\"all\">All</button><button class=\"chip\" data-k=\"skill\">Skills</button><button class=\"chip\" data-k=\"bot\">Bots</button><button class=\"chip\" data-k=\"agent\">Agents</button></div><span id=\"n\" class=\"none\"></span></div>"
+            "<h1>Skills, bots, agents and projects</h1><p class=\"lead\">Each one has a doc that explains why it exists, how it works, how it was tested and how to copy it. Open the doc; the source and install files are one click away.</p>"
+            "<div class=\"ctl\"><input id=\"q\" type=\"search\" placeholder=\"Search skills, bots, agents and projects\" aria-label=\"Search\"><div id=\"chips\"><button class=\"chip on\" data-k=\"all\">All</button><button class=\"chip\" data-k=\"skill\">Skills</button><button class=\"chip\" data-k=\"bot\">Bots</button><button class=\"chip\" data-k=\"agent\">Agents</button><button class=\"chip\" data-k=\"project\">Projects</button></div><span id=\"n\" class=\"none\"></span></div>"
             + "".join(blocks) + credit + "</div><script>(function(){var q=document.getElementById('q'),k='all',n=document.getElementById('n');function f(){var v=q.value.trim().toLowerCase(),c=0;document.querySelectorAll('.card').forEach(function(d){var ok=(k=='all'||d.dataset.kind==k)&&(!v||d.dataset.text.indexOf(v)>-1);d.classList.toggle('hide',!ok);if(ok)c++});document.querySelectorAll('section').forEach(function(s){s.classList.toggle('hide',!s.querySelector('.card:not(.hide)')&&(v||k!='all'))});n.textContent=c+' shown'}q.addEventListener('input',f);document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;k=b.dataset.k;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});f()});f()})()</script></body></html>")
     open(os.path.join(repo, "index.html"), "w", encoding="utf-8").write(html)
     open(os.path.join(repo, ".nojekyll"), "w").write("")
@@ -264,7 +268,7 @@ if __name__ == "__main__":
         kind = a[i + 1]
         a = a[:i] + a[i + 2:]
         if kind not in KINDS:
-            sys.exit("kind: skill, bot or agent")
+            sys.exit("kind: skill, bot, agent or project")
     if len(a) < 3:
         sys.exit(__doc__)
     publish(a[0], a[1], a[2], kind)

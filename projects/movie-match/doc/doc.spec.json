@@ -1,0 +1,208 @@
+{
+ "title": "Movie Match: project case study",
+ "brand": "Movie Match",
+ "kicker": "Project case study \u00b7 consumer app \u00b7 two people, one movie, tonight",
+ "headline": "A movie and series matchmaker for two people who can never agree: each answers independently, both swipe, and a match shows exactly where to stream it in India.",
+ "lead": "The product is the mechanic: two people set preferences separately, an AI step reconciles them into one search brief, and both swipe the same 30 titles in a different order. A match appears on both screens at once with the streaming platforms.",
+ "pills": [
+  {
+   "n": "2",
+   "l": "People per session"
+  },
+  {
+   "n": "30",
+   "l": "Titles per round"
+  },
+  {
+   "n": "2",
+   "l": "Rounds, then top 5"
+  },
+  {
+   "n": "4",
+   "l": "External connections"
+  }
+ ],
+ "search": "Case study of a two-person movie picker: independent preference forms, QR code join, AI-generated search brief, swipe cards, simultaneous match, Indian streaming availability, history-based refinement.",
+ "footer": "Movie Match \u00b7 project case study",
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "why",
+   "title": "The brief",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This is not a recommendation engine and not a solo watchlist. The independent-then-reconciled, swipe-to-consensus mechanic is the product. Every design choice serves one outcome: stop scrolling, stop negotiating, watch something tonight."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Design goal",
+      "How it shows up"
+     ],
+     "rows": [
+      [
+       "Fast to start",
+       "A QR code or link puts the second person in the same session"
+      ],
+      [
+       "Honest preferences",
+       "Neither person sees the other's answers"
+      ],
+      [
+       "A match feels like an event",
+       "Both screens show it at the same moment, with where to watch"
+      ],
+      [
+       "Gets better with use",
+       "Past sessions and post-watch ratings refine future pools"
+      ]
+     ]
+    }
+   ],
+   "dek": "Two people, endless scrolling, no decision."
+  },
+  {
+   "id": "how",
+   "title": "How it works",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Partner A sets preferences.",
+       "d": "Mood (with a free-text option), language, movies or series, minimum rating and era."
+      },
+      {
+       "t": "Partner B joins by QR code or link",
+       "d": "and fills in the same form without seeing A's answers."
+      },
+      {
+       "t": "An AI step writes one search brief",
+       "d": "from both profiles, structured fields and free text together; 30 titles are pulled to fit."
+      },
+      {
+       "t": "Both swipe the same titles",
+       "d": "in an independently randomised order."
+      },
+      {
+       "t": "A match shows on both screens",
+       "d": "with full details and the streaming platforms in India, each linked."
+      },
+      {
+       "t": "No match?",
+       "d": "A second pool leans on what both liked; after that, the top 5 by combined score for a manual pick."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Stack and parts",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Part",
+      "What it does"
+     ],
+     "rows": [
+      [
+       "Next.js",
+       "The app, mobile first"
+      ],
+      [
+       "Supabase",
+       "Sessions, swipes, history"
+      ],
+      [
+       "Gemini",
+       "The search brief and learning from watch history"
+      ],
+      [
+       "A film database API",
+       "Titles, posters and ratings"
+      ],
+      [
+       "A streaming-availability API",
+       "Where each title streams in India"
+      ],
+      [
+       "Framer Motion, QR code library",
+       "Swipe feel and the join code"
+      ]
+     ],
+     "mono_cols": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "title": "Design rules and limits",
+   "blocks": [
+    {
+     "type": "limits",
+     "items": [
+      {
+       "title": "Keys in env vars",
+       "text": "Every external key is an environment variable, an explicit requirement."
+      },
+      {
+       "title": "Project memory in the repo",
+       "text": "A standing context file keeps the project continuous across Claude accounts and sessions."
+      },
+      {
+       "title": "Honest rating caveat",
+       "text": "A 9+ minimum shows a note that very few titles qualify, based on a verified constraint."
+      },
+      {
+       "title": "Simple by default",
+       "text": "Every element on screen has to earn its place."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Testing and what I learned",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It was verified by hand during the build, and the repo's context file logs the bugs found and fixed. There is no automated test suite yet."
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "mark": "open",
+       "text": "Add tests for the matching logic and the round transitions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repo",
+   "title": "Code and how to reuse it",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The code is public: [Movie-Match on GitHub](https://github.com/Vishweshwar-Mesa/Movie-Match). `CLAUDE.md` holds the full flow, the design philosophy and the build notes."
+    },
+    {
+     "type": "p",
+     "text": "Secrets live in environment variables only; each repo ships a `.env.example` with names and no values. The repo's own context file is the place to start if you want to continue the build."
+    }
+   ],
+   "nav": "Code"
+  }
+ ],
+ "creator": "Vishweshwar Gupta Komaravelli",
+ "feedback_url": "https://github.com/Vishweshwar-Mesa/claude-skills/issues",
+ "feedback_label": "open an issue on GitHub",
+ "repo_url": "https://github.com/Vishweshwar-Mesa/Movie-Match"
+}
