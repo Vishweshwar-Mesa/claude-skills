@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>build-documentation: skill doc</title>
+<meta name="claude:search" content="Documentation page for build-documentation, a Claude skill that generates a Mondae-style documentation page, a markdown README and an install zip for bots, agents, skills and builds. Explains why it exists, how it works, how to install it and what is open.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11161D;--surface:#182029;--surface-2:#1F2833;--surface-3:#242F3B;--fg:#E8E3D8;--fg-dim:#9AA3AD;--rule:#2A3440;--accent:#D9A14D;--good:#5FB88A;--good-ink:#0E2119;--info:#6FA8D8;--info-ink:#0E1C27;--gap:#D97757;--gap-ink:#2A150C;--mono:#C7D0DA;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#F0EEE8;--surface:#FFFFFF;--surface-2:#E8E4DB;--surface-3:#DED8C9;--fg:#1C2127;--fg-dim:#5B6670;--rule:#D8D3C6;--accent:#B4793A;--good:#2F8F63;--good-ink:#E4F3EB;--info:#2E6DA4;--info-ink:#E6EFF6;--gap:#B85A36;--gap-ink:#F6E7DE;--mono:#3A4450;color-scheme:light}}
+:root[data-theme=light]{--bg:#F0EEE8;--surface:#FFFFFF;--surface-2:#E8E4DB;--surface-3:#DED8C9;--fg:#1C2127;--fg-dim:#5B6670;--rule:#D8D3C6;--accent:#B4793A;--good:#2F8F63;--good-ink:#E4F3EB;--info:#2E6DA4;--info-ink:#E6EFF6;--gap:#B85A36;--gap-ink:#F6E7DE;--mono:#3A4450;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;padding-inline:20px;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",ui-serif,serif;font-weight:600;text-wrap:balance;margin:0}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--mono)}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto}
+header.top{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);z-index:10;padding:12px 20px;margin-inline:-20px}
+.topbar{max-width:980px;margin:0 auto;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.brand{font-family:"Fraunces";font-weight:700;font-size:1.2rem}
+.topbar nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;flex:1}
+.topbar nav a{color:var(--fg-dim);text-decoration:none}.topbar nav a:hover{color:var(--accent)}
+.theme-btn{background:var(--surface-3);border:1px solid var(--rule);color:var(--fg-dim);font-size:.75rem;padding:4px 12px;border-radius:8px;cursor:pointer}
+.hero{padding-block:52px 34px}
+.kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.hero h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;margin-bottom:14px}
+.lead{max-width:64ch;color:var(--fg-dim);font-size:1.08rem}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.meta-pill{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 16px;min-width:108px}
+.meta-pill .n{font-family:"Fraunces";font-weight:700;font-size:1.5rem}
+.meta-pill .l{font-size:.72rem;color:var(--fg-dim);letter-spacing:.04em;text-transform:uppercase}
+section{padding-block:38px;border-top:1px solid var(--rule)}
+section>h2{font-size:1.5rem;margin-bottom:6px}
+.dek{color:var(--fg-dim);max-width:70ch;margin:0 0 22px}
+.blk{margin-top:18px}.blk:first-of-type{margin-top:0}
+figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:0;overflow:hidden}
+figure svg{width:100%;height:auto;display:block}
+figcaption{padding:12px 18px;font-size:.88rem;color:var(--fg-dim)}
+.how-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.how-steps li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.num{font-family:"Fraunces";font-weight:700;color:var(--accent);font-size:1.15rem;min-width:22px;line-height:1.3}
+.how-steps .t{font-weight:600;display:block;margin-bottom:3px}.how-steps .d{font-size:.88rem;color:var(--fg-dim);margin:0}
+.task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.task-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.task-grid{grid-template-columns:1fr}}
+.task-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.idx{font-family:"IBM Plex Mono";font-size:.75rem;color:var(--fg-dim)}
+.task-card h3{font-size:1.02rem;line-height:1.3}
+.cadence{font-family:"IBM Plex Mono";font-size:.78rem;background:var(--surface-2);border-radius:6px;padding:3px 8px;align-self:flex-start;color:var(--mono)}
+.task-card p{font-size:.88rem;color:var(--fg-dim);margin:0}
+.io{font-size:.76rem;color:var(--fg-dim);border-top:1px dashed var(--rule);padding-top:8px}
+.badge{font-size:.68rem;padding:2px 7px;border-radius:5px;letter-spacing:.03em;text-transform:uppercase;background:var(--info-ink);color:var(--info);margin-left:6px;font-family:"IBM Plex Sans";font-weight:500}
+.callout{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;font-size:.93rem}
+.callout strong.lbl{color:var(--accent)}.callout.cut{border-left-color:var(--gap)}.callout.cut strong.lbl{color:var(--gap)}
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-dim);padding:10px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}tr:last-child td{border-bottom:none}
+.group-row td{background:var(--surface-2);font-size:.76rem;letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+.group-row.kill td{color:#C8687A}.group-row.sizing td{color:#C9A23D}.group-row.boundary td{color:#5C94C4}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.built,.pill.yes,.pill.pass,.pill.done{background:var(--good-ink);color:var(--good)}
+.pill.interactive,.pill.info,.pill.partial{background:var(--info-ink);color:var(--info)}
+.pill.gap,.pill.no,.pill.fail,.pill.deleted,.pill.unverified{background:var(--gap-ink);color:var(--gap)}
+.open-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.open-list li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.mark{color:var(--gap);font-size:1.1rem;line-height:1.3}.mark.done{color:var(--good)}
+.limit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:640px){.limit-grid{grid-template-columns:1fr}}
+.limit-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;min-width:0}
+.limit-card h3{font-size:.95rem;margin-bottom:6px}.limit-card p{font-size:.86rem;color:var(--fg-dim);margin:0}
+.replicate-block{background:var(--surface-2);border:1px solid var(--rule);border-radius:12px;padding:20px}
+.replicate-block pre{white-space:pre-wrap;word-break:break-word;font:400 .78rem/1.6 "IBM Plex Mono",ui-monospace,monospace;margin:0;max-height:620px;overflow-y:auto}
+.copy-btn{float:right;background:var(--surface-3);border:1px solid var(--rule);color:var(--fg-dim);font-size:.75rem;padding:6px 14px;border-radius:8px;cursor:pointer;margin-bottom:10px}
+.sf-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.sf-note{font-size:.8rem;color:var(--fg-dim)}
+.sf-file{border:1px solid var(--rule);border-radius:10px;margin:8px 0;background:var(--surface-2,transparent)}.sf-file summary{cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;font-size:.85rem}
+.sf-path{font-family:'IBM Plex Mono',monospace}.sf-size{color:var(--fg-dim)}.sf-file .replicate-block{margin:0 10px 10px}.sf-file pre{max-height:420px;overflow:auto}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent)}.copy-btn.copied{color:var(--good);border-color:var(--good)}
+p.credit{margin:22px 0 0;font-size:.85rem;color:var(--fg-dim)}p.credit strong{color:var(--fg)}
+footer{padding-block:34px 60px;color:var(--fg-dim);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top"><div class="topbar"><span class="brand">build-documentation</span><nav><a href="#why">Why this exists</a><a href="#how">How it works</a><a href="#map">Component map</a><a href="#stack">Tech stack</a><a href="#tests">Tests</a><a href="#replicate">Replicate</a></nav><button class="theme-btn" onclick="docTheme()">Theme</button></div></header>
+<div class="wrap">
+<section class="hero" style="border-top:none"><div class="kicker">Skill collection · skill · documentation</div><h1>build-documentation turns a bot, agent, skill or build into a Mondae-style page, a README and, for skills, an install zip.</h1><p class="lead">the owner&#x27;s Mondae doc explains why a system exists, how it works, what is in it, how to copy it and what is open. This skill makes that repeatable: it reads the real thing, tests what it can, writes a JSON spec, and renders the same page every time. A new subject is only a new spec.</p><div class="meta-row"><div class="meta-pill"><span class="n">5</span><span class="l">Files</span></div><div class="meta-pill"><span class="n">11</span><span class="l">Standard sections</span></div><div class="meta-pill"><span class="n">9</span><span class="l">Block types</span></div><div class="meta-pill"><span class="n">3</span><span class="l">Outputs</span></div></div><p class="credit">Created by <strong>Vishweshwar Gupta Komaravelli</strong> &middot; Feedback: <a href="https://github.com/Vishweshwar-Mesa/claude-skills/issues" rel="noopener">open an issue on GitHub</a></p></section>
+<section id="why"><h2>Why this exists</h2><p class="dek">A doc written by hand drifts, differs every time and stops getting updated. This skill fixes the shape and the process.</p><div class="blk"><div class="table-wrap"><table><thead><tr><th>Job</th><th>Status</th><th>How</th></tr></thead><tbody><tr><td>Produce a Mondae-style page for any bot, agent, skill, build or system</td><td><span class="pill built">built</span></td><td><code>render_doc.py</code> turns a JSON spec into the page.</td></tr><tr><td>Produce the same content as markdown</td><td><span class="pill built">built</span></td><td><code>--md</code> writes a README from the same spec.</td></tr><tr><td>Package a skill as an installable zip</td><td><span class="pill built">built</span></td><td><code>package_bundle.py</code> checks the front matter and zips one top folder.</td></tr><tr><td>Keep claims honest</td><td><span class="pill built">built</span></td><td>Every statement is verified, read from a file, or marked unverified.</td></tr><tr><td>Update a living doc without rewriting it</td><td><span class="pill partial">partial</span></td><td>Rule is written; first real update not yet done.</td></tr><tr><td>Publish and share automatically</td><td><span class="pill gap">gap</span></td><td>Publishing is a manual step; sharing is the owner&#x27;s call.</td></tr></tbody></table></div></div></section><section id="how"><h2>How it works</h2><div class="blk"><ol class="how-steps"><li><span class="num">1</span><div><span class="t">Identify the subject and its type.</span><p class="d">bot, agent, skill, build or system. No interview.</p></div></li><li><span class="num">2</span><div><span class="t">Read the real thing.</span><p class="d">Every file of the skill, the repo&#x27;s docs, the bot&#x27;s prompt, each task&#x27;s stored prompt. Past chats and memory for decisions and incidents.</p></div></li><li><span class="num">3</span><div><span class="t">Test before claiming.</span><p class="d">Run what can be run. Mark the rest unverified.</p></div></li><li><span class="num">4</span><div><span class="t">Write the spec.</span><p class="d">Sections from the guide, blocks from the schema.</p></div></li><li><span class="num">5</span><div><span class="t">Render the bundle.</span><p class="d">Page, README, and for a skill the zip.</p></div></li><li><span class="num">6</span><div><span class="t">Check, publish, deliver.</span><p class="d">Headless render check, privacy scan, fresh-reader test, then publish and send the files.</p></div></li></ol></div></section><section id="map"><h2>Component map</h2><div class="blk"><figure><svg viewBox="0 0 1110 618" role="img" aria-label="build-documentation components map"><defs><marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9AA3AD"/></marker></defs><rect width="1110" height="36" fill="#141B24"/><text x="75" y="22" text-anchor="middle" font-size="11" fill="#9AA3AD" font-family="IBM Plex Mono,monospace">ACTOR</text><text x="230" y="22" text-anchor="middle" font-size="11" fill="#9AA3AD" font-family="IBM Plex Mono,monospace">TRIGGER</text><text x="390" y="22" text-anchor="middle" font-size="11" fill="#9AA3AD" font-family="IBM Plex Mono,monospace">INPUT</text><text x="550" y="22" text-anchor="middle" font-size="11" fill="#9AA3AD" font-family="IBM Plex Mono,monospace">CONTEXT</text><text x="710" y="22" text-anchor="middle" font-size="11" fill="#9AA3AD" font-family="IBM Plex Mono,monospace">PROCESSING</text><text x="870" y="22" text-anchor="middle" font-size="11" fill="#9AA3AD" font-family="IBM Plex Mono,monospace">AI</text><text x="1030" y="22" text-anchor="middle" font-size="11" fill="#9AA3AD" font-family="IBM Plex Mono,monospace">OUTPUT</text><rect x="150" y="36" width="960" height="97" fill="#8277FF" opacity="0.10"/><rect x="0" y="36" width="150" height="97" fill="#141B24"/><text x="75" y="76" text-anchor="middle" font-size="12.5" fill="#ECE7DC">User</text><text x="75" y="108" text-anchor="middle" font-size="10.5" font-style="italic" fill="#8A93A0">Owner</text><rect x="160" y="55" width="140" height="58" rx="8" fill="#1A1F33" stroke="#8277FF" stroke-width="1.4"/><text x="230.0" y="80.5" text-anchor="middle" font-size="11" fill="#ECE7DC">Asks for a doc of a</text><text x="230.0" y="95.5" text-anchor="middle" font-size="11" fill="#ECE7DC">bot, agent, skill, build</text><rect x="150" y="133" width="960" height="97" fill="#5AA0E6" opacity="0.10"/><rect x="0" y="133" width="150" height="97" fill="#141B24"/><text x="75" y="173" text-anchor="middle" font-size="12.5" fill="#ECE7DC">Claude</text><text x="75" y="205" text-anchor="middle" font-size="10.5" font-style="italic" fill="#8A93A0">Reader</text><rect x="320" y="152" width="140" height="58" rx="8" fill="#141E29" stroke="#5AA0E6" stroke-width="1.4"/><text x="390.0" y="177.5" text-anchor="middle" font-size="11" fill="#ECE7DC">Reads the real files,</text><text x="390.0" y="192.5" text-anchor="middle" font-size="11" fill="#ECE7DC">runs what can run</text><rect x="150" y="230" width="960" height="97" fill="#E6B43C" opacity="0.10"/><rect x="0" y="230" width="150" height="97" fill="#141B24"/><text x="75" y="270" text-anchor="middle" font-size="12.5" fill="#ECE7DC">Section guide</text><text x="75" y="302" text-anchor="middle" font-size="10.5" font-style="italic" fill="#8A93A0">Rules</text><rect x="480" y="249" width="140" height="58" rx="8" fill="#231C0C" stroke="#E6B43C" stroke-width="1.4"/><text x="550.0" y="274.5" text-anchor="middle" font-size="11" fill="#ECE7DC">11 sections, mandatory</text><text x="550.0" y="289.5" text-anchor="middle" font-size="11" fill="#ECE7DC">per subject type</text><rect x="150" y="327" width="960" height="97" fill="#5AC88C" opacity="0.10"/><rect x="0" y="327" width="150" height="97" fill="#141B24"/><text x="75" y="367" text-anchor="middle" font-size="12.5" fill="#ECE7DC">Spec + renderer</text><text x="75" y="399" text-anchor="middle" font-size="10.5" font-style="italic" fill="#8A93A0">Code</text><rect x="640" y="346" width="140" height="58" rx="8" fill="#0F2419" stroke="#5AC88C" stroke-width="1.4"/><text x="710.0" y="371.5" text-anchor="middle" font-size="11" fill="#ECE7DC">JSON spec to HTML</text><text x="710.0" y="386.5" text-anchor="middle" font-size="11" fill="#ECE7DC">and markdown</text><rect x="150" y="424" width="960" height="97" fill="#DC6EB4" opacity="0.10"/><rect x="0" y="424" width="150" height="97" fill="#141B24"/><text x="75" y="464" text-anchor="middle" font-size="12.5" fill="#ECE7DC">Packager</text><text x="75" y="496" text-anchor="middle" font-size="10.5" font-style="italic" fill="#8A93A0">Zip</text><rect x="800" y="443" width="140" height="58" rx="8" fill="#2A1120" stroke="#DC6EB4" stroke-width="1.4"/><text x="870.0" y="468.5" text-anchor="middle" font-size="11" fill="#ECE7DC">Skill folder to .skill,</text><text x="870.0" y="483.5" text-anchor="middle" font-size="11" fill="#ECE7DC">front matter checked</text><rect x="150" y="521" width="960" height="97" fill="#E68C46" opacity="0.10"/><rect x="0" y="521" width="150" height="97" fill="#141B24"/><text x="75" y="561" text-anchor="middle" font-size="12.5" fill="#ECE7DC">Review gate</text><text x="75" y="593" text-anchor="middle" font-size="10.5" font-style="italic" fill="#8A93A0">Owner</text><rect x="960" y="540" width="140" height="58" rx="8" fill="#241507" stroke="#E68C46" stroke-width="1.6"/><text x="1030.0" y="565.5" text-anchor="middle" font-size="11" fill="#ECE7DC">Reads the page, decides</text><text x="1030.0" y="580.5" text-anchor="middle" font-size="11" fill="#ECE7DC">if and where to share</text><line x1="0" y1="529" x2="1110" y2="529" stroke="#D9A14D" stroke-width="2" stroke-dasharray="6 5"/><path d="M230.0 113 L230.0 132.5 L390.0 132.5 L390.0 150" stroke="#9AA3AD" stroke-width="1.2" fill="none" stroke-dasharray="4 3" marker-end="url(#sa)"/><circle cx="230.0" cy="113" r="3.5" fill="#8277FF"/><path d="M390.0 210 L390.0 229.5 L550.0 229.5 L550.0 247" stroke="#9AA3AD" stroke-width="1.2" fill="none" stroke-dasharray="4 3" marker-end="url(#sa)"/><circle cx="390.0" cy="210" r="3.5" fill="#5AA0E6"/><path d="M550.0 307 L550.0 326.5 L710.0 326.5 L710.0 344" stroke="#9AA3AD" stroke-width="1.2" fill="none" stroke-dasharray="4 3" marker-end="url(#sa)"/><circle cx="550.0" cy="307" r="3.5" fill="#E6B43C"/><path d="M710.0 404 L710.0 423.5 L870.0 423.5 L870.0 441" stroke="#9AA3AD" stroke-width="1.2" fill="none" stroke-dasharray="4 3" marker-end="url(#sa)"/><circle cx="710.0" cy="404" r="3.5" fill="#5AC88C"/><path d="M870.0 501 L870.0 520.5 L1030.0 520.5 L1030.0 538" stroke="#9AA3AD" stroke-width="1.2" fill="none" stroke-dasharray="4 3" marker-end="url(#sa)"/><circle cx="870.0" cy="501" r="3.5" fill="#DC6EB4"/></svg><figcaption>The AI-stage box is the packager here because the model&#x27;s work is in writing the spec; the script steps are deterministic.</figcaption></figure></div></section><section id="stack"><h2>Tech stack</h2><div class="blk"><div class="table-wrap"><table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td><code>SKILL.md</code></td><td>Workflow, bundle definition, replicate rules, checks</td></tr><tr><td><code>assets/render_doc.py</code></td><td>Spec to HTML page and markdown. Escapes all text. Page loads only Google Fonts from outside</td></tr><tr><td><code>scripts/package_bundle.py</code></td><td>Skill folder to <code>.skill</code> zip, with checks</td></tr><tr><td><code>references/section-guide.md</code></td><td>Which sections, what each must answer, per subject type</td></tr><tr><td><code>references/spec-schema.md</code></td><td>All fields and block types</td></tr></tbody></table></div></div><div class="blk"><div class="limit-grid"><div class="limit-card"><h3>A page cannot host the zip</h3><p>Published pages cannot embed or download archives, so the zip travels as a file and the page shows install steps and file blocks.</p></div><div class="limit-card"><h3>Page is hand-built, not a typed artifact</h3><p>No listed artifact type matches this page, so it is published as a hand-built HTML artifact, like Mondae.</p></div><div class="limit-card"><h3>Diagrams are static</h3><p>The swim-lane map is generated SVG from the spec, not an editable canvas.</p></div></div></div></section><section id="tests"><h2>Review and test, 2026-12-08</h2><div class="blk"><div class="table-wrap"><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Renders this page and the other three skill docs from specs</td><td><span class="pill pass">pass</span></td></tr><tr><td>Markdown output generated for each</td><td><span class="pill pass">pass</span></td></tr><tr><td>Zip packager on all four skills: one top folder, valid zip</td><td><span class="pill pass">pass</span></td></tr><tr><td>Headless browser render of all four pages, dark and light: no console errors, no sideways scroll, map and copy buttons present</td><td><span class="pill pass">pass</span></td></tr></tbody></table></div></div></section><section id="replicate"><h2>Replicate this</h2><p class="dek">A skill is replicated by installing its files, not by pasting a prompt. Everything needed is below, and the zip is the fastest route.</p><div class="blk"><ol class="how-steps"><li><span class="num">1</span><div><span class="t">Get the zip.</span><p class="d">Download <code>build-documentation.skill</code> from the file card in the chat where it was delivered, or from the repo if it was committed there. It is a zip with one folder, <code>build-documentation/</code>, holding <code>SKILL.md</code> and any reference files and scripts.</p></div></li><li><span class="num">2</span><div><span class="t">Add it as a skill in your own Claude account.</span><p class="d">Skills are added in the app&#x27;s Settings, in the Skills area (the menu wording differs between web, desktop and mobile). Do not attach it to a project as a file: that does not install it.</p></div></li><li><span class="num">3</span><div><span class="t">Check it is listed and enabled.</span><p class="d">Open the skill list and look for <code>build-documentation</code>. If your organisation restricts skills, the upload may be blocked there.</p></div></li><li><span class="num">4</span><div><span class="t">Test it with its trigger.</span><p class="d">Say &quot;make a Mondae-style doc for my &lt;bot, agent, skill or build&gt;&quot;. It should read the files, ask nothing, and produce a spec, a page and a README.</p></div></li><li><span class="num">5</span><div><span class="t">Edit the owner profile.</span><p class="d">Open the skill and change the personal lines (names, accounts, default stack) to yours before relying on it.</p></div></li></ol></div><div class="blk"><div class="table-wrap"><table><thead><tr><th>File in the zip</th><th>Size</th></tr></thead><tbody><tr><td class=mono>SKILL.md</td><td>10,100 bytes</td></tr><tr><td class=mono>assets/render_doc.py</td><td>24,759 bytes</td></tr><tr><td class=mono>references/section-guide.md</td><td>5,001 bytes</td></tr><tr><td class=mono>references/spec-schema.md</td><td>2,891 bytes</td></tr><tr><td class=mono>scripts/package_bundle.py</td><td>1,948 bytes</td></tr><tr><td class=mono>scripts/publish_to_repo.py</td><td>3,521 bytes</td></tr><tr><td class=mono>scripts/scrub_pii.py</td><td>3,294 bytes</td></tr></tbody></table></div></div><div class="blk"><p style="margin:0"><strong>All files, built into this page.</strong> Download the zip, or open any file and copy it.</p></div><div class="blk"><div class="sf"><div class="sf-bar"><button class="copy-btn" style="float:none;margin:0" onclick="docZip(this,'p5_3z','build-documentation.skill')">Download build-documentation.zip</button><span class="sf-note">The whole skill as one zip (upload it in Settings, Skills). It is built into this page. If the download is blocked here, copy the files below instead.</span></div><textarea id="p5_3z" hidden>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</textarea><details class="sf-file"><summary><span class="sf-path">SKILL.md</span><span class="sf-size">10,100 bytes</span></summary><div class="replicate-block"><button class="copy-btn" onclick="docCopy(this,'p5_3f0')">Copy file</button><button class="copy-btn" style="margin-right:8px" onclick="docSave('p5_3f0','SKILL.md')">Download</button><pre id="p5_3f0">---
+name: &quot;build-documentation&quot;
+description: &quot;Use when the user wants a shareable, living doc for a bot, agent, skill, automation or app they built: a Mondae-style page (why, how, component map, stack, parts, checks, replicate, open items) plus a markdown README and, for skills, the install zip. Triggers: &#x27;document this build&#x27;, &#x27;make a Mondae doc&#x27;, &#x27;write the why and how doc&#x27;, &#x27;doc I can share&#x27;.&quot;
+---
+
+# Build documentation
+
+*Created by Vishweshwar Gupta Komaravelli. Feedback and issues: https://github.com/Vishweshwar-Mesa/claude-skills/issues*
+
+Turn something the user built (a bot, an agent, a skill, a build, an automation system) into a documentation page in the style of the Mondae doc: a single scrolling page that explains **why it exists, how it works, what is in it, how to replicate it, and what is still open**. The page is a living document. It is updated when the thing changes, not rewritten.
+
+## What you produce (the bundle)
+
+1. **The page**: a self-contained HTML page, published as an artifact. Built from a JSON spec with `assets/render_doc.py` so the look never changes and a new subject is only a new spec.
+2. **A markdown version** of the same content (`README.md`), made by the same script with `--md`. For GitHub, a repo `docs/` folder, or anywhere HTML is not welcome.
+3. **For a skill: the installable zip** (`.skill`), made with `scripts/package_bundle.py`. A published page cannot host or embed an archive, so the zip is delivered as a file (and committed to the repo if the user has one).
+4. **A commit in the skills repo** holding the source, the zip and the docs (see &quot;Skills repo on GitHub&quot;).
+5. **For a bot, agent or build: a copy-paste rebuild prompt** inside the page (the &quot;Replicate this&quot; section). See &quot;Replicate this, by subject type&quot; below.
+
+## Workflow
+
+1. **Identify the subject and its type.** bot, agent, skill, build (app) or system (several tasks working together, like Mondae). If it is unclear, pick the closest and say so in one line. Do not interview the user.
+2. **Read the real thing. Never document from memory.** Skill: read every file in its folder. Build: read the repo (README, AGENTS.md or CLAUDE.md, CHANGELOG, PROJECT_CONTEXT, guardrails file). Bot or agent: read its prompt, tools and config. System: read each task&#x27;s stored prompt and the memory files it writes. If the user&#x27;s memory or past chats hold decisions and incidents about it, search them first and fold them in.
+3. **Test before you claim.** Run what can be run (a skill&#x27;s scripts, a build&#x27;s smoke test, a bot&#x27;s happy path). Every statement on the page is one of: verified now, taken from a file you read, or marked **unverified**. Never invent a number, a cadence or a result.
+4. **Choose the sections** from `references/section-guide.md` (it lists what each section must answer and which are mandatory for each subject type).
+5. **Write the spec** (`references/spec-schema.md`) as a JSON file. One block type per kind of content: steps, cards, table, swim-lane map, callout, list, prompt.
+6. **Render**: `python3 assets/render_doc.py spec.json out.html --md README.md`.
+7. **Check the page** (see Checks below), then **publish** it as a hand-built artifact (list the artifact types first; no listed type fits this page). Keep the same artifact for later updates.
+8. **Deliver the bundle**: the page link, `README.md`, and for a skill the `.skill` zip via the file-sending tool. Always give the page link in the reply, because the user may only see files.
+9. **Scrub personal details before anything is shared** (see &quot;Sharing and PII&quot;), then **upload to the skills repo** (see &quot;Skills repo on GitHub&quot; below) and say the repo link and commit in one line.
+
+## Replicate this, by subject type
+
+- **Bot, agent, build, system**: one prompt block that rebuilds it from scratch in a fresh project. It starts with what to connect first, asks for the placeholders (names, accounts, keys by name only), lists the parts to build with their cadence or trigger, the standing rules, and the shared state. Followed by numbered setup steps (connect tools, fresh project, paste, answer questions, review the summary, check approval settings, watch the first week). Mondae&#x27;s &quot;Replicate this&quot; section is the model.
+- **Skill**: replicating means installing the files, not pasting a prompt. The section holds: (a) install steps for the zip (download the `.skill` file, add it where the user&#x27;s app takes skills, check it appears in the skill list, test with the trigger phrase); (b) the file tree with sizes; (c) each `.md` file as a copyable block (`SKILL.md` and every reference file) so it can be recreated by hand; (d) a short rebuild prompt as a fallback (&quot;create a skill named X with these files&quot;); (e) an **owner profile** note: which lines hold personal names, accounts and links, so the person copying edits one block.
+- Never put keys, tokens, passwords or personal data in any of these. Names of environment variables only.
+
+## Sharing and PII
+
+A doc, a zip and a repo are all shared artifacts, so they must not carry the owner&#x27;s personal details. Before publishing a copy that others will see:
+
+- Run `python3 scripts/scrub_pii.py &lt;src&gt; &lt;dst&gt;` on every skill folder, spec and page to make a shareable edition, then `python3 scripts/scrub_pii.py --check &lt;dst&gt;` until it prints `clean`. Edit `RULES` in the script for the owner first (full name, first name, GitHub user, private doc ids and links, employers, cities, emails, and the names of colleagues, mentors, instructors and clients).
+- Things the script cannot know: names it has no rule for, screenshots, third-party material the owner has no right to share (course content, client data), private links to other artifacts. Read the result once and list what remains under Open items.
+- Ownership and feedback: the shareable edition may carry the owner&#x27;s name as creator and a feedback route, set with `creator`, `feedback_url` and `feedback_email_rev` in the spec (see `references/spec-schema.md`) and a one-line credit under the title of each `SKILL.md`. Use only what the owner chose to expose. Prefer the repo&#x27;s Issues page; if the owner gives an email, store it reversed so it is not plain text in the page.
+- Open items stay in the private edition. They hold unresolved decisions, personal preferences and incidents, so the shareable edition drops the Open items section (and any incident callout) unless the owner says to keep it.
+- The owner&#x27;s own private copy keeps the real details. Only the shareable edition is scrubbed. Say which is which in the reply and never replace the private one with the scrubbed one.
+- Public pages: before editing or republishing one, check what it already exposes (full name, third parties, internal ids) and tell the owner.
+
+## Skills repo on GitHub
+
+Every documented skill (and build) is also kept in one maintained repo so the zips, sources and docs live together and can be shared.
+
+- **Owner profile:** repo `YOUR-GITHUB-USER/claude-skills`, private by default (public only when the user says so, and never while it holds course or employer material). Change this line when the skill is reused by someone else.
+- **Layout:** `skills/&lt;name&gt;/` (source), `dist/&lt;name&gt;.skill` (zip), `docs/&lt;name&gt;/` (`doc.spec.json`, `index.html`, `README.md`), root `README.md` (index table), `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `docs/PROJECT_CONTEXT.md`.
+- **How to upload:** clone the repo (create it first if missing; check the owner&#x27;s repo list before creating). Run `python3 scripts/publish_to_repo.py &lt;repo_dir&gt; &lt;skill_folder&gt; &lt;doc.spec.json&gt;`. It copies the files, builds the zip, renders the docs and rebuilds the index. Then, in this order: (1) add a dated entry to `CHANGELOG.md` (what, why, how) and update `docs/PROJECT_CONTEXT.md`; (2) scan the diff for keys, tokens, emails and private links; (3) commit with a message that says what changed and why; (4) push; (5) confirm local and remote match.
+- **Updating a skill:** change the skill, update its spec (new Open items line, new date), run the same script, same five steps. Never edit generated `index.html` or `README.md` by hand.
+- **Mondae and other non-skill docs:** keep a `docs/&lt;name&gt;/README.md` with the artifact link; copy the spec only if one exists.
+- **If git or the repo is not reachable:** say so in one line, still deliver the files, and list the git step under Open items.
+
+## Checks before publishing
+
+- **Honesty**: gaps and unverified items are listed under Open items, not hidden. Incidents and fixes are logged with dates.
+- **Privacy**: scan the spec for keys, tokens, emails, phone numbers, private links, other people&#x27;s names and company-sensitive figures. If the page will be public or shared, tell the user what is in it and let them decide. Course or employer material (playbooks, answer keys, internal numbers) needs the owner&#x27;s say-so before it goes in a shareable page.
+- **Render check**: load the page in a headless browser, confirm no console errors, the nav links jump, the diagram shows, and both themes are readable (the page follows the system theme and has a Theme button). Look at a screenshot.
+- **Fresh-reader test**: could someone who has never seen the project understand why it exists, what it does and how to rebuild it from the page alone? If not, fix the page.
+
+## Updating a doc that exists
+
+Read the current spec or page first. Change only what changed. Update the &quot;Last updated&quot; date, add a dated line to Open items or the change list, move closed items to done. Do not rewrite sections that are still true. If the artifact was shared, republish the same artifact.
+
+## Files
+
+- `assets/render_doc.py`: spec to HTML (and `--md` for markdown).
+- `scripts/package_bundle.py`: skill folder to `.skill` zip, with checks.
+- `scripts/scrub_pii.py`: makes the shareable, scrubbed edition and checks for leftovers.
+- `scripts/publish_to_repo.py`: copies a skill, zip and docs into a local clone of the skills repo and rebuilds its index.
+- `references/section-guide.md`: which sections, what each must answer, per subject type.
+- `references/spec-schema.md`: every spec field and block type.
+</pre></div></details><details class="sf-file"><summary><span class="sf-path">assets/render_doc.py</span><span class="sf-size">24,759 bytes</span></summary><div class="replicate-block"><button class="copy-btn" onclick="docCopy(this,'p5_3f1')">Copy file</button><button class="copy-btn" style="margin-right:8px" onclick="docSave('p5_3f1','render_doc.py')">Download</button><pre id="p5_3f1">#!/usr/bin/env python3
+&quot;&quot;&quot;Render a Mondae-style documentation page from a JSON spec.
+
+Usage:
+  python3 render_doc.py spec.json out.html [--md out.md]
+
+One spec = one page. The look (fonts, light/dark tokens, cards, tables, swim-lane
+diagram, copy-prompt block) never changes; only the spec does. See
+references/spec-schema.md for every field and block type.
+&quot;&quot;&quot;
+import html
+import json
+import re
+import sys
+
+CSS = r&quot;&quot;&quot;
+:root{--bg:#11161D;--surface:#182029;--surface-2:#1F2833;--surface-3:#242F3B;--fg:#E8E3D8;--fg-dim:#9AA3AD;--rule:#2A3440;--accent:#D9A14D;--good:#5FB88A;--good-ink:#0E2119;--info:#6FA8D8;--info-ink:#0E1C27;--gap:#D97757;--gap-ink:#2A150C;--mono:#C7D0DA;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#F0EEE8;--surface:#FFFFFF;--surface-2:#E8E4DB;--surface-3:#DED8C9;--fg:#1C2127;--fg-dim:#5B6670;--rule:#D8D3C6;--accent:#B4793A;--good:#2F8F63;--good-ink:#E4F3EB;--info:#2E6DA4;--info-ink:#E6EFF6;--gap:#B85A36;--gap-ink:#F6E7DE;--mono:#3A4450;color-scheme:light}}
+:root[data-theme=light]{--bg:#F0EEE8;--surface:#FFFFFF;--surface-2:#E8E4DB;--surface-3:#DED8C9;--fg:#1C2127;--fg-dim:#5B6670;--rule:#D8D3C6;--accent:#B4793A;--good:#2F8F63;--good-ink:#E4F3EB;--info:#2E6DA4;--info-ink:#E6EFF6;--gap:#B85A36;--gap-ink:#F6E7DE;--mono:#3A4450;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 &quot;IBM Plex Sans&quot;,ui-sans-serif,system-ui,sans-serif;padding-inline:20px;overflow-x:hidden}
+h1,h2,h3{font-family:&quot;Fraunces&quot;,ui-serif,serif;font-weight:600;text-wrap:balance;margin:0}
+code,.mono{font-family:&quot;IBM Plex Mono&quot;,ui-monospace,monospace;color:var(--mono)}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto}
+header.top{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);z-index:10;padding:12px 20px;margin-inline:-20px}
+.topbar{max-width:980px;margin:0 auto;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.brand{font-family:&quot;Fraunces&quot;;font-weight:700;font-size:1.2rem}
+.topbar nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;flex:1}
+.topbar nav a{color:var(--fg-dim);text-decoration:none}.topbar nav a:hover{color:var(--accent)}
+.theme-btn{background:var(--surface-3);border:1px solid var(--rule);color:var(--fg-dim);font-size:.75rem;padding:4px 12px;border-radius:8px;cursor:pointer}
+.hero{padding-block:52px 34px}
+.kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.hero h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;margin-bottom:14px}
+.lead{max-width:64ch;color:var(--fg-dim);font-size:1.08rem}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.meta-pill{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 16px;min-width:108px}
+.meta-pill .n{font-family:&quot;Fraunces&quot;;font-weight:700;font-size:1.5rem}
+.meta-pill .l{font-size:.72rem;color:var(--fg-dim);letter-spacing:.04em;text-transform:uppercase}
+section{padding-block:38px;border-top:1px solid var(--rule)}
+section&gt;h2{font-size:1.5rem;margin-bottom:6px}
+.dek{color:var(--fg-dim);max-width:70ch;margin:0 0 22px}
+.blk{margin-top:18px}.blk:first-of-type{margin-top:0}
+figure{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:0;overflow:hidden}
+figure svg{width:100%;height:auto;display:block}
+figcaption{padding:12px 18px;font-size:.88rem;color:var(--fg-dim)}
+.how-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.how-steps li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.num{font-family:&quot;Fraunces&quot;;font-weight:700;color:var(--accent);font-size:1.15rem;min-width:22px;line-height:1.3}
+.how-steps .t{font-weight:600;display:block;margin-bottom:3px}.how-steps .d{font-size:.88rem;color:var(--fg-dim);margin:0}
+.task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.task-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.task-grid{grid-template-columns:1fr}}
+.task-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.idx{font-family:&quot;IBM Plex Mono&quot;;font-size:.75rem;color:var(--fg-dim)}
+.task-card h3{font-size:1.02rem;line-height:1.3}
+.cadence{font-family:&quot;IBM Plex Mono&quot;;font-size:.78rem;background:var(--surface-2);border-radius:6px;padding:3px 8px;align-self:flex-start;color:var(--mono)}
+.task-card p{font-size:.88rem;color:var(--fg-dim);margin:0}
+.io{font-size:.76rem;color:var(--fg-dim);border-top:1px dashed var(--rule);padding-top:8px}
+.badge{font-size:.68rem;padding:2px 7px;border-radius:5px;letter-spacing:.03em;text-transform:uppercase;background:var(--info-ink);color:var(--info);margin-left:6px;font-family:&quot;IBM Plex Sans&quot;;font-weight:500}
+.callout{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 18px;font-size:.93rem}
+.callout strong.lbl{color:var(--accent)}.callout.cut{border-left-color:var(--gap)}.callout.cut strong.lbl{color:var(--gap)}
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-dim);padding:10px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}tr:last-child td{border-bottom:none}
+.group-row td{background:var(--surface-2);font-size:.76rem;letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+.group-row.kill td{color:#C8687A}.group-row.sizing td{color:#C9A23D}.group-row.boundary td{color:#5C94C4}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:&quot;&quot;;width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.built,.pill.yes,.pill.pass,.pill.done{background:var(--good-ink);color:var(--good)}
+.pill.interactive,.pill.info,.pill.partial{background:var(--info-ink);color:var(--info)}
+.pill.gap,.pill.no,.pill.fail,.pill.deleted,.pill.unverified{background:var(--gap-ink);color:var(--gap)}
+.open-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.open-list li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.mark{color:var(--gap);font-size:1.1rem;line-height:1.3}.mark.done{color:var(--good)}
+.limit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:640px){.limit-grid{grid-template-columns:1fr}}
+.limit-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;min-width:0}
+.limit-card h3{font-size:.95rem;margin-bottom:6px}.limit-card p{font-size:.86rem;color:var(--fg-dim);margin:0}
+.replicate-block{background:var(--surface-2);border:1px solid var(--rule);border-radius:12px;padding:20px}
+.replicate-block pre{white-space:pre-wrap;word-break:break-word;font:400 .78rem/1.6 &quot;IBM Plex Mono&quot;,ui-monospace,monospace;margin:0;max-height:620px;overflow-y:auto}
+.copy-btn{float:right;background:var(--surface-3);border:1px solid var(--rule);color:var(--fg-dim);font-size:.75rem;padding:6px 14px;border-radius:8px;cursor:pointer;margin-bottom:10px}
+.sf-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.sf-note{font-size:.8rem;color:var(--fg-dim)}
+.sf-file{border:1px solid var(--rule);border-radius:10px;margin:8px 0;background:var(--surface-2,transparent)}.sf-file summary{cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;font-size:.85rem}
+.sf-path{font-family:&#x27;IBM Plex Mono&#x27;,monospace}.sf-size{color:var(--fg-dim)}.sf-file .replicate-block{margin:0 10px 10px}.sf-file pre{max-height:420px;overflow:auto}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent)}.copy-btn.copied{color:var(--good);border-color:var(--good)}
+p.credit{margin:22px 0 0;font-size:.85rem;color:var(--fg-dim)}p.credit strong{color:var(--fg)}
+footer{padding-block:34px 60px;color:var(--fg-dim);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+&quot;&quot;&quot;
+
+LANE = [(&quot;#8277FF&quot;, &quot;#1A1F33&quot;), (&quot;#5AA0E6&quot;, &quot;#141E29&quot;), (&quot;#E6B43C&quot;, &quot;#231C0C&quot;),
+        (&quot;#5AC88C&quot;, &quot;#0F2419&quot;), (&quot;#DC6EB4&quot;, &quot;#2A1120&quot;), (&quot;#E68C46&quot;, &quot;#241507&quot;)]
+DEFAULT_STAGES = [&quot;Trigger&quot;, &quot;Input&quot;, &quot;Context&quot;, &quot;Processing&quot;, &quot;AI&quot;, &quot;Output&quot;]
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def inline(s):
+    &quot;&quot;&quot;Escape, then allow `code`, **bold**, [text](https://url).&quot;&quot;&quot;
+    s = esc(s)
+    s = re.sub(r&quot;`([^`]+)`&quot;, r&quot;&lt;code&gt;\1&lt;/code&gt;&quot;, s)
+    s = re.sub(r&quot;\*\*([^*]+)\*\*&quot;, r&quot;&lt;strong&gt;\1&lt;/strong&gt;&quot;, s)
+    s = re.sub(r&quot;\[([^\]]+)\]\((https?://[^)\s]+)\)&quot;, r&#x27;&lt;a href=&quot;\2&quot;&gt;\1&lt;/a&gt;&#x27;, s)
+    return s
+
+
+def wrap(text, n=24):
+    words, lines, cur = str(text).split(), [], &quot;&quot;
+    for w in words:
+        if len(cur) + len(w) + 1 &gt; n and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = (cur + &quot; &quot; + w).strip()
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def swimlane(b):
+    stages = b.get(&quot;stages&quot;) or DEFAULT_STAGES
+    lanes = b[&quot;lanes&quot;]
+    ncol = len(stages)
+    lw, cw, rh, hh = 150, 160, 97, 36
+    W = lw + cw * ncol
+    H = hh + rh * len(lanes)
+    o = [f&#x27;&lt;svg viewBox=&quot;0 0 {W} {H}&quot; role=&quot;img&quot; aria-label=&quot;{esc(b.get(&quot;alt&quot;, &quot;Components map&quot;))}&quot;&gt;&#x27;,
+         &#x27;&lt;defs&gt;&lt;marker id=&quot;sa&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;6.5&quot; markerHeight=&quot;6.5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0 0L10 5L0 10z&quot; fill=&quot;#9AA3AD&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;&#x27;,
+         f&#x27;&lt;rect width=&quot;{W}&quot; height=&quot;{hh}&quot; fill=&quot;#141B24&quot;/&gt;&#x27;,
+         f&#x27;&lt;text x=&quot;{lw // 2}&quot; y=&quot;22&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;#9AA3AD&quot; font-family=&quot;IBM Plex Mono,monospace&quot;&gt;ACTOR&lt;/text&gt;&#x27;]
+    for i, s in enumerate(stages):
+        o.append(f&#x27;&lt;text x=&quot;{lw + cw * i + cw // 2}&quot; y=&quot;22&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;#9AA3AD&quot; font-family=&quot;IBM Plex Mono,monospace&quot;&gt;{esc(s.upper())}&lt;/text&gt;&#x27;)
+    pos = []
+    for r, ln in enumerate(lanes):
+        stroke, fill = LANE[r % len(LANE)]
+        y0 = hh + rh * r
+        o.append(f&#x27;&lt;rect x=&quot;{lw}&quot; y=&quot;{y0}&quot; width=&quot;{W - lw}&quot; height=&quot;{rh}&quot; fill=&quot;{stroke}&quot; opacity=&quot;0.10&quot;/&gt;&#x27;)
+        o.append(f&#x27;&lt;rect x=&quot;0&quot; y=&quot;{y0}&quot; width=&quot;{lw}&quot; height=&quot;{rh}&quot; fill=&quot;#141B24&quot;/&gt;&#x27;)
+        for k, t in enumerate(wrap(ln[&quot;name&quot;], 18)[:2]):
+            o.append(f&#x27;&lt;text x=&quot;{lw // 2}&quot; y=&quot;{y0 + 40 + k * 15}&quot; text-anchor=&quot;middle&quot; font-size=&quot;12.5&quot; fill=&quot;#ECE7DC&quot;&gt;{esc(t)}&lt;/text&gt;&#x27;)
+        o.append(f&#x27;&lt;text x=&quot;{lw // 2}&quot; y=&quot;{y0 + 72}&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; font-style=&quot;italic&quot; fill=&quot;#8A93A0&quot;&gt;{esc(ln.get(&quot;role&quot;, &quot;&quot;))}&lt;/text&gt;&#x27;)
+        c = stages.index(ln[&quot;stage&quot;])
+        bx, by, bw, bh = lw + cw * c + 10, y0 + 19, cw - 20, 58
+        pos.append((bx, by, bw, bh))
+        sw = &quot;1.6&quot; if ln.get(&quot;gate&quot;) else &quot;1.4&quot;
+        o.append(f&#x27;&lt;rect x=&quot;{bx}&quot; y=&quot;{by}&quot; width=&quot;{bw}&quot; height=&quot;{bh}&quot; rx=&quot;8&quot; fill=&quot;{fill}&quot; stroke=&quot;{stroke}&quot; stroke-width=&quot;{sw}&quot;/&gt;&#x27;)
+        text = ln.get(&quot;lines&quot;) or wrap(ln.get(&quot;text&quot;, &quot;&quot;), 24)
+        top = by + bh / 2 - (len(text[:3]) - 1) * 7.5 + 4
+        for k, t in enumerate(text[:3]):
+            o.append(f&#x27;&lt;text x=&quot;{bx + bw / 2}&quot; y=&quot;{top + k * 15}&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; fill=&quot;#ECE7DC&quot;&gt;{esc(t)}&lt;/text&gt;&#x27;)
+        if ln.get(&quot;gate&quot;):
+            o.append(f&#x27;&lt;line x1=&quot;0&quot; y1=&quot;{y0 + 8}&quot; x2=&quot;{W}&quot; y2=&quot;{y0 + 8}&quot; stroke=&quot;#D9A14D&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;6 5&quot;/&gt;&#x27;)
+    pairs = b.get(&quot;arrows&quot;) or [[i, i + 1] for i in range(len(lanes) - 1)]
+    for i, j in pairs:
+        x1, y1, w1, h1 = pos[i]
+        x2, y2, w2, h2 = pos[j]
+        sx, sy, tx, ty = x1 + w1 / 2, y1 + h1, x2 + w2 / 2, y2
+        my = (sy + ty) / 2
+        stroke = LANE[i % len(LANE)][0]
+        o.append(f&#x27;&lt;path d=&quot;M{sx} {sy} L{sx} {my} L{tx} {my} L{tx} {ty - 2}&quot; stroke=&quot;#9AA3AD&quot; stroke-width=&quot;1.2&quot; fill=&quot;none&quot; stroke-dasharray=&quot;4 3&quot; marker-end=&quot;url(#sa)&quot;/&gt;&#x27;)
+        o.append(f&#x27;&lt;circle cx=&quot;{sx}&quot; cy=&quot;{sy}&quot; r=&quot;3.5&quot; fill=&quot;{stroke}&quot;/&gt;&#x27;)
+    o.append(&quot;&lt;/svg&gt;&quot;)
+    return f&#x27;&lt;figure&gt;{&quot;&quot;.join(o)}&#x27; + (f&#x27;&lt;figcaption&gt;{inline(b[&quot;caption&quot;])}&lt;/figcaption&gt;&#x27; if b.get(&quot;caption&quot;) else &quot;&quot;) + &quot;&lt;/figure&gt;&quot;
+
+
+def table(b):
+    head = b[&quot;head&quot;]
+    mono = set(b.get(&quot;mono_cols&quot;, []))
+    o = [&#x27;&lt;div class=&quot;table-wrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&#x27; + &quot;&quot;.join(f&quot;&lt;th&gt;{esc(h)}&lt;/th&gt;&quot; for h in head) + &quot;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&quot;]
+    for row in b[&quot;rows&quot;]:
+        if isinstance(row, dict):
+            o.append(f&#x27;&lt;tr class=&quot;group-row {esc(row.get(&quot;kind&quot;, &quot;&quot;))}&quot;&gt;&lt;td colspan=&quot;{len(head)}&quot;&gt;{esc(row[&quot;group&quot;])}&lt;/td&gt;&lt;/tr&gt;&#x27;)
+            continue
+        cells = []
+        for i, c in enumerate(row):
+            if isinstance(c, dict) and &quot;pill&quot; in c:
+                cells.append(f&#x27;&lt;td&gt;&lt;span class=&quot;pill {esc(c.get(&quot;kind&quot;, c[&quot;pill&quot;]))}&quot;&gt;{esc(c[&quot;pill&quot;])}&lt;/span&gt;&lt;/td&gt;&#x27;)
+            else:
+                cells.append(f&#x27;&lt;td{&quot; class=mono&quot; if i in mono else &quot;&quot;}&gt;{inline(c)}&lt;/td&gt;&#x27;)
+        o.append(&quot;&lt;tr&gt;&quot; + &quot;&quot;.join(cells) + &quot;&lt;/tr&gt;&quot;)
+    o.append(&quot;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&quot;)
+    return &quot;&quot;.join(o)
+
+
+def skillfiles(b, uid):
+    &quot;&quot;&quot;Every file of a skill embedded in the page: per-file copy/download, plus the whole zip as a download.&quot;&quot;&quot;
+    name = b[&quot;name&quot;]
+    o = [f&#x27;&lt;div class=&quot;sf&quot;&gt;&lt;div class=&quot;sf-bar&quot;&gt;&lt;button class=&quot;copy-btn&quot; style=&quot;float:none;margin:0&quot; onclick=&quot;docZip(this,\&#x27;{uid}z\&#x27;,\&#x27;{esc(name)}.skill\&#x27;)&quot;&gt;Download {esc(name)}.zip&lt;/button&gt;&#x27;
+         f&#x27;&lt;span class=&quot;sf-note&quot;&gt;The whole skill as one zip (upload it in Settings, Skills). It is built into this page. If the download is blocked here, copy the files below instead.&lt;/span&gt;&lt;/div&gt;&#x27;]
+    if b.get(&quot;zip_b64&quot;):
+        o.append(f&#x27;&lt;textarea id=&quot;{uid}z&quot; hidden&gt;{b[&quot;zip_b64&quot;]}&lt;/textarea&gt;&#x27;)
+    for i, f in enumerate(b[&quot;files&quot;]):
+        fid = f&quot;{uid}f{i}&quot;
+        o.append(f&#x27;&lt;details class=&quot;sf-file&quot;&gt;&lt;summary&gt;&lt;span class=&quot;sf-path&quot;&gt;{esc(f[&quot;path&quot;])}&lt;/span&gt;&lt;span class=&quot;sf-size&quot;&gt;{len(f[&quot;text&quot;].encode()):,} bytes&lt;/span&gt;&lt;/summary&gt;&#x27;
+                 f&#x27;&lt;div class=&quot;replicate-block&quot;&gt;&lt;button class=&quot;copy-btn&quot; onclick=&quot;docCopy(this,\&#x27;{fid}\&#x27;)&quot;&gt;Copy file&lt;/button&gt;&#x27;
+                 f&#x27;&lt;button class=&quot;copy-btn&quot; style=&quot;margin-right:8px&quot; onclick=&quot;docSave(\&#x27;{fid}\&#x27;,\&#x27;{esc(f[&quot;path&quot;].split(&quot;/&quot;)[-1])}\&#x27;)&quot;&gt;Download&lt;/button&gt;&#x27;
+                 f&#x27;&lt;pre id=&quot;{fid}&quot;&gt;{esc(f[&quot;text&quot;])}&lt;/pre&gt;&lt;/div&gt;&lt;/details&gt;&#x27;)
+    o.append(&quot;&lt;/div&gt;&quot;)
+    return &quot;&quot;.join(o)
+
+
+def block(b, uid):
+    t = b[&quot;type&quot;]
+    if t == &quot;p&quot;:
+        return f&#x27;&lt;p style=&quot;margin:0&quot;&gt;{inline(b[&quot;text&quot;])}&lt;/p&gt;&#x27;
+    if t == &quot;steps&quot;:
+        li = &quot;&quot;.join(f&#x27;&lt;li&gt;&lt;span class=&quot;num&quot;&gt;{i + 1}&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;t&quot;&gt;{inline(s[&quot;t&quot;])}&lt;/span&gt;&lt;p class=&quot;d&quot;&gt;{inline(s[&quot;d&quot;])}&lt;/p&gt;&lt;/div&gt;&lt;/li&gt;&#x27; for i, s in enumerate(b[&quot;items&quot;]))
+        return f&#x27;&lt;ol class=&quot;how-steps&quot;&gt;{li}&lt;/ol&gt;&#x27;
+    if t == &quot;cards&quot;:
+        cs = []
+        for c in b[&quot;items&quot;]:
+            cs.append(&#x27;&lt;div class=&quot;task-card&quot;&gt;&#x27; + (f&#x27;&lt;span class=&quot;idx&quot;&gt;{esc(c[&quot;idx&quot;])}&lt;/span&gt;&#x27; if c.get(&quot;idx&quot;) else &quot;&quot;)
+                      + f&#x27;&lt;h3&gt;{esc(c[&quot;title&quot;])}&#x27; + (f&#x27;&lt;span class=&quot;badge&quot;&gt;{esc(c[&quot;tag&quot;])}&lt;/span&gt;&#x27; if c.get(&quot;tag&quot;) else &quot;&quot;) + &quot;&lt;/h3&gt;&quot;
+                      + (f&#x27;&lt;span class=&quot;cadence&quot;&gt;{esc(c[&quot;cadence&quot;])}&lt;/span&gt;&#x27; if c.get(&quot;cadence&quot;) else &quot;&quot;)
+                      + f&#x27;&lt;p&gt;{inline(c[&quot;text&quot;])}&lt;/p&gt;&#x27; + (f&#x27;&lt;div class=&quot;io&quot;&gt;{inline(c[&quot;io&quot;])}&lt;/div&gt;&#x27; if c.get(&quot;io&quot;) else &quot;&quot;) + &quot;&lt;/div&gt;&quot;)
+        return f&#x27;&lt;div class=&quot;task-grid&quot;&gt;{&quot;&quot;.join(cs)}&lt;/div&gt;&#x27;
+    if t == &quot;limits&quot;:
+        return &#x27;&lt;div class=&quot;limit-grid&quot;&gt;&#x27; + &quot;&quot;.join(f&#x27;&lt;div class=&quot;limit-card&quot;&gt;&lt;h3&gt;{esc(c[&quot;title&quot;])}&lt;/h3&gt;&lt;p&gt;{inline(c[&quot;text&quot;])}&lt;/p&gt;&lt;/div&gt;&#x27; for c in b[&quot;items&quot;]) + &quot;&lt;/div&gt;&quot;
+    if t == &quot;table&quot;:
+        return table(b)
+    if t == &quot;callout&quot;:
+        lbl = f&#x27;&lt;strong class=&quot;lbl&quot;&gt;{esc(b[&quot;label&quot;])}&lt;/strong&gt; &#x27; if b.get(&quot;label&quot;) else &quot;&quot;
+        return f&#x27;&lt;div class=&quot;callout{&quot; cut&quot; if b.get(&quot;kind&quot;) == &quot;cut&quot; else &quot;&quot;}&quot;&gt;{lbl}{inline(b[&quot;text&quot;])}&lt;/div&gt;&#x27;
+    if t == &quot;list&quot;:
+        li = &quot;&quot;.join(f&#x27;&lt;li&gt;&lt;span class=&quot;mark{&quot; done&quot; if i.get(&quot;mark&quot;) == &quot;done&quot; else &quot;&quot;}&quot;&gt;{&quot;&amp;#10003;&quot; if i.get(&quot;mark&quot;) == &quot;done&quot; else &quot;&amp;#9679;&quot;}&lt;/span&gt;&lt;span&gt;{inline(i[&quot;text&quot;])}&lt;/span&gt;&lt;/li&gt;&#x27; for i in b[&quot;items&quot;])
+        return f&#x27;&lt;ul class=&quot;open-list&quot;&gt;{li}&lt;/ul&gt;&#x27;
+    if t == &quot;swimlane&quot;:
+        return swimlane(b)
+    if t == &quot;prompt&quot;:
+        return (f&#x27;&lt;div class=&quot;replicate-block&quot;&gt;&lt;button class=&quot;copy-btn&quot; onclick=&quot;docCopy(this,\&#x27;{uid}\&#x27;)&quot;&gt;{esc(b.get(&quot;button&quot;, &quot;Copy prompt&quot;))}&lt;/button&gt;&#x27;
+                f&#x27;&lt;pre id=&quot;{uid}&quot;&gt;{esc(b[&quot;text&quot;])}&lt;/pre&gt;&lt;/div&gt;&#x27;)
+    if t == &quot;skillfiles&quot;:
+        return skillfiles(b, uid)
+    raise SystemExit(f&quot;unknown block type: {t}&quot;)
+
+
+def credit_html(spec):
+    parts = []
+    if spec.get(&quot;creator&quot;):
+        parts.append(f&#x27;Created by &lt;strong&gt;{esc(spec[&quot;creator&quot;])}&lt;/strong&gt;&#x27;)
+    if spec.get(&quot;feedback_url&quot;):
+        parts.append(f&#x27;Feedback: &lt;a href=&quot;{esc(spec[&quot;feedback_url&quot;])}&quot; rel=&quot;noopener&quot;&gt;{esc(spec.get(&quot;feedback_label&quot;, &quot;open an issue&quot;))}&lt;/a&gt;&#x27;)
+    if spec.get(&quot;feedback_email_rev&quot;):
+        parts.append(&#x27;&lt;a href=&quot;#&quot; data-r=&quot;&#x27; + esc(spec[&quot;feedback_email_rev&quot;]) + &#x27;&quot; onclick=&quot;return docMail(this)&quot;&gt;Email (click to reveal)&lt;/a&gt;&#x27;)
+    return &#x27;&lt;p class=&quot;credit&quot;&gt;&#x27; + &quot; &amp;middot; &quot;.join(parts) + &quot;&lt;/p&gt;&quot; if parts else &quot;&quot;
+
+
+def render(spec):
+    secs = spec[&quot;sections&quot;]
+    nav = &quot;&quot;.join(f&#x27;&lt;a href=&quot;#{esc(s[&quot;id&quot;])}&quot;&gt;{esc(s.get(&quot;nav&quot;, s[&quot;title&quot;]))}&lt;/a&gt;&#x27; for s in secs)
+    out = []
+    for si, s in enumerate(secs):
+        body = &quot;&quot;.join(f&#x27;&lt;div class=&quot;blk&quot;&gt;{block(b, f&quot;p{si}_{bi}&quot;)}&lt;/div&gt;&#x27; for bi, b in enumerate(s.get(&quot;blocks&quot;, [])))
+        out.append(f&#x27;&lt;section id=&quot;{esc(s[&quot;id&quot;])}&quot;&gt;&lt;h2&gt;{esc(s[&quot;title&quot;])}&lt;/h2&gt;&#x27; + (f&#x27;&lt;p class=&quot;dek&quot;&gt;{inline(s[&quot;dek&quot;])}&lt;/p&gt;&#x27; if s.get(&quot;dek&quot;) else &quot;&quot;) + body + &quot;&lt;/section&gt;&quot;)
+    pills = &quot;&quot;.join(f&#x27;&lt;div class=&quot;meta-pill&quot;&gt;&lt;span class=&quot;n&quot;&gt;{esc(p[&quot;n&quot;])}&lt;/span&gt;&lt;span class=&quot;l&quot;&gt;{esc(p[&quot;l&quot;])}&lt;/span&gt;&lt;/div&gt;&#x27; for p in spec.get(&quot;pills&quot;, []))
+    search = spec.get(&quot;search&quot;) or spec.get(&quot;lead&quot;, &quot;&quot;)[:500]
+    return f&quot;&quot;&quot;&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;{esc(spec[&quot;title&quot;])}&lt;/title&gt;
+&lt;meta name=&quot;claude:search&quot; content=&quot;{esc(search)}&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;{CSS}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;header class=&quot;top&quot;&gt;&lt;div class=&quot;topbar&quot;&gt;&lt;span class=&quot;brand&quot;&gt;{esc(spec.get(&quot;brand&quot;, spec[&quot;title&quot;]))}&lt;/span&gt;&lt;nav&gt;{nav}&lt;/nav&gt;&lt;button class=&quot;theme-btn&quot; onclick=&quot;docTheme()&quot;&gt;Theme&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;section class=&quot;hero&quot; style=&quot;border-top:none&quot;&gt;&lt;div class=&quot;kicker&quot;&gt;{esc(spec.get(&quot;kicker&quot;, &quot;&quot;))}&lt;/div&gt;&lt;h1&gt;{esc(spec[&quot;headline&quot;])}&lt;/h1&gt;&lt;p class=&quot;lead&quot;&gt;{inline(spec.get(&quot;lead&quot;, &quot;&quot;))}&lt;/p&gt;&lt;div class=&quot;meta-row&quot;&gt;{pills}&lt;/div&gt;{credit_html(spec)}&lt;/section&gt;
+{&quot;&quot;.join(out)}
+&lt;footer&gt;&lt;span&gt;{esc(spec.get(&quot;footer&quot;, spec[&quot;title&quot;]))}{(&quot; &amp;middot; by &quot; + esc(spec[&quot;creator&quot;])) if spec.get(&quot;creator&quot;) else &quot;&quot;}&lt;/span&gt;&lt;span&gt;Last updated {esc(spec.get(&quot;updated&quot;, &quot;&quot;))}&lt;/span&gt;&lt;/footer&gt;
+&lt;/div&gt;
+&lt;script&gt;
+function docCopy(btn,id){{try{{var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(function(){{btn.textContent=&#x27;Copied&#x27;;btn.classList.add(&#x27;copied&#x27;);setTimeout(function(){{btn.textContent=&#x27;Copy prompt&#x27;;btn.classList.remove(&#x27;copied&#x27;)}},1800)}}).catch(function(){{btn.textContent=&#x27;Select the text&#x27;}})}}catch(e){{btn.textContent=&#x27;Select the text&#x27;}}}}
+var DOCOK=/\\.(png|jpe?g|webp|gif|txt|json|md|csv|html|svg|pdf|zip)$/i;
+function docDl(fn,data){{return claude.use(&#x27;downloads&#x27;).then(function(d){{if(!d)throw 0;if(!DOCOK.test(fn))fn+=&#x27;.txt&#x27;;return d.save({{filename:fn,data:data}})}})}}
+function docSave(id,fn){{try{{var t=document.getElementById(id).innerText;docDl(fn,t).catch(function(){{var a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(new Blob([t]));a.download=fn;document.body.appendChild(a);a.click();a.remove()}})}}catch(e){{}}}}
+function docZip(btn,id,fn){{try{{var r=atob(document.getElementById(id).value.trim()),u=new Uint8Array(r.length);for(var i=0;i&lt;r.length;i++)u[i]=r.charCodeAt(i);docDl(fn.replace(/\\.skill$/,&#x27;.zip&#x27;),u).catch(function(e){{if(e&amp;&amp;e.code===&#x27;declined&#x27;)return;btn.textContent=&#x27;Download blocked: copy files below&#x27;}})}}catch(e){{btn.textContent=&#x27;Download blocked: copy files below&#x27;}}}}
+function docMail(a){{var m=a.getAttribute(&#x27;data-r&#x27;).split(&#x27;&#x27;).reverse().join(&#x27;&#x27;);a.textContent=m;a.href=&#x27;mailto:&#x27;+m;a.removeAttribute(&#x27;onclick&#x27;);return false}}
+function docTheme(){{var r=document.documentElement,c=r.getAttribute(&#x27;data-theme&#x27;);if(!c)c=matchMedia(&#x27;(prefers-color-scheme:light)&#x27;).matches?&#x27;light&#x27;:&#x27;dark&#x27;;var n=c===&#x27;dark&#x27;?&#x27;light&#x27;:&#x27;dark&#x27;;r.setAttribute(&#x27;data-theme&#x27;,n);try{{localStorage.setItem(&#x27;doc-theme&#x27;,n)}}catch(e){{}}}}
+try{{var s=localStorage.getItem(&#x27;doc-theme&#x27;);if(s)document.documentElement.setAttribute(&#x27;data-theme&#x27;,s)}}catch(e){{}}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;&quot;&quot;&quot;
+
+
+def md_inline(s):
+    return str(s)
+
+
+def render_md(spec):
+    &quot;&quot;&quot;Same spec -&gt; README-style markdown (for GitHub or a repo docs folder).&quot;&quot;&quot;
+    o = [f&quot;# {spec[&#x27;title&#x27;]}&quot;, &quot;&quot;, f&quot;&gt; {spec.get(&#x27;kicker&#x27;, &#x27;&#x27;)}&quot;, &quot;&quot;, f&quot;**{spec[&#x27;headline&#x27;]}**&quot;, &quot;&quot;, spec.get(&quot;lead&quot;, &quot;&quot;), &quot;&quot;]
+    if spec.get(&quot;pills&quot;):
+        o += [&quot; | &quot;.join(f&quot;**{p[&#x27;n&#x27;]}** {p[&#x27;l&#x27;]}&quot; for p in spec[&quot;pills&quot;]), &quot;&quot;]
+    for s in spec[&quot;sections&quot;]:
+        o += [f&quot;## {s[&#x27;title&#x27;]}&quot;, &quot;&quot;]
+        if s.get(&quot;dek&quot;):
+            o += [s[&quot;dek&quot;], &quot;&quot;]
+        for b in s.get(&quot;blocks&quot;, []):
+            t = b[&quot;type&quot;]
+            if t == &quot;p&quot;:
+                o += [b[&quot;text&quot;], &quot;&quot;]
+            elif t == &quot;steps&quot;:
+                o += [f&quot;{i + 1}. **{x[&#x27;t&#x27;]}**: {x[&#x27;d&#x27;]}&quot; for i, x in enumerate(b[&quot;items&quot;])] + [&quot;&quot;]
+            elif t == &quot;cards&quot;:
+                for c in b[&quot;items&quot;]:
+                    o += [f&quot;### {c.get(&#x27;idx&#x27;, &#x27;&#x27;)} {c[&#x27;title&#x27;]}&quot;.replace(&quot;###  &quot;, &quot;### &quot;), &quot;&quot;]
+                    meta = &quot; | &quot;.join(x for x in (c.get(&quot;tag&quot;), c.get(&quot;cadence&quot;)) if x)
+                    if meta:
+                        o += [f&quot;_{meta}_&quot;, &quot;&quot;]
+                    o += [c[&quot;text&quot;], &quot;&quot;]
+                    if c.get(&quot;io&quot;):
+                        o += [f&quot;_{c[&#x27;io&#x27;]}_&quot;, &quot;&quot;]
+            elif t == &quot;limits&quot;:
+                o += [f&quot;- **{c[&#x27;title&#x27;]}**: {c[&#x27;text&#x27;]}&quot; for c in b[&quot;items&quot;]] + [&quot;&quot;]
+            elif t == &quot;table&quot;:
+                o += [&quot;| &quot; + &quot; | &quot;.join(b[&quot;head&quot;]) + &quot; |&quot;, &quot;|&quot; + &quot;---|&quot; * len(b[&quot;head&quot;])]
+                for r in b[&quot;rows&quot;]:
+                    if isinstance(r, dict):
+                        o.append(&quot;| **&quot; + r[&quot;group&quot;] + &quot;** |&quot; + &quot; |&quot; * (len(b[&quot;head&quot;]) - 1))
+                    else:
+                        o.append(&quot;| &quot; + &quot; | &quot;.join((c[&quot;pill&quot;] if isinstance(c, dict) else str(c)).replace(&quot;|&quot;, &quot;/&quot;) for c in r) + &quot; |&quot;)
+                o.append(&quot;&quot;)
+            elif t == &quot;callout&quot;:
+                o += [f&quot;&gt; **{b.get(&#x27;label&#x27;, &#x27;Note&#x27;)}** {b[&#x27;text&#x27;]}&quot;, &quot;&quot;]
+            elif t == &quot;list&quot;:
+                o += [(&quot;- [x] &quot; if i.get(&quot;mark&quot;) == &quot;done&quot; else &quot;- [ ] &quot;) + i[&quot;text&quot;] for i in b[&quot;items&quot;]] + [&quot;&quot;]
+            elif t == &quot;swimlane&quot;:
+                o += [&quot;| Actor | Role | Stage | What it does |&quot;, &quot;|---|---|---|---|&quot;]
+                for ln in b[&quot;lanes&quot;]:
+                    o.append(f&quot;| {ln[&#x27;name&#x27;]} | {ln.get(&#x27;role&#x27;, &#x27;&#x27;)} | {ln[&#x27;stage&#x27;]} | {&#x27; &#x27;.join(ln.get(&#x27;lines&#x27;) or [ln.get(&#x27;text&#x27;, &#x27;&#x27;)])} |&quot;)
+                o.append(&quot;&quot;)
+            elif t == &quot;skillfiles&quot;:
+                o += [f&quot;Files in `{b[&#x27;name&#x27;]}.skill` (full text is in the HTML page and in `skills/{b[&#x27;name&#x27;]}/` in the repo):&quot;, &quot;&quot;] + [f&quot;- `{f[&#x27;path&#x27;]}`&quot; for f in b[&quot;files&quot;]] + [&quot;&quot;]
+            elif t == &quot;prompt&quot;:
+                fence = &quot;````&quot; if &quot;```&quot; in b[&quot;text&quot;] else &quot;```&quot;
+                o += [fence + (b.get(&quot;lang&quot;, &quot;text&quot;)), b[&quot;text&quot;], fence, &quot;&quot;]
+    if spec.get(&quot;creator&quot;) or spec.get(&quot;feedback_url&quot;):
+        o += [&quot;---&quot;, &quot; | &quot;.join(x for x in [f&quot;Created by {spec[&#x27;creator&#x27;]}&quot; if spec.get(&quot;creator&quot;) else &quot;&quot;, f&quot;Feedback: {spec[&#x27;feedback_url&#x27;]}&quot; if spec.get(&quot;feedback_url&quot;) else &quot;&quot;] if x), &quot;&quot;]
+    o += [&quot;---&quot;, f&quot;Last updated {spec.get(&#x27;updated&#x27;, &#x27;&#x27;)}&quot;, &quot;&quot;]
+    return &quot;\n&quot;.join(o)
+
+
+if __name__ == &quot;__main__&quot;:
+    args = [a for a in sys.argv[1:] if not a.startswith(&quot;--md&quot;)]
+    if len(args) != 2:
+        sys.exit(__doc__)
+    spec = json.load(open(args[0]))
+    open(args[1], &quot;w&quot;).write(render(spec))
+    print(&quot;wrote&quot;, args[1])
+    if &quot;--md&quot; in sys.argv:
+        mdp = sys.argv[sys.argv.index(&quot;--md&quot;) + 1]
+        open(mdp, &quot;w&quot;).write(render_md(spec))
+        print(&quot;wrote&quot;, mdp)
+</pre></div></details><details class="sf-file"><summary><span class="sf-path">references/section-guide.md</span><span class="sf-size">5,001 bytes</span></summary><div class="replicate-block"><button class="copy-btn" onclick="docCopy(this,'p5_3f2')">Copy file</button><button class="copy-btn" style="margin-right:8px" onclick="docSave('p5_3f2','section-guide.md')">Download</button><pre id="p5_3f2"># Section guide
+
+The page order follows Mondae: why, then how, then the parts, then the proof, then how to copy it, then what is open. Use the sections that fit the subject; mandatory ones are marked.
+
+| # | Section (nav label) | Answers | bot | agent | skill | build | system |
+|---|---|---|---|---|---|---|---|
+| 1 | **Why** | What pain exists, for whom, what the real outcome is (not &quot;saves time&quot;), which jobs it does and which it does not yet | M | M | M | M | M |
+| 2 | **How** | The loop that runs every time, in numbered steps, in plain words | M | M | M | M | M |
+| 3 | **Component map** (swim-lane) | Actor rows by Trigger, Input, Context, Processing, AI, Output, with the human review gate as its own row | M | M | opt | M | M |
+| 4 | **Tech stack** | Each tool and its one job, plus limits that shaped the design | M | M | M | M | M |
+| 5 | **Parts** (cards) | The tasks, tools, skills or modules, each with trigger or cadence, what it reads and writes | opt | M | M (files) | opt | M |
+| 6 | **Jobs to be done** | Table of jobs with status: built, interactive, gap, deleted | opt | opt | opt | opt | M |
+| 7 | **Nine checks / 5 pre-build** | The build-checks evidence, applied honestly | opt | opt | opt | opt | opt |
+| 8 | **Guardrails** | What fails loudly, what the human approves, kill criteria, cost caps | M | M | opt | M | M |
+| 9 | **State and memory** | Files, tables or stores shared between parts, and who writes and reads them | opt | opt | opt | M | M |
+| 10 | **Replicate this** | See SKILL.md: prompt block for bot/agent/build/system, install bundle for a skill | M | M | M | M | M |
+| 11 | **Open items** | Unresolved items (red dot), closed items with dates (green tick), incidents and fixes | M | M | M | M | M |
+
+M = mandatory, opt = include when it adds something real.
+
+## What each section must contain
+
+**Why.** Start from the person and the pain, with evidence (a number, an incident, a date). State the real outcome. Then a short list of the jobs the thing does, and name at least one job it does not do yet. A hero line at the top says the whole thing in one sentence, with 3 to 4 pills of counts (parts, tools, files, things it never does).
+
+**How.** Numbered steps in the order they happen on every run. Each step: a bold one-line title and one or two sentences. End with where a human stays in control.
+
+**Component map.** One lane per actor. One box per lane in the stage column where it works. 2 to 3 short lines per box, labelled by job, not tool brand. The review gate is a lane of its own. Every box must match something actually built. A map that does not match the build is the most common mistake. For a skill, the map can show: user request, trigger, skill files read, scripts run, output, human review.
+
+**Tech stack.** A table: tool, role. Then 2 to 4 limit cards: limits that changed the design (rate limits, no spend log, needs a desktop app, no API for X).
+
+**Parts.** Cards with index, name, a tag (cloud, device, file, script), the cadence or trigger, a short paragraph, and an `io` line: reads and writes. Retired parts go in one sentence at the bottom with dates.
+
+**Jobs to be done.** Table of job, status pill, how. Status values: built, interactive, gap, deleted. A gap is listed, not hidden.
+
+**Checks.** Reuse the build-checks tables: kill switches, sizing, boundary, each with evidence and Yes or No. Use group rows. Then the 5 pre-build steps, with an honest &quot;where this leaves it&quot; callout.
+
+**Guardrails.** What can fail silently and what makes it fail loudly, the human review point, the cost cap and kill switch, and the owner. A table: guardrail, present / weak / missing, where enforced.
+
+**State and memory.** Table: file or store, used for. Say which part writes and which reads. List retired files separately.
+
+**Replicate this.** Subject-specific, see SKILL.md. Always numbered setup steps first, then the block(s).
+
+**Open items.** Red dot for unresolved, green tick for closed. Each closed item has a date and what fixed it. Incidents get a callout with date, what went wrong, root cause, fix.
+
+## Writing rules
+
+- Plain words. Short sentences. No filler.
+- Numbers over adjectives. Dates in ISO form.
+- Every claim traceable to a file you read or a test you ran. Otherwise write &quot;unverified&quot;.
+- Name the owner (one person accountable).
+- No keys, tokens, passwords, personal data. Environment variable names only.
+- Credit sources of rules (for example a mentor&#x27;s playbook) once, in the section where they are used.
+
+## Scaling
+
+- A new subject is a new spec file. Never edit the renderer for content.
+- Large systems: one page per system, one card per part. If a page passes about 12 parts, group cards under sub-headings by flow.
+- Several related subjects: one **hub page** with a section per subject (same template inside each), or one page each plus a hub that links them.
+- Keep the spec in the repo (`docs/doc.spec.json`) next to the generated `README.md` so the next update starts from the spec, not from the HTML.
+</pre></div></details><details class="sf-file"><summary><span class="sf-path">references/spec-schema.md</span><span class="sf-size">2,891 bytes</span></summary><div class="replicate-block"><button class="copy-btn" onclick="docCopy(this,'p5_3f3')">Copy file</button><button class="copy-btn" style="margin-right:8px" onclick="docSave('p5_3f3','spec-schema.md')">Download</button><pre id="p5_3f3"># Spec schema (build-documentation/1)
+
+One JSON file per page.
+
+```
+{
+  &quot;title&quot;: &quot;Browser tab title&quot;,
+  &quot;brand&quot;: &quot;Short name in the top bar&quot;,
+  &quot;kicker&quot;: &quot;Owner or context line above the headline&quot;,
+  &quot;headline&quot;: &quot;One sentence that says the whole thing&quot;,
+  &quot;lead&quot;: &quot;2 to 4 sentences. Supports `code`, **bold**, [text](https://url)&quot;,
+  &quot;pills&quot;: [ {&quot;n&quot;: &quot;10&quot;, &quot;l&quot;: &quot;Scheduled tasks&quot;} ],          // 3 to 4 counts
+  &quot;search&quot;: &quot;2 to 4 plain sentences for the page&#x27;s search tag (under 600 chars)&quot;,
+  &quot;footer&quot;: &quot;Left footer text&quot;,
+  &quot;updated&quot;: &quot;2026-12-08&quot;,
+  &quot;sections&quot;: [ Section, ... ]
+}
+```
+
+## Section
+`{ &quot;id&quot;: &quot;why&quot;, &quot;title&quot;: &quot;Why this exists&quot;, &quot;nav&quot;: &quot;Why&quot;, &quot;dek&quot;: &quot;one lead-in paragraph&quot;, &quot;blocks&quot;: [ Block, ... ] }`
+`id` becomes the anchor and the nav link. `nav` is optional (defaults to the title).
+
+## Blocks (`type`)
+
+| type | fields | use |
+|---|---|---|
+| `p` | `text` | a paragraph |
+| `steps` | `items: [{t, d}]` | numbered how-it-works steps |
+| `cards` | `items: [{idx, title, tag, cadence, text, io}]` | parts, tasks, tools, files |
+| `limits` | `items: [{title, text}]` | 2 by N grid of design limits |
+| `table` | `head: [..]`, `rows: [[..] or {group, kind}]`, `mono_cols: [i]` | tools, jobs, checks, state files |
+| `callout` | `text`, `label?`, `kind?` (&quot;cut&quot; for red) | incidents, where it leaves off |
+| `list` | `items: [{mark: &quot;open&quot;/&quot;done&quot;, text}]` | open items |
+| `swimlane` | `stages?` (default Trigger, Input, Context, Processing, AI, Output), `lanes: [{name, role, stage, lines[] or text, gate?}]`, `arrows?: [[i,j]]`, `caption`, `alt` | component map |
+| `prompt` | `text`, `button?`, `lang?` | copy-paste rebuild prompt or a file&#x27;s content |
+
+Table cells: a string, or `{&quot;pill&quot;: &quot;built&quot;, &quot;kind&quot;: &quot;built&quot;}` for a status pill. Kinds: built, interactive, gap, deleted, yes, no, pass, fail, partial, unverified, done. A row `{&quot;group&quot;: &quot;Kill switches&quot;, &quot;kind&quot;: &quot;kill&quot;}` makes a group header (kinds: kill, sizing, boundary).
+
+Group rows and checks: the Nine checks table is `head: [&quot;Check&quot;,&quot;Evidence&quot;,&quot;Yes/No&quot;]` with group rows and `{&quot;pill&quot;:&quot;YES&quot;,&quot;kind&quot;:&quot;yes&quot;}` cells.
+
+## Inline text
+In every text field: `` `code` ``, `**bold**`, `[label](https://link)`. Everything else is escaped, so raw HTML is never rendered.
+
+## Output
+`python3 assets/render_doc.py spec.json out.html [--md README.md]` writes the page and the markdown. The page needs no build step and loads only Google Fonts from outside.
+
+## Credit and feedback (optional top-level fields)
+- `creator`: name shown in the hero and footer (&quot;Created by ...&quot;) to establish ownership.
+- `feedback_url`, `feedback_label`: a link for feedback, normally the repo&#x27;s Issues page.
+- `feedback_email_rev`: the email address written backwards. The page shows a &quot;click to reveal&quot; link that rebuilds it in the browser, so the address is not sitting in the page text for scrapers. Omit if the owner does not want an email.
+</pre></div></details><details class="sf-file"><summary><span class="sf-path">scripts/package_bundle.py</span><span class="sf-size">1,948 bytes</span></summary><div class="replicate-block"><button class="copy-btn" onclick="docCopy(this,'p5_3f4')">Copy file</button><button class="copy-btn" style="margin-right:8px" onclick="docSave('p5_3f4','package_bundle.py')">Download</button><pre id="p5_3f4">#!/usr/bin/env python3
+&quot;&quot;&quot;Zip a skill folder into an installable .skill file (a zip with one top folder).
+
+Usage: python3 package_bundle.py path/to/skill-folder out/skill-name.skill
+
+Checks first: SKILL.md exists, its front matter has name + description, the name
+matches the folder, no secrets-looking files are included. Skips __pycache__, .DS_Store
+and any .env file. Prints the file list and total size so the doc can quote it.&quot;&quot;&quot;
+import os, re, sys, zipfile
+
+SKIP_DIRS = {&quot;__pycache__&quot;, &quot;.git&quot;, &quot;node_modules&quot;}
+SKIP_FILES = {&quot;.DS_Store&quot;}
+
+
+def main(folder, out):
+    folder = os.path.abspath(folder)
+    name = os.path.basename(folder)
+    md = os.path.join(folder, &quot;SKILL.md&quot;)
+    if not os.path.exists(md):
+        sys.exit(&quot;SKILL.md missing&quot;)
+    head = open(md).read().split(&quot;---&quot;)[1] if open(md).read().startswith(&quot;---&quot;) else &quot;&quot;
+    fm_name = re.search(r&#x27;^name:\s*&quot;?([^&quot;\n]+)&quot;?&#x27;, head, re.M)
+    if not fm_name or fm_name.group(1).strip() != name:
+        sys.exit(f&quot;front matter name must match folder name &#x27;{name}&#x27;&quot;)
+    if &quot;description:&quot; not in head:
+        sys.exit(&quot;front matter needs a description&quot;)
+    files = []
+    for root, dirs, fs in os.walk(folder):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for f in fs:
+            if f in SKIP_FILES or f.startswith(&quot;.env&quot;) or f.endswith(&quot;.pyc&quot;):
+                continue
+            files.append(os.path.join(root, f))
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with zipfile.ZipFile(out, &quot;w&quot;, zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(files):
+            z.write(f, os.path.join(name, os.path.relpath(f, folder)))
+    total = os.path.getsize(out)
+    for f in sorted(files):
+        print(&quot; &quot;, os.path.relpath(f, folder), os.path.getsize(f))
+    print(f&quot;wrote {out} ({total} bytes, {len(files)} files)&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    main(sys.argv[1], sys.argv[2])
+</pre></div></details><details class="sf-file"><summary><span class="sf-path">scripts/publish_to_repo.py</span><span class="sf-size">3,521 bytes</span></summary><div class="replicate-block"><button class="copy-btn" onclick="docCopy(this,'p5_3f5')">Copy file</button><button class="copy-btn" style="margin-right:8px" onclick="docSave('p5_3f5','publish_to_repo.py')">Download</button><pre id="p5_3f5">#!/usr/bin/env python3
+&quot;&quot;&quot;Copy one documented skill (or build) into a local clone of the skills repo and refresh the index.
+
+Usage:
+  python3 publish_to_repo.py REPO_DIR SKILL_FOLDER DOC_SPEC.json [--render PATH_TO_render_doc.py]
+
+What it does (nothing is committed or pushed; the caller does that):
+  1. skills/&lt;name&gt;/          &lt;- copy of the skill folder (SKILL.md, references, scripts)
+  2. dist/&lt;name&gt;.skill       &lt;- installable zip (one top folder), via package_bundle.py
+  3. docs/&lt;name&gt;/            &lt;- doc.spec.json, index.html (Mondae-style page), README.md
+  4. README.md (repo root)   &lt;- index table rebuilt from every docs/*/doc.spec.json
+Run scrub_pii.py first and pass the scrubbed folder and spec: this script publishes whatever it is given.
+Skips __pycache__, .git and .env files. Fails if SKILL.md is missing.
+&quot;&quot;&quot;
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+here = os.path.dirname(os.path.abspath(__file__))
+assets = os.path.join(os.path.dirname(here), &quot;assets&quot;)
+
+
+def main(repo, skill, spec_path, render=None):
+    repo, skill = os.path.abspath(repo), os.path.abspath(skill)
+    name = os.path.basename(skill)
+    if not os.path.exists(os.path.join(skill, &quot;SKILL.md&quot;)):
+        sys.exit(&quot;SKILL.md missing in &quot; + skill)
+    dst = os.path.join(repo, &quot;skills&quot;, name)
+    if os.path.exists(dst):
+        shutil.rmtree(dst)
+    shutil.copytree(skill, dst, ignore=shutil.ignore_patterns(&quot;__pycache__&quot;, &quot;.git&quot;, &quot;.env*&quot;, &quot;*.pyc&quot;))
+    os.makedirs(os.path.join(repo, &quot;dist&quot;), exist_ok=True)
+    subprocess.run([sys.executable, os.path.join(here, &quot;package_bundle.py&quot;), dst,
+                    os.path.join(repo, &quot;dist&quot;, name + &quot;.skill&quot;)], check=True, stdout=subprocess.DEVNULL)
+    sys.path.insert(0, assets)
+    import render_doc as R
+    spec = json.load(open(spec_path))
+    d = os.path.join(repo, &quot;docs&quot;, name)
+    os.makedirs(d, exist_ok=True)
+    json.dump(spec, open(os.path.join(d, &quot;doc.spec.json&quot;), &quot;w&quot;), indent=1)
+    open(os.path.join(d, &quot;index.html&quot;), &quot;w&quot;).write(R.render(spec))
+    open(os.path.join(d, &quot;README.md&quot;), &quot;w&quot;).write(R.render_md(spec))
+    # index
+    rows = []
+    docs_root = os.path.join(repo, &quot;docs&quot;)
+    for n in sorted(os.listdir(docs_root)):
+        sp = os.path.join(docs_root, n, &quot;doc.spec.json&quot;)
+        if os.path.exists(sp):
+            s = json.load(open(sp))
+            z = f&quot;[zip](dist/{n}.skill)&quot; if os.path.exists(os.path.join(repo, &quot;dist&quot;, n + &quot;.skill&quot;)) else &quot;n/a&quot;
+            rows.append(f&quot;| `{n}` | {s.get(&#x27;headline&#x27;, &#x27;&#x27;)} | [doc](docs/{n}/README.md) · [page](docs/{n}/index.html) | {z} | {s.get(&#x27;updated&#x27;, &#x27;&#x27;)} |&quot;)
+    head = (&quot;# Skills\n\nMy Claude skills, with a Mondae-style doc for each (why, how, component map, stack, tests, replicate, open items).\n\n&quot;
+            &quot;| Skill | What it does | Docs | Install | Updated |\n|---|---|---|---|---|\n&quot;)
+    tail = (&quot;\n\n## Install a skill\nDownload `dist/&lt;name&gt;.skill`, then add it in your Claude app under Settings, Skills. &quot;
+            &quot;Each doc has a Replicate section with the exact steps and the files.\n\n&quot;
+            &quot;## Update rules\nSee `AGENTS.md`. Every change updates `CHANGELOG.md` and `docs/PROJECT_CONTEXT.md` first, then commits and pushes.\n&quot;)
+    open(os.path.join(repo, &quot;README.md&quot;), &quot;w&quot;).write(head + &quot;\n&quot;.join(rows) + tail)
+    print(f&quot;published {name}: skills/{name}, dist/{name}.skill, docs/{name}/, README index ({len(rows)} rows)&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    a = [x for x in sys.argv[1:]]
+    if len(a) &lt; 3:
+        sys.exit(__doc__)
+    main(a[0], a[1], a[2])
+</pre></div></details><details class="sf-file"><summary><span class="sf-path">scripts/scrub_pii.py</span><span class="sf-size">3,294 bytes</span></summary><div class="replicate-block"><button class="copy-btn" onclick="docCopy(this,'p5_3f6')">Copy file</button><button class="copy-btn" style="margin-right:8px" onclick="docSave('p5_3f6','scrub_pii.py')">Download</button><pre id="p5_3f6">#!/usr/bin/env python3
+&quot;&quot;&quot;Make a shareable copy of a folder or file with the owner&#x27;s personal details replaced by neutral placeholders.
+
+Usage:
+  scrub_pii.py SRC DST            copy SRC (file or folder) to DST, scrubbed (text files only; binaries are copied as is)
+  scrub_pii.py --check PATH...    report any identifier still present (exit 1 if found)
+  scrub_pii.py --text             read stdin, write scrubbed text to stdout
+
+Edit RULES for the owner. Order matters: longest and most specific first. This is a safety net, not a guarantee:
+always read the result once before sharing, and check names that are not in RULES (colleagues, clients, instructors).
+&quot;&quot;&quot;
+import os
+import re
+import shutil
+import sys
+
+# (regex, replacement). Edit these for each owner.
+RULES = [
+    (r&quot;Jane Q\. Example&quot;, &quot;the owner&quot;),
+    (r&quot;Jane(?:&#x27;|\u2019|&amp;rsquo;)s&quot;, &quot;the owner&#x27;s&quot;),
+    (r&quot;Jane&quot;, &quot;the owner&quot;),
+    (r&quot;janedoe-github&quot;, &quot;YOUR-GITHUB-USER&quot;),
+    (r&quot;Professor Smith&quot;, &quot;the instructor&quot;),
+    (r&quot;\bhimself\b|\bherself\b&quot;, &quot;themself&quot;),
+    (r&quot;\bhis\b|\bher\b&quot;, &quot;their&quot;),
+]
+LEFTOVER = r&quot;Jane|Example|janedoe|Smith|[A-Za-z][\w.+-]*@[A-Za-z][\w-]*\.[A-Za-z]{2,}&quot;
+TEXT_EXT = {&quot;.md&quot;, &quot;.txt&quot;, &quot;.json&quot;, &quot;.py&quot;, &quot;.js&quot;, &quot;.html&quot;, &quot;.css&quot;, &quot;.csv&quot;, &quot;.sh&quot;, &quot;.yml&quot;, &quot;.yaml&quot;, &quot;.toml&quot;, &quot;.svg&quot;, &quot;&quot;}
+
+
+def scrub(s):
+    for pat, rep in RULES:
+        s = re.sub(pat, rep, s)
+    # capitalise &quot;the owner&quot; at a sentence or line start
+    s = re.sub(r&quot;(^|[.!?]\s+|\n\s*[-*#&gt;]*\s*|&lt;(?:p|li|td|h\d|strong|span)[^&gt;]*&gt;)the owner&quot;, lambda m: m.group(1) + &quot;The owner&quot;, s)
+    return s
+
+
+def is_text(path):
+    return os.path.splitext(path)[1].lower() in TEXT_EXT
+
+
+def copy(src, dst):
+    if os.path.isdir(src):
+        if os.path.exists(dst):
+            shutil.rmtree(dst)
+        for root, dirs, fs in os.walk(src):
+            dirs[:] = [d for d in dirs if d not in (&quot;__pycache__&quot;, &quot;.git&quot;)]
+            for f in fs:
+                p = os.path.join(root, f)
+                q = os.path.join(dst, os.path.relpath(p, src))
+                os.makedirs(os.path.dirname(q), exist_ok=True)
+                one(p, q)
+    else:
+        os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
+        one(src, dst)
+
+
+def one(p, q):
+    if is_text(p):
+        try:
+            open(q, &quot;w&quot;).write(scrub(open(p).read()))
+            return
+        except UnicodeDecodeError:
+            pass
+    shutil.copy2(p, q)
+
+
+def check(paths):
+    bad = 0
+    for base in paths:
+        files = [base] if os.path.isfile(base) else [os.path.join(r, f) for r, _, fs in os.walk(base) for f in fs]
+        for p in files:
+            if not is_text(p) and not p.endswith(&quot;.skill&quot;):
+                continue
+            try:
+                t = open(p).read()
+            except (UnicodeDecodeError, OSError):
+                continue
+            for m in re.finditer(LEFTOVER, t):
+                bad += 1
+                print(f&quot;{p}: {t[max(0, m.start() - 30):m.end() + 30]!r}&quot;)
+    print(&quot;clean&quot; if not bad else f&quot;{bad} leftover identifiers&quot;)
+    return bad
+
+
+if __name__ == &quot;__main__&quot;:
+    a = sys.argv[1:]
+    if a[:1] == [&quot;--check&quot;]:
+        sys.exit(1 if check(a[1:]) else 0)
+    if a[:1] == [&quot;--text&quot;]:
+        sys.stdout.write(scrub(sys.stdin.read()))
+    elif len(a) == 2:
+        copy(a[0], a[1])
+    else:
+        sys.exit(__doc__)
+</pre></div></details></div></div><div class="blk"><p style="margin:0"><strong>Fallback rebuild prompt</strong> (paste into a fresh chat if neither the zip nor the files can be used):</p></div><div class="blk"><div class="replicate-block"><button class="copy-btn" onclick="docCopy(this,'p5_5')">Copy prompt</button><pre id="p5_5">Create a Claude skill named &quot;build-documentation&quot; with the files listed above. Write SKILL.md exactly as in the blocks on this page (front matter name and description first), keep the folder structure, then package it as a .skill zip with one top folder and send it to me. Do not shorten any file. Tell me which lines hold personal names or accounts so I can edit them.</pre></div></div></section>
+<footer><span>build-documentation · skill doc &middot; by Vishweshwar Gupta Komaravelli</span><span>Last updated 2026-12-08</span></footer>
+</div>
+<script>
+function docCopy(btn,id){try{var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy prompt';btn.classList.remove('copied')},1800)}).catch(function(){btn.textContent='Select the text'})}catch(e){btn.textContent='Select the text'}}
+var DOCOK=/\.(png|jpe?g|webp|gif|txt|json|md|csv|html|svg|pdf|zip)$/i;
+function docDl(fn,data){return claude.use('downloads').then(function(d){if(!d)throw 0;if(!DOCOK.test(fn))fn+='.txt';return d.save({filename:fn,data:data})})}
+function docSave(id,fn){try{var t=document.getElementById(id).innerText;docDl(fn,t).catch(function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=fn;document.body.appendChild(a);a.click();a.remove()})}catch(e){}}
+function docZip(btn,id,fn){try{var r=atob(document.getElementById(id).value.trim()),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);docDl(fn.replace(/\.skill$/,'.zip'),u).catch(function(e){if(e&&e.code==='declined')return;btn.textContent='Download blocked: copy files below'})}catch(e){btn.textContent='Download blocked: copy files below'}}
+function docMail(a){var m=a.getAttribute('data-r').split('').reverse().join('');a.textContent=m;a.href='mailto:'+m;a.removeAttribute('onclick');return false}
+function docTheme(){var r=document.documentElement,c=r.getAttribute('data-theme');if(!c)c=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('doc-theme',n)}catch(e){}}
+try{var s=localStorage.getItem('doc-theme');if(s)document.documentElement.setAttribute('data-theme',s)}catch(e){}
+</script></body></html>

@@ -1,0 +1,383 @@
+{
+ "title": "design-inspiration: skill doc",
+ "brand": "design-inspiration",
+ "kicker": "Skill collection \u00b7 skill \u00b7 design",
+ "headline": "design-inspiration stops generic UI by finding real references first and agreeing a direction before any code.",
+ "lead": "Whenever the owner builds a website or app and asks for UI, UX or design help, this skill searches curated design sites, shows 3 to 6 clickable options, waits for a pick, then builds the pick in their stack with both a light and a dark theme. It is one `SKILL.md` file with no scripts.",
+ "pills": [
+  {
+   "n": "1",
+   "l": "File"
+  },
+  {
+   "n": "20+",
+   "l": "Curated sources"
+  },
+  {
+   "n": "3\u20136",
+   "l": "Options shown"
+  },
+  {
+   "n": "2",
+   "l": "Themes, always"
+  }
+ ],
+ "search": "Documentation page for design-inspiration, a Claude skill that finds real UI and UX references on sites like 21st.dev and Dribbble, agrees a direction with the user, then builds it with light and dark themes. Explains why it exists, how it works, how to install it and what is still open.",
+ "footer": "design-inspiration \u00b7 skill doc",
+ "updated": "2026-12-08",
+ "sections": [
+  {
+   "id": "why",
+   "title": "Why this exists",
+   "dek": "Left alone, an AI builds the same safe layout every time. The skill forces a real, current reference into the process before code, so the result looks chosen.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The outcome is not \"a nicer page\". It is a build the user recognises as their pick: they chose the direction from real examples, and the code follows that choice. The skill does six things and does not do two."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Job",
+      "Status",
+      "How"
+     ],
+     "rows": [
+      [
+       "Find real references for any UI, UX, layout, theme, type or motion request",
+       {
+        "pill": "built",
+        "kind": "built"
+       },
+       "Searches 2 to 4 curated sources chosen by need (components, mood, full sites, app flows, motion)."
+      ],
+      [
+       "Show a short list the user can click",
+       {
+        "pill": "built",
+        "kind": "built"
+       },
+       "3 to 6 options with a link, a one-line look and why it fits; licence and dependencies for code components."
+      ],
+      [
+       "Agree a direction before building",
+       {
+        "pill": "built",
+        "kind": "built"
+       },
+       "Waits for a pick or a mix, unless told to go ahead."
+      ],
+      [
+       "Build the pick in the user's stack",
+       {
+        "pill": "built",
+        "kind": "built"
+       },
+       "Default Next.js + Tailwind + shadcn on Vercel; GSAP for motion."
+      ],
+      [
+       "Always ship light and dark themes with a toggle",
+       {
+        "pill": "built",
+        "kind": "built"
+       },
+       "CSS variables, system default, remembered choice, contrast checked in both."
+      ],
+      [
+       "Trigger without being named",
+       {
+        "pill": "unverified",
+        "kind": "unverified"
+       },
+       "Written to fire on any design request in chat or code. Not yet measured across real sessions."
+      ],
+      [
+       "Clone a shot or a brand's site",
+       {
+        "pill": "gap",
+        "kind": "gap"
+       },
+       "By design it never does: references are inspiration, not copy targets."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How it works",
+   "dek": "The loop that runs every time the skill fires.",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "A design request arrives.",
+       "d": "Any mention of UI, UX, layout, styling, theme, typography, a component, a page or animation while building a site or app, in any style or none."
+      },
+      {
+       "t": "Pin down the target.",
+       "d": "What is being designed and which style words were used. If vague, state one assumption in a line instead of asking a string of questions."
+      },
+      {
+       "t": "Search 2 to 4 sources.",
+       "d": "21st.dev first for components, Dribbble for mood, Awwwards or Land-book for full sites, Mobbin or Refero for app flows, Codrops or GSAP Showcase for motion."
+      },
+      {
+       "t": "Show 3 to 6 options.",
+       "d": "Each with a real link that actually came back from search, a one-line description, why it fits, and licence and dependencies for components."
+      },
+      {
+       "t": "Wait for the user's pick.",
+       "d": "A single option or a mix, such as layout from #2 and animation from #5."
+      },
+      {
+       "t": "Build the pick with both themes.",
+       "d": "Original code in the user's stack that carries the spirit of the reference. Light and dark tokens, a toggle, contrast checked in both."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "title": "Component map",
+   "dek": "One lane per actor. Every box matches a step in the skill.",
+   "blocks": [
+    {
+     "type": "swimlane",
+     "alt": "design-inspiration components map",
+     "lanes": [
+      {
+       "name": "User",
+       "role": "Builder",
+       "stage": "Trigger",
+       "lines": [
+        "Asks for UI, UX or",
+        "design on a site or app"
+       ]
+      },
+      {
+       "name": "Claude",
+       "role": "Target",
+       "stage": "Input",
+       "lines": [
+        "Pins down what is",
+        "designed + style words"
+       ]
+      },
+      {
+       "name": "Design sources",
+       "role": "Real references",
+       "stage": "Context",
+       "lines": [
+        "21st.dev, Dribbble,",
+        "Awwwards, Mobbin..."
+       ]
+      },
+      {
+       "name": "Shortlist",
+       "role": "Filter",
+       "stage": "Processing",
+       "lines": [
+        "3 to 6 options: link,",
+        "look, fit, licence"
+       ]
+      },
+      {
+       "name": "Build",
+       "role": "Code",
+       "stage": "AI",
+       "lines": [
+        "Original code in the",
+        "user's stack, 2 themes"
+       ]
+      },
+      {
+       "name": "Review gate",
+       "role": "User",
+       "stage": "Output",
+       "lines": [
+        "Picks the direction,",
+        "then reviews the build"
+       ],
+       "gate": true
+      }
+     ],
+     "caption": "The user decides at the gate twice: before building (which direction) and after (does the build match)."
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Tech stack",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Tool",
+      "Role"
+     ],
+     "rows": [
+      [
+       "Web search and page fetch",
+       "Finds references; fetches pages where the site allows it"
+      ],
+      [
+       "21st.dev",
+       "React and Tailwind components. Each page has a `.md` twin with author, licence and npm dependencies"
+      ],
+      [
+       "Dribbble and other showcase sites",
+       "Visual mood and full-site references"
+      ],
+      [
+       "shadcn/ui, Magic UI, Aceternity UI, Origin UI",
+       "Component libraries to adapt from"
+      ],
+      [
+       "GSAP core + ScrollTrigger",
+       "Motion. Free including all plugins"
+      ],
+      [
+       "Next.js, Tailwind, next-themes, Vercel",
+       "Default build stack and the theme mechanism"
+      ]
+     ]
+    },
+    {
+     "type": "limits",
+     "items": [
+      {
+       "title": "Dribbble returns collections, not shots",
+       "text": "Tested 2026-12-08: a Dribbble search returned collection and tag pages. The skill links those or the search page and never invents a shot URL."
+      },
+      {
+       "title": "21st.dev installs need a key",
+       "text": "Component pages list an install command that needs a 21st API key; free accounts have a daily limit. The skill now says so when the user wants to install."
+      },
+      {
+       "title": "Licences vary",
+       "text": "Test results showed MIT and \"unknown\" licences. Check before reusing a component's code."
+      },
+      {
+       "title": "One file, no scripts",
+       "text": "Nothing here can fail to run. The risk is only that the skill does not trigger, or is overridden by another design skill."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "nav": "Tests",
+   "title": "Review and test, 2026-12-08",
+   "dek": "What was checked and what changed.",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Test",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Search 21st.dev for a dark pricing section",
+       {
+        "pill": "pass",
+        "kind": "pass"
+       }
+      ],
+      [
+       "Search Dribbble for a minimalist dark analytics dashboard",
+       {
+        "pill": "partial",
+        "kind": "partial"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "label": "Findings fixed in v2:",
+     "text": "the dual-theme rule appeared six times (three times in one step, twice as an identical bullet); it now appears once with the prompt-handoff clause. Added licence and dependency notes, the 21st.dev install limits, an owner-profile block for sharing, and a note on how this skill sits beside a general front-end design skill and the Design artifact type."
+    }
+   ]
+  },
+  {
+   "id": "replicate",
+   "title": "Replicate this",
+   "nav": "Replicate",
+   "dek": "A skill is replicated by installing its files, not by pasting a prompt. Everything needed is below, and the zip is the fastest route.",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Get the zip.",
+       "d": "Download `design-inspiration.skill` from the file card in the chat where it was delivered, or from the repo if it was committed there. It is a zip with one folder, `design-inspiration/`, holding `SKILL.md` and any reference files and scripts."
+      },
+      {
+       "t": "Add it as a skill in your own Claude account.",
+       "d": "Skills are added in the app's Settings, in the Skills area (the menu wording differs between web, desktop and mobile). Do not attach it to a project as a file: that does not install it."
+      },
+      {
+       "t": "Check it is listed and enabled.",
+       "d": "Open the skill list and look for `design-inspiration`. If your organisation restricts skills, the upload may be blocked there."
+      },
+      {
+       "t": "Test it with its trigger.",
+       "d": "Say \"find me inspiration for a SaaS pricing page\" in a new chat. It should search, show a shortlist and wait for your pick before writing code."
+      },
+      {
+       "t": "Edit the owner profile.",
+       "d": "Edit the **Owner profile** block at the top of `SKILL.md`: default stack, favourite sources and the theme rule."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "File in the zip",
+      "Size"
+     ],
+     "rows": [
+      [
+       "SKILL.md",
+       "6,859 bytes"
+      ]
+     ],
+     "mono_cols": [
+      0
+     ]
+    },
+    {
+     "type": "p",
+     "text": "**All files, built into this page.** Download the zip, or open any file and copy it."
+    },
+    {
+     "type": "skillfiles",
+     "name": "design-inspiration",
+     "files": [
+      {
+       "path": "SKILL.md",
+       "text": "---\nname: \"design-inspiration\"\ndescription: \"Use for ANY UI, UX, design, layout, styling, theme, typography, component, page or animation request when building a website or app, in any style or none. Finds real references and agrees a direction before coding.\"\n---\n\n# Design Inspiration\n\n*Created by Vishweshwar Gupta Komaravelli. Feedback and issues: https://github.com/Vishweshwar-Mesa/claude-skills/issues*\n\nAnchor every design decision in real, current references instead of generic defaults. Before writing UI code: find inspiration on curated design sites, show a short list of clickable options, agree a direction with the user, then build it. Works in chat and in code sessions. The user should never have to name this skill.\n\n## Owner profile (edit this block when sharing or reusing the skill)\n- Default stack: Next.js + Tailwind + shadcn/ui on Vercel, unless the user names another.\n- Favourite sources: 21st.dev (components), Dribbble (mood). The full source list is at the bottom.\n- Theme rule: both light and dark, always (see Guardrails).\n\n## When this applies\n\nTrigger on any design-related mention for something the user is building:\n- \"look for UI/UX designs\", \"find inspiration\", \"show me some designs\"\n- Any style (modern, minimalist, retro, playful, dark, glassmorphism, brutalist) or no style. A plain \"design the UI for X\" counts.\n- Building or restyling a website, landing page, dashboard, web app, admin panel, bot web view, mobile screen or a single component\n- Animation or motion: scroll effects, hero animations, transitions, GSAP, parallax, micro-interactions\n\nIf the user already picked a reference earlier in the conversation, use it and do not restart the search.\n\nRelated tools, so they do not clash:\n- This skill finds and agrees the direction. If a general front-end design skill is available, use it for the craft of the build after the direction is agreed.\n- If the user wants a finished design deliverable (poster, mockup, screens to review and edit) and a Design artifact type is available, make that from the type, using the agreed direction.\n\n## Workflow\n\n1. **Pin down the target.** What is being designed (for example \"SaaS landing page hero\", \"pricing section\", \"analytics dashboard\") and the style words used. If the request is vague, make a sensible assumption and state it in one line. Do not ask a string of questions.\n\n2. **Search 2 to 4 sources**, chosen by need (web search, and fetch pages where possible):\n   - Components for React + Tailwind: 21st.dev first, then shadcn/ui, Magic UI, Aceternity UI, Origin UI\n   - Visual style and mood: Dribbble first, then Behance\n   - Real sites and landing pages: Awwwards, Godly, Land-book, Lapa Ninja, SaaS Landing Page\n   - Real app flows and screens: Mobbin, Refero, Page Flows\n   - Animation and motion: GSAP Showcase, Codrops, CodePen (GSAP tag)\n   - Starters for Vercel projects: Vercel Templates\n   Good queries: `21st.dev pricing section dark`, `dribbble minimalist dashboard dark`, `GSAP scroll text reveal codrops`.\n\n3. **Present 3 to 6 options.** For each: the clickable link, one line on what it looks like, why it fits, and for code components the licence and main dependencies when the page shows them. Group if useful (\"Layout ideas\" vs \"Animation ideas\"). Notes from testing:\n   - 21st.dev component pages have a `.md` twin that lists author, licence (MIT or unknown) and npm dependencies. Check it before recommending a component. Installs need a 21st API key and free accounts have a daily limit, so say that when the user wants to install one.\n   - Dribbble searches mostly return collections and tag pages, not single shots. Link the collection or the search page. Never invent a link to a specific shot. If a site blocks fetching, give its search link.\n\n4. **Agree a direction.** Ask the user to pick one, or a mix (\"layout from #2, animation from #5\"). Wait for the answer before building, unless they said to go ahead.\n\n5. **Build it.** Recreate the chosen direction in the user's stack (the default is in the owner profile). Translate the spirit of the reference (layout, spacing, type scale, colour mood, motion) into original code. If a 21st.dev or shadcn-style component was picked, adapt its approach and respect its licence. For GSAP effects use GSAP core + ScrollTrigger (and other plugins as needed); GSAP is free including all plugins.\n\n## Guardrails\n\n- **Always both themes.** Every UI built from this skill ships a light theme and a dark theme, every time, without being asked. Define every colour as a CSS variable or design token with a light and a dark value (shadcn tokens plus next-themes in Next.js). Default to the system setting, add a visible toggle, and remember the choice per browser. Check text, charts, badges, borders, shadows, status colours and focus states in both themes before calling the build done. If the picked reference shows only one theme, derive the other from the same palette and say so in one line. When the build is handed to Claude Code as a prompt, write this requirement into that prompt.\n- References are inspiration, not copy targets. Do not pixel-clone someone's shot or a brand's site. Never reuse their logos, illustrations or copy.\n- Only cite links that came back from a search or fetch. If unsure, use the site-level search link.\n- Keep the shortlist tight. Five great options beat fifteen mediocre ones.\n- For chat-only bots (for example Telegram), design inspiration applies to mini apps, web views, landing pages and admin dashboards. For plain chat bots, focus on message formatting and inline keyboard layout.\n\n## Sources\n\n### Primary\n- **21st.dev** - https://21st.dev - React/Tailwind components and sections (heroes, pricing, navbars, cards). Best for \"give me a component I can drop in.\"\n- **Dribbble** - https://dribbble.com - Visual mood, style, UI shots. Search link: https://dribbble.com/search/<query> (hyphens or %20 for spaces)\n\n### Component libraries (React + Tailwind)\n- shadcn/ui - https://ui.shadcn.com\n- Magic UI - https://magicui.design\n- Aceternity UI - https://ui.aceternity.com\n- Origin UI - https://originui.com\n\n### Full websites and landing pages\n- Awwwards - https://www.awwwards.com\n- Godly - https://godly.website\n- Land-book - https://land-book.com\n- Lapa Ninja - https://www.lapa.ninja\n- SaaS Landing Page - https://saaslandingpage.com\n- Behance - https://www.behance.net\n\n### App screens and user flows\n- Mobbin - https://mobbin.com\n- Refero - https://refero.design\n- Page Flows - https://pageflows.com\n\n### Animation and motion (GSAP)\n- GSAP Showcase - https://gsap.com/showcase\n- GSAP docs (ScrollTrigger, SplitText, etc.) - https://gsap.com/docs\n- Codrops - https://tympanus.net/codrops (tutorials and demos, many GSAP-based)\n- CodePen - https://codepen.io (search \"GSAP\" + effect name)\n\n### Starters\n- Vercel Templates - https://vercel.com/templates\n"
+      }
+     ],
+     "zip_b64": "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"
+    },
+    {
+     "type": "p",
+     "text": "**Fallback rebuild prompt** (paste into a fresh chat if neither the zip nor the files can be used):"
+    },
+    {
+     "type": "prompt",
+     "text": "Create a Claude skill named \"design-inspiration\" with the files listed above. Write SKILL.md exactly as in the blocks on this page (front matter name and description first), keep the folder structure, then package it as a .skill zip with one top folder and send it to me. Do not shorten any file. Tell me which lines hold personal names or accounts so I can edit them."
+    }
+   ]
+  }
+ ],
+ "creator": "Vishweshwar Gupta Komaravelli",
+ "feedback_url": "https://github.com/Vishweshwar-Mesa/claude-skills/issues",
+ "feedback_label": "open an issue on GitHub"
+}

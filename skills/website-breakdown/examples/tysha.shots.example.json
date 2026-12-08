@@ -1,0 +1,317 @@
+[
+ {
+  "label": "Home: preloader (first visit)",
+  "group": "Home",
+  "file": "shots/tysha-preloader.png"
+ },
+ {
+  "label": "Home: hero",
+  "group": "Home",
+  "file": "shots/home/s0.jpg"
+ },
+ {
+  "label": "Home: statement: inline pills",
+  "group": "Home",
+  "file": "shots/home/s1.jpg"
+ },
+ {
+  "label": "Home: statement: pill grown",
+  "group": "Home",
+  "file": "shots/home/s2.jpg"
+ },
+ {
+  "label": "Home: statement: pinned full-screen",
+  "group": "Home",
+  "file": "shots/home/s3.jpg"
+ },
+ {
+  "label": "Home: 02 Measured begins",
+  "group": "Home",
+  "file": "shots/home/s4.jpg"
+ },
+ {
+  "label": "Home: 02 Measured: dB ladder",
+  "group": "Home",
+  "file": "shots/home/s5.jpg"
+ },
+ {
+  "label": "Home: 03 Method: four layers",
+  "group": "Home",
+  "file": "shots/home/s6.jpg"
+ },
+ {
+  "label": "Home: 03 Method: captions",
+  "group": "Home",
+  "file": "shots/home/s7.jpg"
+ },
+ {
+  "label": "Home: 04 Location: counters",
+  "group": "Home",
+  "file": "shots/home/s8.jpg"
+ },
+ {
+  "label": "Home: 04 Location: panorama",
+  "group": "Home",
+  "file": "shots/home/s9.jpg"
+ },
+ {
+  "label": "Home: 05 Projects: heading",
+  "group": "Home",
+  "file": "shots/home/s10.jpg"
+ },
+ {
+  "label": "Home: 05 Projects: cards",
+  "group": "Home",
+  "file": "shots/home/s11.jpg"
+ },
+ {
+  "label": "Home: Marquee + 06 Day begins",
+  "group": "Home",
+  "file": "shots/home/s12.jpg"
+ },
+ {
+  "label": "Home: 06 Day: 06:10",
+  "group": "Home",
+  "file": "shots/home/s13.jpg"
+ },
+ {
+  "label": "Home: 06 Day: 23:40 (click)",
+  "group": "Home",
+  "file": "shots/home/s14.jpg"
+ },
+ {
+  "label": "Home: 06 Day: 09:00",
+  "group": "Home",
+  "file": "shots/home/s15.jpg"
+ },
+ {
+  "label": "Home: 06 Day: 19:00",
+  "group": "Home",
+  "file": "shots/home/s16.jpg"
+ },
+ {
+  "label": "Home: 06 Day: 23:40",
+  "group": "Home",
+  "file": "shots/home/s17.jpg"
+ },
+ {
+  "label": "Home: 07 Process",
+  "group": "Home",
+  "file": "shots/home/s18.jpg"
+ },
+ {
+  "label": "Home: 08 Voices + 09 Studio",
+  "group": "Home",
+  "file": "shots/home/s19.jpg"
+ },
+ {
+  "label": "Home: 10 Contact",
+  "group": "Home",
+  "file": "shots/home/s20.jpg"
+ },
+ {
+  "label": "Home: Footer",
+  "group": "Home",
+  "file": "shots/home/s21.jpg"
+ },
+ {
+  "label": "Home: compact quick bar (after scroll)",
+  "group": "Home",
+  "file": "shots/dlg/hdr.png"
+ },
+ {
+  "label": "Dialog: step 1 Where",
+  "group": "Home",
+  "file": "shots/dlg/step1.jpg"
+ },
+ {
+  "label": "Dialog: step 1 validation hint",
+  "group": "Home",
+  "file": "shots/dlg/step1v.jpg"
+ },
+ {
+  "label": "Dialog: step 2 How quiet (slider)",
+  "group": "Home",
+  "file": "shots/dlg/step2.jpg"
+ },
+ {
+  "label": "Dialog: step 3 How do we reach you",
+  "group": "Home",
+  "file": "shots/dlg/step3.jpg"
+ },
+ {
+  "label": "Projects: hero + cards",
+  "group": "Projects",
+  "file": "shots/projects/s0.jpg"
+ },
+ {
+  "label": "Projects: cards + in progress",
+  "group": "Projects",
+  "file": "shots/projects/s1.jpg"
+ },
+ {
+  "label": "Projects: in progress + note + CTA",
+  "group": "Projects",
+  "file": "shots/projects/s2.jpg"
+ },
+ {
+  "label": "Lull House: hero",
+  "group": "Lull House",
+  "file": "shots/lull/s0.jpg"
+ },
+ {
+  "label": "Lull House: 01 The brief",
+  "group": "Lull House",
+  "file": "shots/lull/s1.jpg"
+ },
+ {
+  "label": "Lull House: 02 The plot",
+  "group": "Lull House",
+  "file": "shots/lull/s2.jpg"
+ },
+ {
+  "label": "Lull House: 02 counters + 03 The form",
+  "group": "Lull House",
+  "file": "shots/lull/s3.jpg"
+ },
+ {
+  "label": "Lull House: 04 The plan",
+  "group": "Lull House",
+  "file": "shots/lull/s4.jpg"
+ },
+ {
+  "label": "Lull House: plan rows + 05 Materials",
+  "group": "Lull House",
+  "file": "shots/lull/s5.jpg"
+ },
+ {
+  "label": "Lull House: Materials 1-2",
+  "group": "Lull House",
+  "file": "shots/lull/s6.jpg"
+ },
+ {
+  "label": "Lull House: Materials 3-4 + 06 Measured",
+  "group": "Lull House",
+  "file": "shots/lull/s7.jpg"
+ },
+ {
+  "label": "Lull House: 06 Measured",
+  "group": "Lull House",
+  "file": "shots/lull/s8.jpg"
+ },
+ {
+  "label": "Lull House: 07 Your plot + next case",
+  "group": "Lull House",
+  "file": "shots/lull/s9.jpg"
+ },
+ {
+  "label": "Lull House: Pine Court next, CTA, full footer",
+  "group": "Lull House",
+  "file": "shots/x/lull_end.jpg"
+ },
+ {
+  "label": "Pine Court: hero",
+  "group": "Pine Court",
+  "file": "shots/pine/s0.jpg"
+ },
+ {
+  "label": "Pine Court: 01 The brief",
+  "group": "Pine Court",
+  "file": "shots/pine/s1.jpg"
+ },
+ {
+  "label": "Pine Court: 02 The slope",
+  "group": "Pine Court",
+  "file": "shots/pine/s2.jpg"
+ },
+ {
+  "label": "Pine Court: slope counters + 03 The houses",
+  "group": "Pine Court",
+  "file": "shots/pine/s3.jpg"
+ },
+ {
+  "label": "Pine Court: 04 Materials",
+  "group": "Pine Court",
+  "file": "shots/pine/s4.jpg"
+ },
+ {
+  "label": "Pine Court: 04 Materials (image)",
+  "group": "Pine Court",
+  "file": "shots/pine/s5.jpg"
+ },
+ {
+  "label": "Pine Court: Each house, its number",
+  "group": "Pine Court",
+  "file": "shots/pine/s6.jpg"
+ },
+ {
+  "label": "Pine Court: next case + CTA",
+  "group": "Pine Court",
+  "file": "shots/pine/s7.jpg"
+ },
+ {
+  "label": "Pine Court: CTA + footer",
+  "group": "Pine Court",
+  "file": "shots/pine/s8.jpg"
+ },
+ {
+  "label": "Method: hero",
+  "group": "Method",
+  "file": "shots/method/s0.jpg"
+ },
+ {
+  "label": "Method: 01 Five steps (1-3)",
+  "group": "Method",
+  "file": "shots/method/s1.jpg"
+ },
+ {
+  "label": "Method: steps 4-5 + 02 The promise",
+  "group": "Method",
+  "file": "shots/method/s2.jpg"
+ },
+ {
+  "label": "Method: promise + 03 Pricing",
+  "group": "Method",
+  "file": "shots/method/s3.jpg"
+ },
+ {
+  "label": "Method: CTA + footer",
+  "group": "Method",
+  "file": "shots/method/s4.jpg"
+ },
+ {
+  "label": "Privacy: hero",
+  "group": "Privacy",
+  "file": "shots/priv/s0.jpg"
+ },
+ {
+  "label": "Privacy: 01 Seven short answers",
+  "group": "Privacy",
+  "file": "shots/priv/s1.jpg"
+ },
+ {
+  "label": "Privacy: answers 04-07",
+  "group": "Privacy",
+  "file": "shots/priv/s2.jpg"
+ },
+ {
+  "label": "Privacy: 07 Who we are + full footer",
+  "group": "Privacy",
+  "file": "shots/x/priv_end.jpg"
+ },
+ {
+  "label": "Phone: home hero, header with Sound and Menu",
+  "group": "Phone width",
+  "file": "shots/x/m_home.png"
+ },
+ {
+  "label": "Phone: full-screen menu overlay",
+  "group": "Phone width",
+  "file": "shots/x/m_menu.jpg"
+ },
+ {
+  "label": "Phone: footer stack (Lull House end)",
+  "group": "Phone width",
+  "file": "shots/x/m_lullend.png"
+ }
+]

@@ -1,0 +1,7 @@
+# Skills repo: rules for any Claude session
+- One folder per skill in `skills/`, zips in `dist/`, docs in `docs/<name>/` (generated; never hand-edit index.html or README.md there).
+- To add or update a skill: use the `build-documentation` skill, run `python3 skills/build-documentation/scripts/publish_to_repo.py . <skill_folder> <doc.spec.json>`.
+- Keep the creator credit and feedback link in each SKILL.md and doc spec. Run `scripts/scrub_pii.py --check` before anything is shared. Open items stay in the private edition.
+- Before installing a skill from anywhere else, run it through `skill-breakdown` (it also scans whole case packs and repos).
+- Every change: add a dated entry to CHANGELOG.md (what, why, how), update docs/PROJECT_CONTEXT.md, scan the diff for secrets, commit, push.
+- Private by default. `mesa-ai-build-checks-and-guardrails` is based on course material: get the course's OK before making the repo public.

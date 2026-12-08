@@ -1,0 +1,4368 @@
+{
+ "schema": "website-breakdown/1",
+ "meta": {
+  "site": "TYSHA Architecture",
+  "url": "https://tyshahello.win",
+  "captured": "2026-12-05",
+  "summary": "Private-house architecture studio (Lviv, Warsaw). Concept: silence, measured in dB. Every page and section below was opened and captured live; scroll each page's screens, then click a numbered box or a list row to see its description and the exact part of the page lit up. Global systems with no single place on screen (scroll engine, sound, gating) show a note instead of a box.",
+  "stack": {
+   "framework": "None. Static HTML with vanilla JS (no GSAP, no Lenis, no three.js)",
+   "assets": [
+    "site.css 73 KB",
+    "site.js 33 KB",
+    "fx.js 10 KB",
+    "modal.js 16 KB",
+    "home.js 7.7 KB",
+    "live.js 7.4 KB",
+    "sound.js 5.4 KB"
+   ],
+   "fonts": "Instrument Serif (display), Inter Tight (UI), Geist Mono (labels), per the page CSS stack",
+   "techniques": [
+    "IntersectionObserver reveals",
+    "rAF scroll loops",
+    "WebGL fragment shaders",
+    "Web Audio synthesis",
+    "View Transitions API",
+    "CSS clip-path",
+    "Web Animations API (preloader)",
+    "dialog element + custom focus trap"
+   ],
+   "notes": "Every effect is gated: reduced motion, pointer:fine, width, Save-Data, software WebGL. Gating is part of the design."
+  },
+  "pages": [
+   {
+    "id": "global",
+    "label": "Global systems",
+    "path": "(every page)",
+    "inspected": "source code + live where visible"
+   },
+   {
+    "id": "home",
+    "label": "Home",
+    "path": "/",
+    "inspected": "live (22 screens, dialog 3 steps, day timeline states) + source"
+   },
+   {
+    "id": "projects",
+    "label": "Projects",
+    "path": "/project/",
+    "inspected": "live (3 screens)"
+   },
+   {
+    "id": "lull",
+    "label": "Lull House",
+    "path": "/project/lull-house/",
+    "inspected": "live (10 screens)"
+   },
+   {
+    "id": "pine",
+    "label": "Pine Court",
+    "path": "/project/pine-court/",
+    "inspected": "live (9 screens), own sections, not assumed from Lull House"
+   },
+   {
+    "id": "method",
+    "label": "Method",
+    "path": "/method/",
+    "inspected": "live (5 screens)"
+   },
+   {
+    "id": "privacy",
+    "label": "Privacy",
+    "path": "/privacy/",
+    "inspected": "live (4 screens)"
+   },
+   {
+    "id": "phone",
+    "label": "Phone width",
+    "path": "(500 px)",
+    "inspected": "live: home hero, menu overlay, footer stack"
+   }
+  ],
+  "mapLabel": "How to use it in Portkey",
+  "notRead": "Not captured: the form success and error states (the form sends nothing), the live sound, and phone-width screens of the middle sections (only the hero, the menu overlay and the footer were opened at phone width)."
+ },
+ "tokens": {
+  "easings": {
+   "--ez": "cubic-bezier(.16,.84,.24,1)  (main reveal curve, fast start, long settle)",
+   "ui": "cubic-bezier(.2,.7,.2,1)  (hovers, menus, small moves)",
+   "clip-image": "cubic-bezier(.77,0,.18,1)  (image curtain reveal)",
+   "clip-soft": "cubic-bezier(.65,0,.25,1) and (.5,0,.15,1)",
+   "sheet": "cubic-bezier(.32,.72,0,1)  (bottom-sheet / drawer)",
+   "preloader": "cubic-bezier(.45,0,.55,1) and (.65,0,.35,1)",
+   "js": "easeInOutCubic (Qt), cubic ease-out 1-(1-t)^3 for counters"
+  },
+  "durations": {
+   "reveal": "1.1s opacity + blur, 1.3s transform",
+   "image-clip": "1.5s clip-path, 1.9s scale",
+   "hover": ".25-.4s",
+   "count-up": "1700ms",
+   "scramble": "min(400, 200 + chars*8) ms",
+   "stagger": ".09s via --d",
+   "dB tween": "700ms",
+   "menu hide": "400ms"
+  },
+  "breakpoints": [
+   "max 760 (phone)",
+   "761-1024 (tablet; Menu button appears <=1024)",
+   "min 1025 (desktop)",
+   "min 1100 / 1440 / 1600 / 1800 / 2000 / 2400 (large-screen tuning)",
+   "pointer:fine vs pointer:coarse",
+   "prefers-reduced-motion",
+   "min-aspect-ratio 2/1 (ultrawide hero)"
+  ],
+  "css-vars": [
+   "--ez (easing)",
+   "--d (per-element reveal delay)",
+   "--H max(600px,100svh) (hero height)",
+   "--hx (hero horizontal offset clamp)",
+   "--p (slider progress 0-1)",
+   "--i (modal intro index)",
+   "--dir (modal step direction)"
+  ],
+  "not-extracted": "Exact colour hex values and the type scale were not read from site.css; run the extraction playbook step 5 if needed."
+ },
+ "kinds": {
+  "motion": "Animation or scroll-driven effect",
+  "interaction": "Button, control or input behaviour",
+  "system": "Global engine used by many items",
+  "ui": "Static layout or component",
+  "content": "Copy or data pattern",
+  "a11y": "Accessibility or motion-safety behaviour"
+ },
+ "items": [
+  {
+   "id": "G01",
+   "page": "global",
+   "section": "Scroll engine",
+   "name": "Eased wheel scroll (smooth scroll hijack)",
+   "kind": "system",
+   "trigger": "wheel",
+   "what": "The wheel does not move the page directly. Each tick sets a target; the page glides toward it. Gives the heavy, calm feel.",
+   "spec": {
+    "formula": "r += (target - r) * 0.1 each rAF",
+    "stop": "when remaining delta < 0.4",
+    "active": "fine pointer, not reduced motion",
+    "ignores": "ctrl+wheel, horizontal wheel, nested scrollers",
+    "cancels": "on keydown and pointerdown",
+    "deltaMode": "normalised for lines and pages"
+   },
+   "code": "target += e.deltaY; (function tick(){ cur += (target-cur)*.1; scrollTo(0,cur); if(Math.abs(target-cur)>.4) requestAnimationFrame(tick) })()",
+   "difficulty": 2,
+   "lib": [
+    "Lenis",
+    "locomotive-scroll v5"
+   ],
+   "search": [
+    "lenis smooth scroll lerp 0.1",
+    "vanilla js smooth wheel scroll lerp requestAnimationFrame"
+   ],
+   "demo": 2,
+   "responsive": "Off on touch, native momentum is kept.",
+   "a11y": "Cancels on keyboard use so Page Down and Space still work.",
+   "portkey": "Optional. A passport page-flip should not fight a hijacked scroll; use only between spreads."
+  },
+  {
+   "id": "G02",
+   "page": "global",
+   "section": "Scroll engine",
+   "name": "Section tilt on enter and exit (fx.js)",
+   "kind": "motion",
+   "trigger": "scroll",
+   "what": "Each main section tilts back slightly as it enters and tips away as it leaves, like a page being laid down. Subtle, 3.5 degrees at most.",
+   "spec": {
+    "maxTilt": "3.5deg",
+    "minScale": ".99",
+    "perspective": "1800px",
+    "overscan": "160px",
+    "target": "main > section, not [data-pin]",
+    "rotateX": "plus or minus maxTilt * cosine smoothstep",
+    "origin": "50% 0 entering, 50% 100% leaving",
+    "side fix": "box-shadow in the section's own background colour hides side bleed",
+    "active": "pointer:fine, min-width 761, not reduced motion",
+    "reset": "on pageswap"
+   },
+   "code": "const c=.5-.5*Math.cos(Math.PI*p); el.style.transform=`perspective(1800px) rotateX(${dir*3.5*c}deg) scale(${1-.01*c})`",
+   "difficulty": 2,
+   "lib": [
+    "GSAP ScrollTrigger"
+   ],
+   "search": [
+    "scroll rotateX perspective section tilt scrolltrigger",
+    "scroll driven animation css rotateX view timeline"
+   ],
+   "demo": 4,
+   "responsive": "Desktop only.",
+   "a11y": "Disabled for reduced motion.",
+   "portkey": "Use on spread entry so each page leaf seems to settle."
+  },
+  {
+   "id": "G03",
+   "page": "global",
+   "section": "Image effects",
+   "name": "Linen / cloth WebGL hover on card images",
+   "kind": "motion",
+   "trigger": "pointer hover",
+   "what": "Hovering a project card image makes it ripple like cloth under a light breeze, with lighting and a soft sheen. It settles slowly when the pointer leaves.",
+   "spec": {
+    "mesh": "72 x 72 grid, one shared WebGL canvas",
+    "angle": "26deg",
+    "waves": "1.9",
+    "amp": ".04 * width",
+    "edgeBillow": ".1 * width",
+    "speed": "1",
+    "light": ".3",
+    "sheen": ".06",
+    "hoverIn": ".8s",
+    "settle": "1.6s",
+    "lag": "2.2 (spring-lagged cursor X)",
+    "gust": "from pointer speed",
+    "textures": "built lazily on idle, IntersectionObserver rootMargin 200px, not while scrolling (300ms)",
+    "overlay": "a per-image 2D canvas (fx-curtain) positioned by transform",
+    "skip": "case pages, hero, pin, #contact, dialog, footer wordmark, software renderers, images under 180px"
+   },
+   "code": "vertex: displace z by sin(x*waves + t*speed + angle) * amp; fragment: diffuse = dot(normal, light) + specular sheen",
+   "difficulty": 3,
+   "lib": [
+    "OGL",
+    "three.js",
+    "curtains.js",
+    "PixiJS displacement filter"
+   ],
+   "search": [
+    "webgl image hover cloth wave shader ogl",
+    "codrops image distortion hover three.js plane",
+    "fabric flag wave shader image texture"
+   ],
+   "demo": 9,
+   "responsive": "Mouse and pen only.",
+   "a11y": "Image stays an img element; effect is decoration.",
+   "portkey": "Hover on the passport cover: leather or linen sheen follows the cursor.",
+   "shot": 28,
+   "box": [
+    1,
+    44,
+    97,
+    55
+   ]
+  },
+  {
+   "id": "G04",
+   "page": "global",
+   "section": "Reveal system",
+   "name": "Text and block reveal with blur and stagger",
+   "kind": "motion",
+   "trigger": "enters viewport",
+   "what": "Headings, quotes and data-rise blocks fade up from a blur. Siblings arrive one after another.",
+   "spec": {
+    "classes": "rv, rv-blur, rv-img, rv-wait, rv-scr, in",
+    "transition": "opacity 1.1s, transform 1.3s, filter 1.1s, all var(--ez) var(--d)",
+    "stagger": "0.09s per sibling via --d",
+    "observer": "rootMargin 100px 0 -10% 0",
+    "forced": "focusin forces a reveal so keyboard users never land on hidden content"
+   },
+   "code": ".rv{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity 1.1s var(--ez) var(--d,0s),transform 1.3s var(--ez) var(--d,0s),filter 1.1s var(--ez) var(--d,0s)} .rv.in{opacity:1;transform:none;filter:none}",
+   "difficulty": 1,
+   "lib": [
+    "none needed",
+    "GSAP SplitText",
+    "Motion One inView"
+   ],
+   "search": [
+    "intersection observer fade up blur stagger css variables",
+    "gsap splittext line reveal scrolltrigger"
+   ],
+   "demo": 7,
+   "responsive": "Same on all sizes.",
+   "a11y": "Respects reduced motion by showing content immediately.",
+   "portkey": "Reveal each field on a passport page, one entry line at a time."
+  },
+  {
+   "id": "G05",
+   "page": "global",
+   "section": "Reveal system",
+   "name": "Image curtain reveal after decode",
+   "kind": "motion",
+   "trigger": "enters viewport (after the image decodes)",
+   "what": "Images wipe in from a clipped frame while the picture itself settles from a slight zoom.",
+   "spec": {
+    "transition": "clip-path 1.5s cubic-bezier(.77,0,.18,1), transform 1.9s var(--ez)",
+    "observer": "rootMargin 0 0 15% 0",
+    "warm": "lazy images are warmed at 180% margin so they are decoded before the user arrives"
+   },
+   "code": ".rv-img{clip-path:inset(0 0 100% 0);transform:scale(1.08)} .rv-img.in{clip-path:inset(0);transform:none}",
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "clip-path inset image reveal scroll",
+    "image decode then reveal intersection observer"
+   ],
+   "demo": 8,
+   "responsive": "Same.",
+   "a11y": "Reduced motion shows images at once.",
+   "portkey": "A photo stamped onto a passport page: wipe in, then a stamp lands."
+  },
+  {
+   "id": "G06",
+   "page": "global",
+   "section": "Reveal system",
+   "name": "Section label text scramble",
+   "kind": "motion",
+   "trigger": "enters viewport",
+   "what": "Small section headings (.sec-head) resolve from random glyphs into the real text.",
+   "spec": {
+    "glyphs": "A-Z 0-9 / · —",
+    "duration": "min(400, 200 + chars*8) ms",
+    "per character": "reveal threshold = progress/area*.6 + random*.4",
+    "a11y": "real text swapped for sr-only twins so screen readers read it once"
+   },
+   "code": "for each char: out += (progress > threshold[i]) ? real[i] : glyphs[rand()]",
+   "difficulty": 1,
+   "lib": [
+    "GSAP ScrambleText",
+    "baffle.js"
+   ],
+   "search": [
+    "text scramble effect vanilla js",
+    "gsap scrambletext plugin"
+   ],
+   "demo": 5,
+   "responsive": "Same.",
+   "a11y": "Screen-reader twin pattern is worth copying.",
+   "portkey": "MRZ strip at the page foot scrambles into the traveller's name."
+  },
+  {
+   "id": "G07",
+   "page": "global",
+   "section": "Reveal system",
+   "name": "Count-up numbers",
+   "kind": "motion",
+   "trigger": "enters viewport (12% from bottom)",
+   "what": "Numbers such as 12 min, 38 houses, 1.2 km count up from a start value.",
+   "spec": {
+    "attr": "data-count with optional data-from",
+    "duration": "1700ms",
+    "ease": "cubic ease-out",
+    "observer": "rootMargin 0 0 -12% 0"
+   },
+   "code": "v = from + (to-from) * (1-Math.pow(1-t,3))",
+   "difficulty": 1,
+   "lib": [
+    "CountUp.js",
+    "none needed"
+   ],
+   "search": [
+    "countup.js",
+    "intersection observer number counter ease out"
+   ],
+   "demo": 6,
+   "responsive": "Same.",
+   "a11y": "Final value is in the DOM text.",
+   "portkey": "Km cycled, days to departure, passport stamp counts.",
+   "also": [
+    {
+     "shot": 9,
+     "box": [
+      48,
+      49,
+      50,
+      35
+     ],
+     "label": "Home: 12 / 18 / 25 min"
+    },
+    {
+     "shot": 10,
+     "box": [
+      75,
+      3,
+      22,
+      8
+     ],
+     "label": "Home: 45 min airport"
+    },
+    {
+     "shot": 20,
+     "box": [
+      1,
+      10,
+      98,
+      75
+     ],
+     "label": "Home: 12 / 38 / 6 / 0"
+    },
+    {
+     "shot": 33,
+     "box": [
+      0,
+      80,
+      100,
+      19
+     ],
+     "label": "Lull: 1.2 km / 24 dB / 41 dB"
+    },
+    {
+     "shot": 34,
+     "box": [
+      0,
+      0,
+      100,
+      16
+     ],
+     "label": "Lull: counters (cont.)"
+    },
+    {
+     "shot": 38,
+     "box": [
+      0,
+      0,
+      100,
+      16
+     ],
+     "label": "Lull: 41 and 21 dB"
+    },
+    {
+     "shot": 45,
+     "box": [
+      0,
+      0,
+      100,
+      18
+     ],
+     "label": "Pine: 40 m / 31 dB / 24 dB"
+    },
+    {
+     "shot": 29,
+     "box": [
+      88,
+      15,
+      12,
+      4
+     ],
+     "label": "Projects: 21 dB card number"
+    },
+    {
+     "shot": 29,
+     "box": [
+      92,
+      34,
+      8,
+      4
+     ],
+     "label": "Projects: 24 dB card number"
+    }
+   ]
+  },
+  {
+   "id": "G08",
+   "page": "global",
+   "section": "Cursor",
+   "name": "Custom cursor with six variants",
+   "kind": "interaction",
+   "trigger": "mouse move (mouse only)",
+   "what": "A lagging cursor that changes by context: a label pill (View over cards, Listen over sound, Next and Send over buttons), a live dB readout in the day section, a photo mode over images, a hot state over links, ripples on click, and an equaliser that follows the real audio.",
+   "spec": {
+    "variants": "dot, a (default), b (dB ring), c (ripples), d (XY coordinates), e (equaliser plus ripples); switch with ?cursor=",
+    "lag": "k += (target - k) * .2 (instant under reduced motion)",
+    "flip": "label flips left within 160px of the right edge",
+    "labels": "data-cursor attribute; cards default to View",
+    "photo mode": "over picture, img, .card-media, .day-frame, [data-pano], [data-hero]",
+    "ripple": "two Web Animations rings 600ms, 120ms apart, scale .2 to 1",
+    "hidden": "on touch and when pointer leaves the window"
+   },
+   "code": "x += (mx-x)*.2; y += (my-y)*.2; el.style.transform=`translate3d(${x}px,${y}px,0)`; label = target.closest('[data-cursor]')?.dataset.cursor",
+   "difficulty": 2,
+   "lib": [
+    "none needed",
+    "GSAP quickTo"
+   ],
+   "search": [
+    "custom cursor data-cursor label hover vanilla js",
+    "gsap quickto cursor follower"
+   ],
+   "demo": 13,
+   "responsive": "Fine pointers only.",
+   "a11y": "aria-hidden; native cursor logic untouched for keyboard.",
+   "portkey": "A pen-nib cursor that becomes a stamp over stamp boxes."
+  },
+  {
+   "id": "G09",
+   "page": "global",
+   "section": "Header",
+   "name": "Header: logo, place, nav, live dB, Sound",
+   "kind": "ui",
+   "trigger": "static",
+   "what": "Top row on every page: mark, 'Lviv - Warsaw / Est. 2014', four nav links (Projects, Method, Studio, Contact), a live 'Now: N dB' readout and a Sound off/on pill. Seen live on the home hero; the Menu pill appears at tablet and phone widths (read from source, phone width not captured). The same header is on the hero of every page (Projects, both cases, Method, Privacy); its second line under the dB readout changes per page (home: 'Your city, right now'; Projects: 'Your houses, measured'; Privacy: 'Nothing is listening'). On phone width the place text, nav and dB are hidden and only Sound and Menu remain.",
+   "spec": {
+    "nav": "Projects, Method, Studio, Contact",
+    "readout": "page dB from scroll position",
+    "pills": ".t-pill"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "minimal architecture website header live readout"
+   ],
+   "responsive": "Menu pill appears at 1024px and below; nav links hide.",
+   "a11y": "nav has aria-label Main; current page uses aria-current.",
+   "portkey": "Header can show 'Page 03 / 08' instead of dB.",
+   "shot": 1,
+   "box": [
+    0,
+    0,
+    100,
+    9
+   ],
+   "demo": 16,
+   "also": [
+    {
+     "shot": 28,
+     "box": [
+      0,
+      0,
+      100,
+      9
+     ],
+     "label": "page header"
+    },
+    {
+     "shot": 31,
+     "box": [
+      0,
+      0,
+      100,
+      9
+     ],
+     "label": "page header"
+    },
+    {
+     "shot": 42,
+     "box": [
+      0,
+      0,
+      100,
+      9
+     ],
+     "label": "page header"
+    },
+    {
+     "shot": 51,
+     "box": [
+      0,
+      0,
+      100,
+      9
+     ],
+     "label": "page header"
+    },
+    {
+     "shot": 56,
+     "box": [
+      0,
+      0,
+      100,
+      9
+     ],
+     "label": "page header"
+    },
+    {
+     "shot": 60,
+     "box": [
+      0,
+      0,
+      100,
+      8
+     ],
+     "label": "phone: logo, Sound, Menu only"
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "page": "global",
+   "section": "Header",
+   "name": "Full-screen menu overlay with dB per link",
+   "kind": "interaction",
+   "trigger": "click Menu",
+   "what": "Captured live on phone width (500 px): tapping Menu opens a full-screen black dialog with 'Tysha / Architecture' top-left and a cream Close pill top-right. Four rows, each with a number, a big serif name and the dB of that page: 01 Projects 40 dB, 02 Method 33 dB, 03 Studio 27 dB, 04 Contact 25 dB. Under the list: 'Concept by Victor Brilliant', 'Lviv - Warsaw', 'Now: 25 dB'. On desktop the nav sits in the header instead, so this overlay is the phone version of it.",
+   "spec": {
+    "element": "div role=dialog aria-modal",
+    "open": "adds .on next frame; html overflow hidden; main and skip link set inert",
+    "close": "Esc, Close button, link click; hides after 400ms; focus returns to the opener",
+    "focus trap": "Tab cycles first to last",
+    "auto-close": "when width passes 1025px"
+   },
+   "code": "o.hidden=false; requestAnimationFrame(()=>o.classList.add('on')); [main].forEach(e=>e.inert=true)",
+   "difficulty": 1,
+   "lib": [
+    "native dialog",
+    "Radix Dialog"
+   ],
+   "search": [
+    "fullscreen menu overlay inert focus trap vanilla",
+    "accessible modal menu aria-modal escape"
+   ],
+   "responsive": "Tablet and phone only.",
+   "a11y": "Full focus management; a model to copy.",
+   "portkey": "A 'visa index' menu listing the passport leaves.",
+   "demo": 17,
+   "shot": 61,
+   "box": [
+    3,
+    49,
+    92,
+    38
+   ]
+  },
+  {
+   "id": "G11",
+   "page": "global",
+   "section": "Header",
+   "name": "Quick bar that returns on scroll-up",
+   "kind": "interaction",
+   "trigger": "scroll direction",
+   "what": "Seen live: after the hero a slim fixed bar appears with the mark, the dB figure, 'Quick links' nav (Projects, Method, Studio, Contact) and the Sound pill. Per source it slides in on scroll-up and leaves on scroll-down.",
+   "spec": {
+    "threshold": "6px direction change",
+    "after": "hero bottom minus 80px, else 80% of viewport",
+    "state": ".t-bar.on, inert when hidden",
+    "focusin": "forces visible"
+   },
+   "code": "if (y < last-6) show(); else if (y > last+6) hide();",
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "header hide on scroll down show on scroll up headroom"
+   ],
+   "responsive": "All sizes.",
+   "a11y": "inert when hidden so it cannot be tabbed into.",
+   "portkey": "Optional.",
+   "demo": 18,
+   "shot": 23,
+   "box": [
+    0,
+    0,
+    100,
+    5.5
+   ]
+  },
+  {
+   "id": "G12",
+   "page": "global",
+   "section": "Sound",
+   "name": "Synthesised soundscape that quiets as you scroll",
+   "kind": "system",
+   "trigger": "click Sound",
+   "what": "No audio files. Web Audio builds traffic, cars, mains hum, wind, water, room tone, birds, a cup and drips. Scrolling crossfades from a city mix to a quiet room, and the day section has its own mix per time of day.",
+   "spec": {
+    "sources": "white and brown noise buffers, oscillators 50/100/150 Hz",
+    "filters": "lowpass 320 (traffic), bandpass 520 (cars), bandpass 900 (wind)",
+    "master gain": "10^((dB-68)/80)",
+    "analyser": "fftSize 512 feeds the cursor equaliser",
+    "events": "birds, chimes, drips scheduled with random pan",
+    "state": "sessionStorage tysha-sound",
+    "ios": "silent looping WAV plus audioSession.type=playback to keep audio alive",
+    "toast": "'Sound on - the city fades as you scroll'",
+    "loaded": "sound.js is fetched only when sound is switched on"
+   },
+   "code": "const buf=ctx.createBuffer(1,sr*4,sr); /* fill with noise */ src.connect(lowpass).connect(gain).connect(ctx.destination); gain.gain.setTargetAtTime(v, ctx.currentTime, .6)",
+   "difficulty": 3,
+   "lib": [
+    "Web Audio API",
+    "Tone.js",
+    "Howler (for samples)"
+   ],
+   "search": [
+    "web audio api procedural ambient noise brown noise",
+    "tone.js ambient generative soundscape",
+    "scroll linked audio crossfade web audio"
+   ],
+   "demo": 11,
+   "responsive": "All.",
+   "a11y": "Off by default; toggle has aria-pressed; toast uses aria-live.",
+   "portkey": "Paper flip, stamp thud and bicycle ticks, synthesised, no files."
+  },
+  {
+   "id": "G13",
+   "page": "global",
+   "section": "Systems",
+   "name": "Page dB: one number that drives the site",
+   "kind": "system",
+   "trigger": "scroll",
+   "what": "One number, the page dB, drives the header readout, the section labels, the cursor and the sound mix. Seen live: every section label carries its own dB at top right (62, 55, 49, 44, 40, 33, 30, 27, 25) and the number falls as you descend.",
+   "spec": {
+    "formula": "68 - 43 * min(1, scrollProgress * 1.25)",
+    "non-hero pages": "progress remapped .75 + .25 * p so inner pages start already quiet",
+    "day section": "overrides with the time-of-day dB when centred",
+    "api": "TYSHA.pageDb()"
+   },
+   "code": "const o=scrollY/(docH-vh); return Math.round(68-43*Math.min(1,o*1.25))",
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "scroll progress drives multiple ui elements shared state"
+   ],
+   "demo": 14,
+   "responsive": "All.",
+   "a11y": "Readout is aria-hidden.",
+   "portkey": "Journey progress: km travelled across the whole book.",
+   "shot": 6,
+   "box": [
+    85,
+    0,
+    15,
+    4
+   ]
+  },
+  {
+   "id": "G14",
+   "page": "global",
+   "section": "Page load",
+   "name": "Preloader: slabs build the wordmark, counter 000 to 100",
+   "kind": "motion",
+   "trigger": "first visit per session",
+   "what": "Five slabs rise to form the letters of TYSHA, cut marks scale in, a counter climbs 000 to 100 while dB falls 68 to 25, two shutters slide away and the wordmark flies into the hero position.",
+   "spec": {
+    "gate": "sessionStorage tysha-pre; skipped on reduced motion",
+    "slabs": "5 SVG shapes translateY 40px to 0, 320ms, 90ms stagger",
+    "cuts": "11 SVG cuts scaleY or scaleX, 500ms from 650ms",
+    "minimum": "1150ms before release, up to 4s waiting on image decode and fonts",
+    "shutters": "translateX -100% and 100%, 550ms",
+    "wordmark flight": "translate and scale to the hero wordmark rect, 600ms cubic-bezier(.65,0,.35,1)",
+    "fade": "300ms",
+    "skippable": "pointerdown, keydown, wheel, touchstart",
+    "main": "inert and scroll locked while it runs"
+   },
+   "code": "el.animate([{transform:from},{transform:'none'}],{duration:600,easing:'cubic-bezier(.65,0,.35,1)',fill:'both'})",
+   "difficulty": 3,
+   "lib": [
+    "Web Animations API",
+    "GSAP Flip",
+    "GSAP timeline"
+   ],
+   "search": [
+    "svg wordmark preloader slab build animation",
+    "gsap flip preloader to hero logo"
+   ],
+   "demo": 1,
+   "responsive": "Wordmark width 80% of viewport on phone, 38.9% on desktop.",
+   "a11y": "aria-hidden, skippable, skipped for reduced motion.",
+   "portkey": "Cover opening is the preloader: the book is the loading screen.",
+   "shot": 0,
+   "box": [
+    0,
+    0,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "G15",
+   "page": "global",
+   "section": "Navigation",
+   "name": "Cross-page View Transitions (card to case hero)",
+   "kind": "motion",
+   "trigger": "link click between pages",
+   "what": "Going from a project card to its case page, the card image morphs into the hero and the title cross-fades in late. Other pages fade and rise.",
+   "spec": {
+    "api": "View Transitions API, pageswap and pagereveal events",
+    "names": "vt-lull, vt-pine (card and hero images), case-title",
+    "keyframes": "t-vt-out (-12px), t-vt-in (+12px), t-vt-fade, t-vt-head, t-vt-rise, t-vt-x-in .5s delay .55s",
+    "classify": "route classified as home, index, lull, pine or other, stored as sessionStorage tysha-vt",
+    "fallback": "plain navigation where unsupported"
+   },
+   "code": "@view-transition{navigation:auto} .vt-lull{view-transition-name:lull-house} ::view-transition-new(case-title){animation:t-vt-x-in .5s cubic-bezier(.2,.7,.2,1) .55s both}",
+   "difficulty": 2,
+   "lib": [
+    "native CSS view transitions",
+    "Astro transitions",
+    "Barba.js"
+   ],
+   "search": [
+    "cross-document view transitions shared element",
+    "view-transition-name card to hero image multi page"
+   ],
+   "demo": 12,
+   "responsive": "Chromium family, Safari 18+.",
+   "a11y": "Skipped under reduced motion.",
+   "portkey": "Index to passport spread: the page leaf you click grows into the open page."
+  },
+  {
+   "id": "G16",
+   "page": "global",
+   "section": "Footer and notices",
+   "name": "Privacy note that appears after the hero",
+   "kind": "ui",
+   "trigger": "scroll past hero",
+   "what": "A small 'No trackers - no cookies - Privacy' note with an OK pill appears bottom-left once, auto-dismisses at 8s, and steps aside near the day section, contact and case end.",
+   "spec": {
+    "show": "hero bottom above 35% of viewport, then 600ms delay",
+    "dismiss": "8s timer or OK; localStorage tysha-quiet",
+    "away": "class 'away' while day section, #contact or .case-end is visible",
+    "role": "region with aria-label"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "non-blocking privacy note no cookies banner pattern"
+   ],
+   "responsive": "Lifts toasts above it on phone.",
+   "a11y": "role=region.",
+   "portkey": "Optional footer line.",
+   "demo": 19
+  },
+  {
+   "id": "G17",
+   "page": "global",
+   "section": "Footer and notices",
+   "name": "Toast",
+   "kind": "ui",
+   "trigger": "programmatic",
+   "what": "Seen live: a small pill reading '21 dB' sits bottom-centre-right of the viewport and stays across sections of the home page after you interact with the day tabs (it fades in and out per source).",
+   "spec": {
+    "duration": "3s then 500ms fade",
+    "aria": "role=status aria-live=polite aria-atomic"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "accessible toast aria-live polite vanilla"
+   ],
+   "responsive": "Moves above the privacy note on phone.",
+   "a11y": "Announced politely.",
+   "portkey": "Reuse for 'Stamp saved'.",
+   "demo": 20,
+   "shot": 18,
+   "box": [
+    80,
+    93,
+    12,
+    5
+   ]
+  },
+  {
+   "id": "G18",
+   "page": "global",
+   "section": "Systems",
+   "name": "Manual scroll restoration",
+   "kind": "system",
+   "trigger": "pagehide and load",
+   "what": "The page remembers where you were and puts you back, without the browser's jumpy default.",
+   "spec": {
+    "store": "sessionStorage tysha-pos:<path> on pagehide",
+    "mode": "history.scrollRestoration = manual"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "history scrollRestoration manual sessionStorage"
+   ],
+   "responsive": "All.",
+   "a11y": "n/a",
+   "portkey": "Return to the last open leaf."
+  },
+  {
+   "id": "G19",
+   "page": "global",
+   "section": "Systems",
+   "name": "Motion gating (reduced motion, pointer, width, data saver)",
+   "kind": "a11y",
+   "trigger": "environment",
+   "what": "Each heavy effect checks the device first. This is why the site stays fast and calm.",
+   "spec": {
+    "smooth scroll": "fine pointer and not reduced",
+    "tilt": "fine pointer, 761px+, not reduced",
+    "cursor": "fine pointer",
+    "linen WebGL": "software renderers skipped (swiftshader, llvmpipe), ?fx=off, ?live=force",
+    "live shaders": "off for reduced motion and Save-Data; fps governor drops to half resolution, then stops",
+    "preloader": "off for reduced motion"
+   },
+   "difficulty": 1,
+   "lib": [
+    "matchMedia"
+   ],
+   "search": [
+    "prefers-reduced-motion pointer fine feature detection pattern"
+   ],
+   "responsive": "n/a",
+   "a11y": "Model implementation.",
+   "portkey": "Copy the gating table as-is."
+  },
+  {
+   "id": "G20",
+   "page": "global",
+   "section": "Image effects",
+   "name": "Live photographs: shader animation on still images",
+   "kind": "motion",
+   "trigger": "image in view",
+   "what": "Hero, contact image and the day images quietly move: water ripples, steam, a lamp flicker. A hidden mask picture says where each effect lives.",
+   "spec": {
+    "file": "live.js, one WebGL canvas per image laid over the img",
+    "mask": "<name>-live.png with R, G, B channels = ripple, steam, flicker regions",
+    "params": "per image array [ripple, shimmer, drift, flicker, frequency, speed, mist, glint, speed]",
+    "draw": "30 ms minimum frame gap, only while in view",
+    "governor": "if fps < 20 for 2s: half resolution, then stop",
+    "day images": "reload mask 900ms after the time changes"
+   },
+   "code": "uv += mask.r * sin(uv.y*R.y*.11 + t*1.1) * amp; col *= 1. + flicker * mask.b * (.55+.45*sin(t*.85))",
+   "difficulty": 3,
+   "lib": [
+    "PixiJS",
+    "three.js ShaderMaterial",
+    "OGL",
+    "Rive/Lottie is not the same effect"
+   ],
+   "search": [
+    "cinemagraph webgl mask water ripple shader image",
+    "pixi displacement filter water ripple photo",
+    "living photograph parallax webgl"
+   ],
+   "demo": 10,
+   "responsive": "Desktop first; skipped on software GL.",
+   "a11y": "Static img stays in place.",
+   "portkey": "Make the passport cover foil shimmer.",
+   "shot": 14,
+   "box": [
+    0,
+    5,
+    100,
+    80
+   ]
+  },
+  {
+   "id": "G21",
+   "page": "global",
+   "section": "Footer and notices",
+   "name": "Local clocks",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "Footer shows live Lviv and Warsaw times.",
+   "spec": {
+    "api": "Intl.DateTimeFormat en-GB, timeZone from data-clock",
+    "tick": "every 20s, starts when near viewport"
+   },
+   "code": "new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(new Date)",
+   "difficulty": 1,
+   "lib": [
+    "Intl"
+   ],
+   "search": [
+    "intl datetimeformat timezone live clock"
+   ],
+   "responsive": "All.",
+   "a11y": "Plain text.",
+   "portkey": "Departure city and destination time.",
+   "demo": 21,
+   "shot": 22,
+   "box": [
+    1,
+    45,
+    42,
+    6
+   ]
+  },
+  {
+   "id": "G22",
+   "page": "global",
+   "section": "Systems",
+   "name": "Skip link and focus handling",
+   "kind": "a11y",
+   "trigger": "keyboard",
+   "what": "A skip link focuses #main; focus on any hidden reveal forces it visible; all pills and nav are real buttons and links.",
+   "spec": {
+    "skip": "focuses #main",
+    "focusin": "reveals target"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "skip link focus main pattern"
+   ],
+   "responsive": "n/a",
+   "a11y": "Model.",
+   "portkey": "Keep."
+  },
+  {
+   "id": "G23",
+   "page": "global",
+   "section": "Every page, every screen",
+   "name": "Awwwards \"W. Nominee\" tab (fixed at the right edge)",
+   "kind": "ui",
+   "trigger": "always on screen",
+   "what": "Captured live on every scroll screen of every page: a black vertical tab fixed to the right edge, middle of the viewport, with a white 'W.' mark and the word 'Nominee' set sideways. It is a link to the site's Awwwards page. It never scrolls and sits above the content (it covers the right margin of text and photos). It is one fixed element, listed once here. The dashed boxes show it on each captured screen.",
+   "spec": {
+    "position": "fixed, right edge, vertically centred (about 41-58% of viewport height)",
+    "size": "about 28 px wide, 170 px tall at 1040 px",
+    "link": "Awwwards nominee page (source)",
+    "phone": "same tab, same place, 52 px wide at 500 px"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "awwwards nominee badge fixed side tab css"
+   ],
+   "shot": 1,
+   "box": [
+    93.5,
+    41,
+    3,
+    17.5
+   ],
+   "also": [
+    {
+     "shot": 28,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 29,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 30,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 31,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 32,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 33,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 34,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 35,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 36,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 37,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 38,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 39,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 40,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 41,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 42,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 43,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 44,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 45,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 46,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 47,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 48,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 49,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 50,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 51,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 52,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 53,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 54,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 55,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 56,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 57,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 58,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 59,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 2,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 3,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 4,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 5,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 6,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 7,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 8,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 9,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 10,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 11,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 12,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 13,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 14,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 15,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 16,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 17,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 18,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 19,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 20,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 21,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 22,
+     "box": [
+      93.5,
+      41,
+      3,
+      17.5
+     ],
+     "label": "fixed tab"
+    },
+    {
+     "shot": 60,
+     "box": [
+      87,
+      40,
+      6,
+      19
+     ],
+     "label": "fixed tab, phone"
+    }
+   ]
+  },
+  {
+   "id": "G24",
+   "page": "global",
+   "section": "Footer (end of every page)",
+   "name": "Footer corner blocks: two city clocks, concept credit, Behance, Now dB",
+   "kind": "ui",
+   "trigger": "scroll to the end",
+   "what": "Captured live at the end of the home page, Projects, Lull House, Pine Court, Method and Privacy: a four-column mono strip. Left: 'Lviv - 11:52 / Rynok Square 14' and 'Warsaw - 10:52 / Mokotow, Pulawska 2' (live local clocks, G21). Middle: 'Concept by Victor Brilliant' and 'Behance' (two links). Right: 'Now: 25 dB / Welcome home.' with the live page dB. Same block on every page; on phone the four items stack in one column.",
+   "spec": {
+    "clocks": "G21",
+    "links": "Concept by Victor Brilliant (vbrilliant.com), Behance",
+    "right": "Now: N dB + Welcome home.",
+    "phone": "stacked vertically"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "footer four column mono info strip css grid"
+   ],
+   "shot": 22,
+   "box": [
+    1,
+    45,
+    98,
+    6
+   ],
+   "also": [
+    {
+     "shot": 22,
+     "box": [
+      1,
+      45,
+      98,
+      6
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 30,
+     "box": [
+      1,
+      66,
+      98,
+      6
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 41,
+     "box": [
+      1,
+      45,
+      98,
+      6
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 50,
+     "box": [
+      1,
+      45,
+      98,
+      6
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 55,
+     "box": [
+      1,
+      69,
+      98,
+      6
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 59,
+     "box": [
+      1,
+      45,
+      98,
+      6
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 62,
+     "box": [
+      2,
+      41,
+      90,
+      25
+     ],
+     "label": "phone: stacked"
+    }
+   ]
+  },
+  {
+   "id": "G25",
+   "page": "global",
+   "section": "Footer (end of every page)",
+   "name": "Footer credit: vbrilliant.com and \"A concept project by Victor Brilliant, 2026.\"",
+   "kind": "content",
+   "trigger": "scroll to the end",
+   "what": "Captured live: below the corner blocks a large light 'vbrilliant.com' on the left and, right-aligned, 'A concept project' in white and 'by Victor Brilliant, 2026.' in grey. Same on every page. It states in plain words that the studio is an imagined one.",
+   "spec": {
+    "left": "vbrilliant.com, large sans, light",
+    "right": "two lines, white then grey"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "footer credit: vbrilliant.com and \"a concept project by victor brilliant, 2026.\""
+   ],
+   "shot": 22,
+   "box": [
+    1,
+    62,
+    98,
+    9
+   ],
+   "also": [
+    {
+     "shot": 22,
+     "box": [
+      1,
+      62,
+      98,
+      9
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 30,
+     "box": [
+      1,
+      83,
+      98,
+      8
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 41,
+     "box": [
+      1,
+      62,
+      98,
+      9
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 50,
+     "box": [
+      1,
+      62,
+      98,
+      9
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 55,
+     "box": [
+      1,
+      78,
+      98,
+      8
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 59,
+     "box": [
+      1,
+      62,
+      98,
+      9
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 62,
+     "box": [
+      2,
+      71,
+      90,
+      13
+     ],
+     "label": "phone"
+    }
+   ]
+  },
+  {
+   "id": "G26",
+   "page": "global",
+   "section": "Footer (end of every page)",
+   "name": "Footer wordmark: TYSHA letters filled with the house photo",
+   "kind": "motion",
+   "trigger": "scroll to the end",
+   "what": "Captured live: a huge TYSHA wordmark in which the letter shapes are cut out of a night photograph of the house (the same glass-front house as the hero). It is a lazily loaded SVG or image with the photo inside the letters. Same on every page. Dashed boxes show where it sits on each page's end screen.",
+   "spec": {
+    "content": "TYSHA letterforms masked with the hero house photo",
+    "width": "full content width",
+    "loading": "lazy (per source H16)"
+   },
+   "difficulty": 2,
+   "lib": [
+    "SVG clipPath / mask-image",
+    "CSS background-clip"
+   ],
+   "search": [
+    "text image mask wordmark svg clippath photo fill",
+    "mask-image text photo fill css"
+   ],
+   "shot": 22,
+   "box": [
+    1,
+    72,
+    98,
+    22
+   ],
+   "also": [
+    {
+     "shot": 22,
+     "box": [
+      1,
+      72,
+      98,
+      22
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 30,
+     "box": [
+      1,
+      91,
+      98,
+      9
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 41,
+     "box": [
+      1,
+      72,
+      98,
+      22
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 50,
+     "box": [
+      1,
+      72,
+      98,
+      22
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 55,
+     "box": [
+      1,
+      87,
+      98,
+      13
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 59,
+     "box": [
+      1,
+      72,
+      98,
+      22
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 62,
+     "box": [
+      2,
+      89,
+      92,
+      11
+     ],
+     "label": "phone"
+    }
+   ]
+  },
+  {
+   "id": "G27",
+   "page": "global",
+   "section": "Footer (end of every page)",
+   "name": "Footer legal row: copyright, Privacy, \"No trackers on this site\", \"Designed in silence\"",
+   "kind": "content",
+   "trigger": "scroll to the end",
+   "what": "Captured live: the last line of every page, four mono items spread across the width: '(c) 2026 TYSHA Architecture', 'Privacy' (link to the privacy page), 'No trackers on this site', 'Designed in silence'.",
+   "spec": {
+    "items": "4",
+    "link": "Privacy -> /privacy/"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "footer legal row: copyright, privacy, \"no trackers on this site\", \"designed in silence\""
+   ],
+   "shot": 22,
+   "box": [
+    1,
+    96,
+    98,
+    3
+   ],
+   "also": [
+    {
+     "shot": 22,
+     "box": [
+      1,
+      96,
+      98,
+      3
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 41,
+     "box": [
+      1,
+      96,
+      98,
+      3
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 50,
+     "box": [
+      1,
+      96,
+      98,
+      3
+     ],
+     "label": "footer"
+    },
+    {
+     "shot": 59,
+     "box": [
+      1,
+      96,
+      98,
+      3
+     ],
+     "label": "footer"
+    }
+   ]
+  },
+  {
+   "id": "X01",
+   "page": "global",
+   "section": "CTA bar at the end of case pages, Projects and Method",
+   "name": "CTA bar: \"Start a project ->\" (and \"Book an audit ->\") with \"<- All projects\"",
+   "kind": "interaction",
+   "trigger": "hover / click",
+   "what": "Captured live: the closing bar of Lull House, Pine Court and Projects is a big serif 'Start a project ->' on black with a label row above ('07 - Your plot' left, '25 dB - In the contract' right) and, on case pages, a small underlined '<- All projects' link. Method ends with the same bar worded 'Book an audit ->'. All of them open the same Start a project dialog (H15) with the START cursor label (H21). One component, different words.",
+   "spec": {
+    "text": "Start a project -> (Method: Book an audit ->)",
+    "action": "opens the native dialog H15",
+    "extra": "<- All projects on case pages"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "big text link arrow hover underline cta bar"
+   ],
+   "shot": 40,
+   "box": [
+    1,
+    22,
+    40,
+    10
+   ],
+   "also": [
+    {
+     "shot": 41,
+     "box": [
+      1,
+      26,
+      40,
+      10
+     ],
+     "label": "Lull end"
+    },
+    {
+     "shot": 41,
+     "box": [
+      84,
+      28,
+      14,
+      4
+     ],
+     "label": "All projects link"
+    },
+    {
+     "shot": 49,
+     "box": [
+      1,
+      68,
+      40,
+      10
+     ],
+     "label": "Pine end"
+    },
+    {
+     "shot": 50,
+     "box": [
+      1,
+      26,
+      40,
+      10
+     ],
+     "label": "Pine end (footer view)"
+    },
+    {
+     "shot": 30,
+     "box": [
+      1,
+      47,
+      40,
+      10
+     ],
+     "label": "Projects end"
+    },
+    {
+     "shot": 55,
+     "box": [
+      1,
+      43,
+      45,
+      10
+     ],
+     "label": "Method: Book an audit"
+    },
+    {
+     "shot": 21,
+     "box": [
+      42,
+      61,
+      22,
+      4.5
+     ],
+     "label": "Home contact pill"
+    },
+    {
+     "shot": 1,
+     "box": [
+      58,
+      26,
+      12,
+      2.6
+     ],
+     "label": "Home hero text CTA"
+    }
+   ]
+  },
+  {
+   "id": "X02",
+   "page": "global",
+   "section": "Hero of every page",
+   "name": "Hero corner strips: facts, coordinates, scroll hint",
+   "kind": "content",
+   "trigger": "load",
+   "what": "Captured live: every hero has small mono text pinned to the bottom corners. Home: '25 dB or less at night / 30 min to Lviv', '49.9312 N / 23.6187 E' and 'Scroll down / 68 to 25 dB'. Projects: '4 houses - 2 cases' and 'Measured inside, at night'. Lull House and Pine Court: a four-item facts strip (dB, minutes to Lviv, distance, case count) plus the tagline and 'year / size / type' block. Privacy: 'Updated 4 November 2026', 'No cookies - no analytics', '0 trackers'. Same component; only the words change.",
+   "spec": {
+    "position": "absolute, bottom row of the hero, 2 to 4 mono items",
+    "case pages": "dB / minutes / distance / 01 of 02"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "hero corner strips: facts, coordinates, scroll hint"
+   ],
+   "shot": 1,
+   "box": [
+    2,
+    69,
+    96,
+    4.5
+   ],
+   "also": [
+    {
+     "shot": 28,
+     "box": [
+      1,
+      36,
+      98,
+      3
+     ],
+     "label": "Projects hero"
+    },
+    {
+     "shot": 31,
+     "box": [
+      1,
+      95,
+      98,
+      4
+     ],
+     "label": "Lull hero"
+    },
+    {
+     "shot": 42,
+     "box": [
+      1,
+      95,
+      98,
+      4
+     ],
+     "label": "Pine hero"
+    },
+    {
+     "shot": 56,
+     "box": [
+      1,
+      95,
+      98,
+      3
+     ],
+     "label": "Privacy hero"
+    }
+   ]
+  },
+  {
+   "id": "X03",
+   "page": "global",
+   "section": "Photos on home, Lull House, Pine Court",
+   "name": "Photo captions with file names and a time or dB value",
+   "kind": "content",
+   "trigger": "always on screen",
+   "what": "Captured live: many photos carry a tiny mono caption under or over them, often written like a file name: FOREST_EDGE.JPG (home statement), CORRIDOR.JPG with '31 dB', LAND.JPG, FORM.JPG, MATTER.JPG, RHYTHM.JPG, PATH_TO_LAKE.JPG, SILENCE_AUDIT_DAY_04.JPG with '06:10 - 24 dB', SLOPE_FROM_ABOVE.JPG with '3 houses - 1 path'. It is a design device, not alt text.",
+   "spec": {
+    "style": "mono, uppercase, small",
+    "content": "FILE_NAME.JPG plus optional dB or time"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "photo captions with file names and a time or db value"
+   ],
+   "shot": 5,
+   "box": [
+    1,
+    94,
+    98,
+    3
+   ],
+   "also": [
+    {
+     "shot": 5,
+     "box": [
+      1,
+      94,
+      98,
+      3
+     ],
+     "label": "FOREST_EDGE.JPG"
+    },
+    {
+     "shot": 6,
+     "box": [
+      80,
+      76,
+      17,
+      3
+     ],
+     "label": "CORRIDOR.JPG 31 dB"
+    },
+    {
+     "shot": 8,
+     "box": [
+      1,
+      12,
+      98,
+      3
+     ],
+     "label": "LAND.JPG / FORM.JPG"
+    },
+    {
+     "shot": 8,
+     "box": [
+      1,
+      97,
+      98,
+      3
+     ],
+     "label": "MATTER.JPG / RHYTHM.JPG"
+    },
+    {
+     "shot": 10,
+     "box": [
+      1,
+      91,
+      98,
+      3
+     ],
+     "label": "PATH_TO_LAKE.JPG"
+    },
+    {
+     "shot": 33,
+     "box": [
+      44,
+      71,
+      53,
+      3
+     ],
+     "label": "SILENCE_AUDIT_DAY_04.JPG"
+    },
+    {
+     "shot": 44,
+     "box": [
+      44,
+      91,
+      53,
+      3
+     ],
+     "label": "SLOPE_FROM_ABOVE.JPG"
+    }
+   ]
+  },
+  {
+   "id": "X04",
+   "page": "global",
+   "section": "Lists on Lull, Pine, Method, Privacy, Home",
+   "name": "Ruled list rows: hairline, number, big name, small text, right-hand meta",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: the same list pattern in many places: a hairline above each row, a small number, a name in large serif, a short paragraph, and a right-hand meta (duration, dB, price or a thumbnail). Used for the Lull plan (four rooms), Pine 'each house, its own number', Method five steps, Method pricing, the Privacy answers, the home dB ladder, the travel-time table and the home process list.",
+   "spec": {
+    "row": "hairline + number + name + text + meta",
+    "variants": "with thumbnail (plan, steps) or with price (pricing)"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "ruled list rows: hairline, number, big name, small text, right-hand meta"
+   ],
+   "shot": 35,
+   "box": [
+    1,
+    48,
+    98,
+    50
+   ],
+   "also": [
+    {
+     "shot": 36,
+     "box": [
+      1,
+      5,
+      98,
+      28
+     ],
+     "label": "Lull plan rows 3-4"
+    },
+    {
+     "shot": 48,
+     "box": [
+      1,
+      21,
+      98,
+      46
+     ],
+     "label": "Pine each house"
+    },
+    {
+     "shot": 52,
+     "box": [
+      1,
+      52,
+      98,
+      48
+     ],
+     "label": "Method steps 1-3"
+    },
+    {
+     "shot": 53,
+     "box": [
+      1,
+      8,
+      98,
+      27
+     ],
+     "label": "Method steps 4-5"
+    },
+    {
+     "shot": 54,
+     "box": [
+      1,
+      43,
+      98,
+      24
+     ],
+     "label": "Method pricing"
+    },
+    {
+     "shot": 57,
+     "box": [
+      1,
+      28,
+      98,
+      72
+     ],
+     "label": "Privacy answers 01-03"
+    },
+    {
+     "shot": 58,
+     "box": [
+      1,
+      0,
+      98,
+      95
+     ],
+     "label": "Privacy answers 04-07"
+    },
+    {
+     "shot": 6,
+     "box": [
+      1,
+      24,
+      52,
+      50
+     ],
+     "label": "Home dB ladder"
+    },
+    {
+     "shot": 9,
+     "box": [
+      48,
+      49,
+      50,
+      35
+     ],
+     "label": "Home travel times"
+    },
+    {
+     "shot": 19,
+     "box": [
+      1,
+      25,
+      98,
+      15
+     ],
+     "label": "Home process steps"
+    }
+   ]
+  },
+  {
+   "id": "X05",
+   "page": "global",
+   "section": "Statements on Home, Lull, Pine, Method",
+   "name": "Two-tone statement headings (first half dark, second half grey)",
+   "kind": "content",
+   "trigger": "scroll in view",
+   "what": "Captured live: big serif statements where the first clause is full colour and the second clause is muted grey: 'They asked for one thing: to sleep without earplugs.' (Lull), 'One family, three houses, and nobody hears anybody.' (Pine), '25 dB or less in every bedroom. Written in the contract.' (Method), 'Silence is not a location. It is a decision.' and 'Quiet, not far.' (Home). On Lull the muted half fades in from dark to grey on scroll (L02).",
+   "spec": {
+    "style": "serif, 2 spans, second span at about 45% opacity"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "two-tone statement headings (first half dark, second half grey)"
+   ],
+   "shot": 32,
+   "box": [
+    1,
+    27,
+    60,
+    16
+   ],
+   "also": [
+    {
+     "shot": 43,
+     "box": [
+      1,
+      28,
+      62,
+      17
+     ],
+     "label": "Pine brief"
+    },
+    {
+     "shot": 54,
+     "box": [
+      1,
+      62,
+      70,
+      16
+     ],
+     "label": "Method promise"
+    },
+    {
+     "shot": 5,
+     "box": [
+      1,
+      15,
+      60,
+      7
+     ],
+     "label": "Home: Silence is not a location"
+    },
+    {
+     "shot": 9,
+     "box": [
+      1,
+      49,
+      30,
+      11
+     ],
+     "label": "Home: Quiet, not far."
+    }
+   ]
+  },
+  {
+   "id": "X06",
+   "page": "global",
+   "section": "All pages",
+   "name": "Dark / cream section alternation with a vertical axis line",
+   "kind": "ui",
+   "trigger": "scroll",
+   "what": "Captured live: every page alternates black and warm-cream sections, so you always feel the seam as you scroll (Lull: cream brief, black plot, cream form and plan, black materials, cream measured, black end). A hairline vertical axis at about 40% width runs through every section (H17) and the text columns hang off it.",
+   "spec": {
+    "colours": "near-black and warm cream (tokens in H17/G13)",
+    "axis": "1 px line at about 40% of the width"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "dark / cream section alternation with a vertical axis line"
+   ],
+   "shot": 32,
+   "box": [
+    0,
+    9,
+    100,
+    5
+   ],
+   "also": [
+    {
+     "shot": 36,
+     "box": [
+      0,
+      47,
+      100,
+      4
+     ],
+     "label": "cream to black"
+    },
+    {
+     "shot": 38,
+     "box": [
+      0,
+      74,
+      100,
+      4
+     ],
+     "label": "black to cream"
+    },
+    {
+     "shot": 43,
+     "box": [
+      0,
+      10,
+      100,
+      4
+     ],
+     "label": "black to cream"
+    },
+    {
+     "shot": 43,
+     "box": [
+      0,
+      84,
+      100,
+      4
+     ],
+     "label": "cream to black"
+    },
+    {
+     "shot": 47,
+     "box": [
+      0,
+      78,
+      100,
+      4
+     ],
+     "label": "black to cream"
+    },
+    {
+     "shot": 54,
+     "box": [
+      0,
+      48,
+      100,
+      4
+     ],
+     "label": "cream to black"
+    },
+    {
+     "shot": 57,
+     "box": [
+      0,
+      10,
+      100,
+      4
+     ],
+     "label": "black to cream"
+    },
+    {
+     "shot": 2,
+     "box": [
+      0,
+      10,
+      100,
+      4
+     ],
+     "label": "home: black to cream"
+    },
+    {
+     "shot": 5,
+     "box": [
+      0,
+      70,
+      100,
+      4
+     ],
+     "label": "home: black to cream"
+    },
+    {
+     "shot": 7,
+     "box": [
+      0,
+      0,
+      100,
+      3
+     ],
+     "label": "home: cream to black"
+    }
+   ]
+  },
+  {
+   "id": "G28",
+   "page": "global",
+   "section": "Phone width",
+   "name": "Phone header: logo, Sound and Menu buttons",
+   "kind": "ui",
+   "trigger": "always on screen",
+   "what": "Captured live at 500 px: the header keeps the TYSHA mark and 'Architecture', plus two outlined pills, 'Sound off' and 'Menu'. The place text, the four nav links and the live dB readout are hidden. Everything below stacks in one column: the hero text runs full width, the two underlined CTAs stay side by side, the corner strips become two short rows, and the giant TYSHA wordmark scales to the width.",
+   "spec": {
+    "visible": "logo, Sound pill, Menu pill",
+    "hidden": "Lviv - Warsaw, nav links, dB readout",
+    "layout": "single column"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "phone header: logo, sound and menu buttons"
+   ],
+   "shot": 60,
+   "box": [
+    0,
+    0,
+    100,
+    8
+   ],
+   "also": [
+    {
+     "shot": 60,
+     "box": [
+      2,
+      13,
+      96,
+      32
+     ],
+     "label": "hero text stacks"
+    },
+    {
+     "shot": 60,
+     "box": [
+      2,
+      80,
+      96,
+      10
+     ],
+     "label": "corner strips + wordmark"
+    },
+    {
+     "shot": 62,
+     "box": [
+      2,
+      41,
+      90,
+      25
+     ],
+     "label": "footer stacks in one column"
+    },
+    {
+     "shot": 61,
+     "box": [
+      0,
+      0,
+      100,
+      8
+     ],
+     "label": "Close pill replaces Menu"
+    }
+   ]
+  },
+  {
+   "id": "H01",
+   "page": "home",
+   "section": "Hero",
+   "name": "Hero: 'Architecture of silence.' with parallax and giant wordmark",
+   "kind": "motion",
+   "trigger": "scroll",
+   "what": "Full-viewport photo, big serif headline, two CTAs (See the projects, Start a project), a stats strip and a giant TYSHA wordmark. On scroll the photo drifts and zooms, the copy fades and the wordmark slides up.",
+   "spec": {
+    "image": "translateY progress * 30%, scale 1 + .18 * progress",
+    "copy fade": "opacity 1 - 1.6 * progress",
+    "wordmark": "translateY -120px * progress",
+    "height": "--H = max(600px, 100svh)",
+    "overlay": "live shader on the photo (G20)"
+   },
+   "code": "img.style.transform=`translateY(${p*30}%) scale(${1+.18*p})`; copy.style.opacity=1-1.6*p; wm.style.transform=`translateY(${-120*p}px)`",
+   "difficulty": 1,
+   "lib": [
+    "GSAP ScrollTrigger scrub",
+    "CSS scroll-timeline"
+   ],
+   "search": [
+    "hero image parallax scale on scroll scrub",
+    "css animation-timeline scroll() parallax"
+   ],
+   "demo": null,
+   "responsive": "Aspect-ratio rules for ultrawide; wordmark width changes on phone.",
+   "a11y": "H1 is real text.",
+   "portkey": "Cover with the closed passport; scroll opens it.",
+   "shot": 1,
+   "box": [
+    2,
+    19,
+    30,
+    16
+   ]
+  },
+  {
+   "id": "H02",
+   "page": "home",
+   "section": "Hero",
+   "name": "Hero stats strip, coordinates and CTAs",
+   "kind": "ui",
+   "trigger": "static",
+   "what": "Seen live: along the bottom of the hero three small mono blocks (25 dB or less at night / 30 min to Lviv; 49.9312 N 23.6187 E; Scroll down 68 to 25 dB) above a giant TYSHA wordmark. The two CTAs (See the projects, Start a project) sit under the intro paragraph.",
+   "spec": {
+    "buttons": "See the projects (anchor), Start a project (opens the dialog H15)"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "architecture site hero stats strip"
+   ],
+   "responsive": "Stacks on phone.",
+   "a11y": "Buttons are real buttons.",
+   "portkey": "Passport details strip (name, nationality, no.).",
+   "shot": 1,
+   "box": [
+    2,
+    80,
+    96,
+    10
+   ]
+  },
+  {
+   "id": "H03",
+   "page": "home",
+   "section": "01 Statement",
+   "name": "Statement paragraph with inline image pills and caption swap",
+   "kind": "motion",
+   "trigger": "in view and hover",
+   "what": "Seen live: the sentence 'We don't build [pill] far from the city. We build [pill] far from the [pill] noise.' Each inline pill is a small rounded photo. Scrolling grows the first pill (Lull House forest edge) into a pinned full-screen image (H07).",
+   "spec": {
+    "reveal": "line by line using G04",
+    "pills": "inline-block images with border-radius, same baseline as text"
+   },
+   "difficulty": 2,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "inline image pill in headline layout css",
+    "large statement text with inline images"
+   ],
+   "responsive": "Reflows; pills shrink.",
+   "a11y": "Images have alt text.",
+   "portkey": "Statement page: 'Why this trip', with two image pills.",
+   "shot": 2,
+   "box": [
+    3,
+    32,
+    66,
+    20
+   ]
+  },
+  {
+   "id": "H04",
+   "page": "home",
+   "section": "02 Measured",
+   "name": "Decibel ladder",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "A list from 70 dB (traffic) down to 25 dB with a photo marker at 21 dB (CORRIDOR.JPG).",
+   "spec": {
+    "rows": "70, 55, 40, 30, 25",
+    "reveal": "G04 stagger"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "data ladder scale list reveal typography"
+   ],
+   "responsive": "Single column.",
+   "a11y": "Text list.",
+   "portkey": "Elevation ladder (metres above sea level) per day.",
+   "shot": 6,
+   "box": [
+    2,
+    20,
+    56,
+    55
+   ]
+  },
+  {
+   "id": "H05",
+   "page": "home",
+   "section": "03 Method",
+   "name": "Four layers: Land, Form, Matter, Rhythm",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "Four numbered blocks explaining how silence is built.",
+   "spec": {
+    "reveal": "G04"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "four column principles section numbered"
+   ],
+   "responsive": "2x2 then single column.",
+   "a11y": "Headings in order.",
+   "portkey": "Four boxes grid, as on a passport page.",
+   "shot": 7,
+   "box": [
+    2,
+    20,
+    96,
+    80
+   ]
+  },
+  {
+   "id": "H06",
+   "page": "home",
+   "section": "04 Location",
+   "name": "Quiet, not far: travel-time counters over a panorama",
+   "kind": "motion",
+   "trigger": "scroll",
+   "what": "Heading 'Quiet, not far.' with an intro, then a table of four travel times (School, Hospital, City centre, Airport) with big numbers that count up, a rule line 'The 30-minute rule. No exceptions.', then a full-width panorama PATH_TO_LAKE.JPG (next screen).",
+   "spec": {
+    "counters": "G07",
+    "pano": "[data-pano] clip-path inset 0 X% shrinking to 0, image scale 1.3 to 1",
+    "data-zoom": "scale 1.25 to 1 on scroll"
+   },
+   "code": "pano.style.clipPath=`inset(0 ${(1-p)*12}%)`; img.style.transform=`scale(${1.3-.3*p})`",
+   "difficulty": 2,
+   "lib": [
+    "GSAP ScrollTrigger"
+   ],
+   "search": [
+    "scroll scrubbed clip-path inset panorama expand",
+    "image reveal scale down on scroll"
+   ],
+   "demo": 8,
+   "responsive": "Same.",
+   "a11y": "Numbers in text.",
+   "portkey": "Route panorama opening between two day cards.",
+   "shot": 9,
+   "box": [
+    2,
+    36,
+    96,
+    64
+   ]
+  },
+  {
+   "id": "H07",
+   "page": "home",
+   "section": "01 Statement",
+   "name": "Statement pill grows into a pinned full-screen image",
+   "kind": "motion",
+   "trigger": "scroll through a pinned section",
+   "what": "Corrected from live capture: this is the Statement section, not a separate one. As you scroll, the first inline pill grows into a large framed image (FOREST_EDGE.JPG) and then fills the screen with the line 'Silence is not a location. It is a decision.' (next screen). A caption row shows 'Lull House, forest edge' and a dB tween 62 to 55.",
+   "spec": {
+    "markup": "[data-pin=320] containing [data-st-pill] and [data-st-layer]",
+    "clip": "clip-path inset(top right bottom left round r) animated 0 to 1 by scroll",
+    "image": "scale and translate computed from measured geometry",
+    "text": "rises 60px",
+    "pin": "section is 320 viewport-heights worth of scroll; mobile uses other fade parameters"
+   },
+   "code": "pill.style.clipPath=`inset(${36*k}% ${34*k}% ${36*k}% ${34*k}% round ${60*k}px)`  /* k = 1 - ease(progress) */",
+   "difficulty": 2,
+   "lib": [
+    "GSAP ScrollTrigger pin and scrub"
+   ],
+   "search": [
+    "scroll pin shrinking rounded image expands fullscreen gsap",
+    "clip-path inset round scroll scrub fullscreen reveal"
+   ],
+   "demo": 3,
+   "responsive": "Different fade values at max 760.",
+   "a11y": "Reduced motion shows the final state.",
+   "portkey": "Cover closed to open: the cover pill grows into the book.",
+   "shot": 3,
+   "box": [
+    4,
+    3,
+    91,
+    92
+   ]
+  },
+  {
+   "id": "H08",
+   "page": "home",
+   "section": "05 Projects",
+   "name": "Project cards with 'View' cursor and linen hover",
+   "kind": "interaction",
+   "trigger": "hover",
+   "what": "Lull House (21 dB), Pine Court (24 dB) are live links; Hollow Retreat and Stone Breath are 'coming' tiles.",
+   "spec": {
+    "cursor": "View pill (G08)",
+    "image": "linen WebGL (G03)",
+    "link": "view transition to case (G15)"
+   },
+   "difficulty": 2,
+   "lib": [
+    "see G03"
+   ],
+   "search": [
+    "project card hover cursor label view transition"
+   ],
+   "responsive": "Stack on phone; no linen on touch.",
+   "a11y": "Whole card is one link.",
+   "portkey": "Trip cards on the index page.",
+   "shot": 12,
+   "box": [
+    2,
+    0,
+    96,
+    72
+   ]
+  },
+  {
+   "id": "H09",
+   "page": "home",
+   "section": "Marquee",
+   "name": "Scroll-driven marquee 'A day, measured 06:10 to 23:40'",
+   "kind": "motion",
+   "trigger": "scroll",
+   "what": "A long line of text slides sideways as you scroll; it does not loop on a timer.",
+   "spec": {
+    "motion": "translateX 0 to -38% across the section's scroll range",
+    "attr": "data-marquee"
+   },
+   "code": "line.style.transform=`translateX(${-38*p}%)`",
+   "difficulty": 1,
+   "lib": [
+    "GSAP ScrollTrigger",
+    "CSS scroll-timeline"
+   ],
+   "search": [
+    "scroll linked horizontal marquee text"
+   ],
+   "responsive": "Same.",
+   "a11y": "Decorative repeat; real heading is separate.",
+   "portkey": "Ticker of place names across the foot of a page.",
+   "shot": 13,
+   "box": [
+    0,
+    39,
+    100,
+    21
+   ]
+  },
+  {
+   "id": "H10",
+   "page": "home",
+   "section": "06 A day at Lull House",
+   "name": "Time-of-day tabs: five times, image crossfade, dB tween",
+   "kind": "interaction",
+   "trigger": "scroll through pinned section, or click a time",
+   "what": "Pinned full-screen section. Heading 'A day at Lull House, measured.', a big dB number top right, and five time tabs along the bottom (06:10 Mist on the lake 31 dB; 09:00 Coffee, nothing else 34; 14:30 Wind in the pines 28; 19:00 After the rain 33; 23:40 Nothing at all 21). The photo cross-fades per time, a thin progress line runs over the tabs, and scrolling advances the state. Captured live in states 06:10, 09:00, 19:00 and 23:40.",
+   "spec": {
+    "pin": "[data-pin=400]",
+    "progress bar": "[data-day-bar] scaleX with scroll",
+    "state": "floor(progress * 5)",
+    "manual click": "dayLock stores scrollY so scroll does not fight the click",
+    "dB tween": "700ms cubic ease-out",
+    "event": "document 'tysha:day' updates cursor and badge",
+    "alt text": "swaps with state, only the active image has an alt",
+    "images": "lazy, loaded when the section is within 150% of viewport",
+    "data": "[time, dB, alt] triples: 06:10/31, 09:00/34, 14:30/28, 19:00/33, 23:40/21",
+    "a11y": "aria-pressed on buttons"
+   },
+   "code": "TYSHA.setDay=i=>{ imgs.forEach(im=>im.classList.toggle('on',+im.dataset.dayImg===i)); btns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dayBtn===i)); tween(db[i]); dispatchEvent(new CustomEvent('tysha:day',{detail:i})) }",
+   "difficulty": 2,
+   "lib": [
+    "GSAP ScrollTrigger pin",
+    "CSS scroll-snap alternative"
+   ],
+   "search": [
+    "scroll pinned stepper five states crossfade images",
+    "time of day image switch tabs scrollytelling"
+   ],
+   "demo": 14,
+   "responsive": "Vertical stacking on phone.",
+   "a11y": "Real buttons; state announced via aria-pressed.",
+   "portkey": "Day cards: Day 1 to Day 7 of the ride as tabs with a progress bar.",
+   "shot": 14,
+   "box": [
+    0,
+    87,
+    100,
+    13
+   ]
+  },
+  {
+   "id": "H11",
+   "page": "home",
+   "section": "07 Process",
+   "name": "Five-step process list",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "Numbered steps with durations and the dB at each step.",
+   "spec": {
+    "reveal": "G04"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "numbered process steps timeline layout"
+   ],
+   "responsive": "Single column.",
+   "a11y": "Ordered list semantic.",
+   "portkey": "How the trip works, five steps.",
+   "shot": 19,
+   "box": [
+    0,
+    22,
+    100,
+    58
+   ]
+  },
+  {
+   "id": "H12",
+   "page": "home",
+   "section": "08 Voices",
+   "name": "Two client quotes",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "Large serif quotes, blockquote with attribution.",
+   "spec": {
+    "reveal": "blockquote uses G04"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "large serif testimonial quotes layout"
+   ],
+   "responsive": "Stacks.",
+   "a11y": "blockquote and cite.",
+   "portkey": "Traveller notes.",
+   "shot": 20,
+   "box": [
+    0,
+    0,
+    100,
+    43
+   ]
+  },
+  {
+   "id": "H13",
+   "page": "home",
+   "section": "09 Studio in numbers",
+   "name": "Studio numbers: 12 / 38 / 6 / 0",
+   "kind": "motion",
+   "trigger": "in view",
+   "what": "Four big stats count up.",
+   "spec": {
+    "counters": "G07"
+   },
+   "difficulty": 1,
+   "lib": [
+    "CountUp.js"
+   ],
+   "search": [
+    "big numbers count up section"
+   ],
+   "responsive": "2x2.",
+   "a11y": "Final text present.",
+   "portkey": "Trip facts: km, days, castles, hills.",
+   "shot": 20,
+   "box": [
+    0,
+    44,
+    100,
+    56
+   ]
+  },
+  {
+   "id": "H14",
+   "page": "home",
+   "section": "10 Contact",
+   "name": "Contact: full-bleed image and Start a project button",
+   "kind": "interaction",
+   "trigger": "in view and submit",
+   "what": "Corrected from live capture: the contact section is a full-bleed night photo with 'Start with a quiet conversation.', a single 'Start a project' pill button and the note 'Three short steps, two minutes. We reply within two working days.' The form is not inline: the button opens the dialog (H15). The older note about an inline form came from source and does not match the live page.",
+   "spec": {
+    "validation": "name required; contact must match email or phone regex; errors shown inline, aria-invalid set, first bad field focused, summary announced",
+    "messages": "'Tell us your name, so we know who to answer.' / 'We need a phone or an email to reply.' / 'That doesn't look like a phone or an email.'",
+    "send": "button text 'Sending . 68 dB' counts down 3 dB every 70ms to 25 dB; 1600ms fake round-trip; aria-busy on form",
+    "success": "'Request TY-####  Received  25 dB', first-name thank-you, branch on plot answer",
+    "failure": "offline or 'fail' in region shows Try again",
+    "again": "reset and refocus"
+   },
+   "code": "const ok=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v)||/^\\+?[\\d\\s().-]{7,}$/.test(v)",
+   "difficulty": 2,
+   "lib": [
+    "none",
+    "react-hook-form if using React"
+   ],
+   "search": [
+    "accessible inline form validation aria-invalid vanilla",
+    "button progress label while sending"
+   ],
+   "responsive": "Single column.",
+   "a11y": "Excellent: live regions, focus to first error.",
+   "portkey": "Request-an-invite form with a stamp on success.",
+   "shot": 21,
+   "box": [
+    0,
+    21,
+    100,
+    79
+   ]
+  },
+  {
+   "id": "H15",
+   "page": "home",
+   "section": "Start a project (modal)",
+   "name": "Start a project dialog: step 1, where",
+   "kind": "interaction",
+   "trigger": "click Start a project",
+   "what": "Captured live. Opens with a vertical slab transition and a 'START' cursor label. Left: a photo 'Lake shore, blue hour / Measured inside: 25 dB'. Right: 'Start a project', step counter 01 / 03, Close, a segmented progress bar, the question 'Where would you like it quiet?', a required text field and four radios (House, Renovation, Retreat, Other), then a Next pill. Next with an empty field shows a gold focus ring and the hint 'Roughly where: a town, a region or a plot.'",
+   "spec": {
+    "element": "native dialog, class m, id start",
+    "steps": "1 Where would you like it quiet (text and kind radios House, Renovation, Retreat, Other); 2 How quiet should it be (slider 20-45 dB, default 25); 3 How do we reach you (name, email or phone, optional message)",
+    "slider": "role=slider, pointer capture, keys Arrow, PageUp/Down, Home, End; --p drives fill and thumb; wording by dB: 41+ A quiet living room, 36 A city flat at night, 31 A library reading room, 27 A whisper across the room, 24 A bedroom at night, 22 Snow falling outside, 20 Leaves, far away",
+    "transition": "m-step keyframe translate3d(dir*24px) to 0; --dir flips for back",
+    "side": "photo with m-breathe scale to 1.035; big dB number ties to slider",
+    "mobile": "bottom sheet with handle, grab to dismiss, transform .7s cubic-bezier(.32,.72,0,1)",
+    "submit": "m-send-bar progress, 1600ms mock; fail text 'The line is noisy: your request didn't reach us. Nothing is lost.'",
+    "done": "'It's quiet now.' with request id and summary list",
+    "a11y": "labelled by title, step headings take focus, status live region, ?modal=plain disables the photo"
+   },
+   "code": "dialog.showModal(); step.hidden=false; step.style.setProperty('--dir', next>cur?1:-1)",
+   "difficulty": 3,
+   "lib": [
+    "native dialog",
+    "Vaul (sheet)",
+    "Radix Dialog"
+   ],
+   "search": [
+    "multi step dialog slider native dialog showModal",
+    "accessible custom slider role slider pointer events",
+    "bottom sheet dialog drag to dismiss vanilla"
+   ],
+   "demo": null,
+   "responsive": "Becomes a bottom sheet under 1024px.",
+   "a11y": "Strong.",
+   "portkey": "'Request an invitation' flow: where from, which month, how to reach you.",
+   "shot": 24,
+   "box": [
+    42,
+    3,
+    56,
+    92
+   ]
+  },
+  {
+   "id": "H16",
+   "page": "home",
+   "section": "Footer",
+   "name": "Footer: clocks, wall image, wordmark, 'Now: 25 dB Welcome home.'",
+   "kind": "ui",
+   "trigger": "in view",
+   "what": "Closing area with two clocks, a wall photo, a giant wordmark SVG that is lazy-loaded, a privacy link, 'No trackers on this site' and an Awwwards nominee tab. Its four parts are listed separately because they repeat on every page: corner blocks (G24), credit (G25), photo wordmark (G26), legal row (G27).",
+   "spec": {
+    "wordmark": "SVG image href set from data-href on approach",
+    "clocks": "G21"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "giant footer wordmark architecture site"
+   ],
+   "responsive": "Wordmark scales to width.",
+   "a11y": "Wordmark has aria-label.",
+   "portkey": "Closing page: MRZ strip and a stamp.",
+   "shot": 22,
+   "box": [
+    0,
+    43,
+    100,
+    57
+   ]
+  },
+  {
+   "id": "H17",
+   "page": "home",
+   "section": "Layout helpers",
+   "name": "Vertical axis line, floating images, zoom",
+   "kind": "motion",
+   "trigger": "scroll",
+   "what": "Seen live: a thin vertical axis line runs down the centre of every section, passing behind text and images. Floating and zoom helpers are described from source.",
+   "spec": {
+    "float factor": ".35 at 760px and below, .5 below 1440px, 1 above",
+    "axis": "line with gradient mask so it fades behind content",
+    "zoom": "scale 1.25 to 1 over the section"
+   },
+   "code": "el.style.transform=`translateY(${(p-.5)*dist*factor}px)`",
+   "difficulty": 1,
+   "lib": [
+    "GSAP ScrollTrigger",
+    "Locomotive data-speed"
+   ],
+   "search": [
+    "parallax data-speed vanilla intersection observer",
+    "vertical line background masked behind content"
+   ],
+   "responsive": "Reduced factor on small screens.",
+   "a11y": "Decorative.",
+   "portkey": "Light parallax on passport photos.",
+   "shot": 2,
+   "box": [
+    40,
+    6,
+    3,
+    80
+   ]
+  },
+  {
+   "id": "H18",
+   "page": "home",
+   "section": "Every section",
+   "name": "Section label strip: number, name, dB (every section of every page)",
+   "kind": "interaction",
+   "trigger": "scroll",
+   "what": "Seen live on every section of every page: a thin mono strip across the top of each section with a number and name on the left ('01 / 10 - Statement', '01 - The brief', '03 - Starting point') and a right-hand note: on the home page the dB of that section (62, 55, 49...), on case pages a fact ('Bedroom - 41 to 31 dB', '24 dB at night', 'The first night'), on Method and Privacy a short phrase ('08 to 25 dB', '0 trackers'). Same component everywhere; only the text changes. The text scrambles in when it arrives (G06) and the home page version drives the page dB (G13). Dashed boxes mark every place it appears.",
+   "spec": {
+    "left": "number + name, mono, uppercase",
+    "right": "dB or short fact",
+    "rule": "a thin hairline sits under or beside it at section start",
+    "motion": "scramble (G06); on home also sets page dB (G13)"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "intersection observer current section indicator header"
+   ],
+   "responsive": "All.",
+   "a11y": "aria-hidden.",
+   "portkey": "Header shows the current leaf name.",
+   "shot": 2,
+   "box": [
+    1,
+    14,
+    98,
+    3.2
+   ],
+   "also": [
+    {
+     "shot": 5,
+     "box": [
+      1,
+      70,
+      98,
+      3
+     ],
+     "label": "02 / 10 Measured"
+    },
+    {
+     "shot": 7,
+     "box": [
+      1,
+      6,
+      98,
+      3
+     ],
+     "label": "03 / 10 Method"
+    },
+    {
+     "shot": 9,
+     "box": [
+      1,
+      36,
+      98,
+      3
+     ],
+     "label": "04 / 10 Location"
+    },
+    {
+     "shot": 11,
+     "box": [
+      1,
+      9,
+      98,
+      3
+     ],
+     "label": "05 / 10 Projects"
+    },
+    {
+     "shot": 13,
+     "box": [
+      1,
+      64,
+      98,
+      3
+     ],
+     "label": "06 / 10 Lull House"
+    },
+    {
+     "shot": 19,
+     "box": [
+      1,
+      23,
+      98,
+      3
+     ],
+     "label": "07 / 10 Process"
+    },
+    {
+     "shot": 19,
+     "box": [
+      1,
+      83,
+      98,
+      3
+     ],
+     "label": "08 / 10 Voices"
+    },
+    {
+     "shot": 20,
+     "box": [
+      1,
+      46,
+      98,
+      3
+     ],
+     "label": "09 / 10 Studio"
+    },
+    {
+     "shot": 21,
+     "box": [
+      1,
+      23,
+      98,
+      3
+     ],
+     "label": "10 / 10 Contact"
+    },
+    {
+     "shot": 29,
+     "box": [
+      1,
+      61,
+      98,
+      3
+     ],
+     "label": "In progress"
+    },
+    {
+     "shot": 30,
+     "box": [
+      1,
+      34,
+      98,
+      3
+     ],
+     "label": "Your plot"
+    },
+    {
+     "shot": 32,
+     "box": [
+      1,
+      14,
+      98,
+      3
+     ],
+     "label": "01 The brief"
+    },
+    {
+     "shot": 32,
+     "box": [
+      1,
+      84,
+      98,
+      3
+     ],
+     "label": "02 The plot"
+    },
+    {
+     "shot": 34,
+     "box": [
+      1,
+      22,
+      98,
+      3
+     ],
+     "label": "03 The form"
+    },
+    {
+     "shot": 35,
+     "box": [
+      1,
+      34,
+      98,
+      3
+     ],
+     "label": "04 The plan"
+    },
+    {
+     "shot": 36,
+     "box": [
+      1,
+      50,
+      98,
+      3
+     ],
+     "label": "05 Materials"
+    },
+    {
+     "shot": 38,
+     "box": [
+      1,
+      77,
+      98,
+      3
+     ],
+     "label": "06 Measured"
+    },
+    {
+     "shot": 40,
+     "box": [
+      1,
+      8,
+      98,
+      3
+     ],
+     "label": "Next: Pine Court"
+    },
+    {
+     "shot": 40,
+     "box": [
+      1,
+      73,
+      98,
+      3
+     ],
+     "label": "07 Your plot"
+    },
+    {
+     "shot": 41,
+     "box": [
+      1,
+      12,
+      98,
+      3
+     ],
+     "label": "07 Your plot"
+    },
+    {
+     "shot": 43,
+     "box": [
+      1,
+      14,
+      98,
+      3
+     ],
+     "label": "01 The brief"
+    },
+    {
+     "shot": 43,
+     "box": [
+      1,
+      85,
+      98,
+      3
+     ],
+     "label": "02 The slope"
+    },
+    {
+     "shot": 45,
+     "box": [
+      1,
+      42,
+      98,
+      3
+     ],
+     "label": "03 The houses"
+    },
+    {
+     "shot": 46,
+     "box": [
+      1,
+      60,
+      98,
+      3
+     ],
+     "label": "04 Materials"
+    },
+    {
+     "shot": 47,
+     "box": [
+      1,
+      79,
+      98,
+      3
+     ],
+     "label": "05 Measured"
+    },
+    {
+     "shot": 49,
+     "box": [
+      1,
+      80,
+      98,
+      3
+     ],
+     "label": "Next: Lull House"
+    },
+    {
+     "shot": 49,
+     "box": [
+      1,
+      56,
+      98,
+      3
+     ],
+     "label": "06 Your plot"
+    },
+    {
+     "shot": 50,
+     "box": [
+      1,
+      12,
+      98,
+      3
+     ],
+     "label": "06 Your plot"
+    },
+    {
+     "shot": 52,
+     "box": [
+      1,
+      14,
+      98,
+      3
+     ],
+     "label": "01 Five steps"
+    },
+    {
+     "shot": 54,
+     "box": [
+      1,
+      49,
+      98,
+      3
+     ],
+     "label": "02 The promise"
+    },
+    {
+     "shot": 54,
+     "box": [
+      1,
+      27,
+      98,
+      3
+     ],
+     "label": "03 Starting point"
+    },
+    {
+     "shot": 57,
+     "box": [
+      1,
+      14,
+      98,
+      3
+     ],
+     "label": "01 Seven short answers"
+    },
+    {
+     "shot": 56,
+     "box": [
+      1,
+      95,
+      98,
+      3
+     ],
+     "label": "Updated / no cookies / 0 trackers"
+    }
+   ]
+  },
+  {
+   "id": "H19",
+   "page": "home",
+   "section": "Start a project (dialog)",
+   "name": "Dialog step 2: dB slider with live wording",
+   "kind": "interaction",
+   "trigger": "click Next in the dialog",
+   "what": "Captured live: 'How quiet should it be?' with a huge '25 dB' and a caption 'A bedroom at night' that changes with the slider. The slider runs from '20 dB - quieter' to '45 dB - louder'. A back arrow replaces the step label and the progress bar fills to two thirds.",
+   "spec": {
+    "range": "20 to 45 dB, default 25",
+    "wording (from source)": "41+ A quiet living room, 36 A city flat at night, 31 A library reading room, 27 A whisper across the room, 24 A bedroom at night, 22 Snow falling outside, 20 Leaves, far away",
+    "a11y": "role=slider, keys Arrow, PageUp/Down, Home, End"
+   },
+   "difficulty": 2,
+   "lib": [
+    "none needed",
+    "Radix Slider"
+   ],
+   "search": [
+    "custom range slider pointer capture accessible vanilla",
+    "slider value changes caption text"
+   ],
+   "shot": 26,
+   "box": [
+    42,
+    22,
+    56,
+    28
+   ]
+  },
+  {
+   "id": "H20",
+   "page": "home",
+   "section": "Start a project (dialog)",
+   "name": "Dialog step 3: contact form and privacy line",
+   "kind": "interaction",
+   "trigger": "click Next in the dialog",
+   "what": "Captured live: 'How do we reach you?' with Name, Email or phone and an optional 'Anything else' (placeholder 'The road you hear, the view you keep'), a Send pill and the line 'By sending, you agree to our privacy notice. We reply within two working days.' Focus lands in the Name field with a visible ring.",
+   "spec": {
+    "fields": "Name, Email or phone, Anything else (optional)",
+    "send": "button text Send; sending state described in source (dB countdown)",
+    "link": "privacy notice opens /privacy/"
+   },
+   "difficulty": 2,
+   "lib": [
+    "none needed",
+    "react-hook-form if using React"
+   ],
+   "search": [
+    "multi-step modal form accessible focus first field",
+    "button progress label while sending"
+   ],
+   "shot": 27,
+   "box": [
+    42,
+    22,
+    56,
+    48
+   ]
+  },
+  {
+   "id": "H21",
+   "page": "home",
+   "section": "Start a project (dialog)",
+   "name": "Cursor label that follows the pointer (START, NEXT)",
+   "kind": "motion",
+   "trigger": "pointer over dialog buttons",
+   "what": "Captured live: a small cream pill with mono text (START, NEXT) trails the pointer near buttons, instead of the usual cursor. It is the label variant of the custom cursor (G08).",
+   "spec": {
+    "where seen": "next to the pointer over Renovation radio (START) and Next (NEXT)"
+   },
+   "difficulty": 2,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "custom cursor label follows mouse vanilla js lerp"
+   ],
+   "shot": 25,
+   "box": [
+    40,
+    88,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "P01",
+   "page": "projects",
+   "section": "Hero",
+   "name": "Huge 'Projects' title on black",
+   "kind": "ui",
+   "trigger": "load",
+   "what": "Type-led hero: giant serif 'Projects', a strap line 'Four houses, measured. Two you can enter.', and a thin strip of facts.",
+   "spec": {
+    "type": "fluid, clamp-based",
+    "background": "black"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "oversized serif title hero black minimal"
+   ],
+   "responsive": "Scales with vw.",
+   "a11y": "H1.",
+   "portkey": "Index title 'Journeys'.",
+   "shot": 28,
+   "box": [
+    1,
+    3,
+    42,
+    15
+   ]
+  },
+  {
+   "id": "P02",
+   "page": "projects",
+   "section": "Cards",
+   "name": "Two staggered large cards with parallax",
+   "kind": "motion",
+   "trigger": "scroll and hover",
+   "what": "Lull House 21 dB and Pine Court 24 dB sit in an offset two-column stagger. Images float at different speeds; hover shows the View cursor and the linen effect.",
+   "spec": {
+    "layout": "second card offset downward",
+    "float": "H17",
+    "cursor": "G08",
+    "linen": "G03",
+    "transition": "G15"
+   },
+   "difficulty": 2,
+   "lib": [
+    "GSAP ScrollTrigger"
+   ],
+   "search": [
+    "staggered two column cards offset layout parallax"
+   ],
+   "responsive": "Single column on phone.",
+   "a11y": "Card is one link.",
+   "portkey": "Two trip cards.",
+   "shot": 28,
+   "box": [
+    1,
+    45,
+    97,
+    55
+   ]
+  },
+  {
+   "id": "P03",
+   "page": "projects",
+   "section": "In progress",
+   "name": "In-progress cases grid",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "Captured live: Hollow Retreat (22 dB, 30 min to Olsztyn, Lake shore Masuria, 2025, 118 m2, 'Case - coming 2027') and Stone Breath (in progress, Hillside house Transcarpathia, 2026, 'Case - coming 2028') as non-link tiles. The header strip reads 'In progress ... Cases 02 2027 and 2028'.",
+   "spec": {
+    "state": "no hover linen; labelled Coming"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "coming soon project tiles"
+   ],
+   "responsive": "Stack.",
+   "a11y": "Not links.",
+   "portkey": "Future trips.",
+   "shot": 29,
+   "box": [
+    0,
+    60,
+    98,
+    40
+   ]
+  },
+  {
+   "id": "P04",
+   "page": "projects",
+   "section": "Note and CTA",
+   "name": "Publishing rule note and 'Start your own' CTA",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "Captured live: a note explaining that a case is published only after the house has been lived in for a year ('We publish a case after the first full year of living in the house...'), then a 'Start a project' CTA bar, then the footer.",
+   "spec": {
+    "cta": "opens H15"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "trust note before CTA"
+   ],
+   "responsive": "Stack.",
+   "a11y": "Button.",
+   "portkey": "Invite note: 'by invitation only'.",
+   "shot": 30,
+   "box": [
+    0,
+    0,
+    100,
+    60
+   ]
+  },
+  {
+   "id": "L01",
+   "page": "lull",
+   "section": "Hero",
+   "name": "Case hero: name, tagline and facts strip",
+   "kind": "motion",
+   "trigger": "arrive from the card (view transition)",
+   "what": "Captured live: full-bleed forest photo, big serif 'Lull House', tagline 'A house that listens to the forest.', 'Yavoriv forest, 2025, 160 m2, private house', and a mono facts strip along the bottom (29 dB a day, on average; 30 min to Lviv; 1.2 km to the nearest road; 01 / 02 cases).",
+   "spec": {
+    "title": "view-transition-name case-title, fades in .5s delay .55s",
+    "image": "view-transition-name lull-house"
+   },
+   "difficulty": 2,
+   "lib": [
+    "native View Transitions API"
+   ],
+   "search": [
+    "case study hero shared element view transition"
+   ],
+   "shot": 31,
+   "box": [
+    2,
+    66,
+    96,
+    30
+   ]
+  },
+  {
+   "id": "L02",
+   "page": "lull",
+   "section": "01 The brief",
+   "name": "The brief: one sentence that fades from dark to grey",
+   "kind": "motion",
+   "trigger": "scroll in view",
+   "what": "Captured live: label '01 - The brief' with the family details, a large serif statement 'They asked for one thing: to sleep without earplugs.' where the second half is set in a lighter grey, plus a short paragraph about a family of four on a tram line with 41 dB nights.",
+   "spec": {
+    "layout": "two columns, statement left, story right",
+    "accent": "second clause in muted colour"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "two-tone heading statement editorial layout"
+   ],
+   "shot": 32,
+   "box": [
+    0,
+    17,
+    100,
+    62
+   ]
+  },
+  {
+   "id": "L03",
+   "page": "lull",
+   "section": "02 The plot",
+   "name": "Plot: aerial photo with three counters (1.2 km, 24 dB, 41 dB)",
+   "kind": "interaction",
+   "trigger": "scroll in view",
+   "what": "Captured live: 'We listened for seven days before we said yes.' beside an aerial photo (SILENCE_AUDIT_DAY_04.JPG), then a row of three count-up numbers: 1.2 km to the nearest road, 24 dB average night, 41 dB loudest sound (a woodpecker).",
+   "spec": {
+    "counters": "G07, 41 is the end value",
+    "image caption": "file name and a time stamp"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "count up numbers on scroll vanilla"
+   ],
+   "shot": 33,
+   "box": [
+    0,
+    0,
+    100,
+    78
+   ]
+  },
+  {
+   "id": "L04",
+   "page": "lull",
+   "section": "03 The form",
+   "name": "The form: aerial render beside a pencil plan",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: 'Turned away from the road.' with a paragraph on the long low travertine house, the walled courtyard with a single pine, rammed-earth walls 60 cm thick, plus two images: an aerial of the house and a pencil plan on paper.",
+   "spec": {
+    "images": "aerial photo + hand-drawn plan"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "architecture case study aerial and sketch side by side"
+   ],
+   "shot": 34,
+   "box": [
+    0,
+    25,
+    100,
+    75
+   ]
+  },
+  {
+   "id": "L05",
+   "page": "lull",
+   "section": "04 The plan",
+   "name": "The plan: four rooms from loud to quiet",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: 'Loud at the door, quiet at the core.' and a ruled list of four rooms (Entrance and courtyard; The glass hall; Quiet room; Main bedroom), each with a short description, a dB figure with day or night, and a thumbnail. Dividers draw between rows.",
+   "spec": {
+    "rows": "4, each name + text + dB + thumbnail",
+    "pattern": "ruled list with right-aligned meta"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "ruled list rows with thumbnails minimal"
+   ],
+   "shot": 35,
+   "box": [
+    0,
+    30,
+    100,
+    70
+   ]
+  },
+  {
+   "id": "L06",
+   "page": "lull",
+   "section": "05 Materials",
+   "name": "Materials: four cards on black",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: dark section 'Materials that absorb, not echo.' with four image cards: Rammed earth (60 cm of local clay), Larch and wool (larch ceilings soften the room, wool fills every partition), Travertine (floors, the corridor and the courtyard), Triple glazing (acoustic laminated glass on the forest side).",
+   "spec": {
+    "grid": "2 x 2 image cards",
+    "captions": "title + one line"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "material cards grid dark section architecture"
+   ],
+   "shot": 37,
+   "box": [
+    0,
+    0,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "L07",
+   "page": "lull",
+   "section": "06 Measured",
+   "name": "Measured: 41 dB then 21 dB with a night photo",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: two big numbers on cream (41 'Their old bedroom, above a tram line' and 21 'The new one, measured with the family') over a full-width night living-room photo.",
+   "spec": {
+    "numbers": "count-up G07"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "before and after big numbers comparison"
+   ],
+   "shot": 39,
+   "box": [
+    0,
+    0,
+    100,
+    45
+   ]
+  },
+  {
+   "id": "L08",
+   "page": "lull",
+   "section": "07 Your plot",
+   "name": "Next case and Start a project",
+   "kind": "interaction",
+   "trigger": "click",
+   "what": "Captured live: a large next-case block (Pine Court photo and title with the same view transition), then '07 - Your plot' with 'Start a project' and 'All projects'.",
+   "spec": {
+    "transition": "G15"
+   },
+   "difficulty": 1,
+   "lib": [
+    "native View Transitions API"
+   ],
+   "search": [
+    "next project link big case study"
+   ],
+   "shot": 40,
+   "box": [
+    0,
+    0,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "N01",
+   "page": "pine",
+   "section": "Hero",
+   "name": "Case hero: Pine Court",
+   "kind": "motion",
+   "trigger": "arrive from the card",
+   "what": "Captured live: full-bleed photo of three travertine houses on a pine slope, serif 'Pine Court', tagline 'Three houses, one family, three silences.', 'Pine slope above a lake, 2025, 3 x 96 m2, a family compound', facts strip (24 dB inside, on average; 20 min to Lviv; 40 m between the houses; 02 / 02 cases).",
+   "spec": {
+    "same engine as Lull House hero": "view transition + fade-in title"
+   },
+   "difficulty": 2,
+   "lib": [
+    "native View Transitions API"
+   ],
+   "search": [
+    "case study hero shared element view transition"
+   ],
+   "shot": 42,
+   "box": [
+    2,
+    66,
+    96,
+    30
+   ]
+  },
+  {
+   "id": "N02",
+   "page": "pine",
+   "section": "01 The brief",
+   "name": "The brief: one family, three houses",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: 'One family, three houses, and nobody hears anybody.' (second half in muted grey) with the family note 'Parents, two grown children, guests' and a paragraph on three small houses instead of one large one.",
+   "spec": {
+    "pattern": "same two-tone statement layout as Lull House"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "two-tone heading statement editorial layout"
+   ],
+   "shot": 43,
+   "box": [
+    0,
+    17,
+    100,
+    62
+   ]
+  },
+  {
+   "id": "N03",
+   "page": "pine",
+   "section": "02 The slope",
+   "name": "The slope: aerial photo and three counters",
+   "kind": "interaction",
+   "trigger": "scroll in view",
+   "what": "Captured live: 'We placed the houses by ear.' beside an aerial of the slope (SLOPE_FROM_ABOVE.JPG, 3 houses, 1 path), then three count-ups: 40 m between the houses, 31 dB on the path by day, 24 dB inside on average.",
+   "spec": {
+    "counters": "G07"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "count up numbers on scroll vanilla"
+   ],
+   "shot": 44,
+   "box": [
+    0,
+    0,
+    100,
+    80
+   ]
+  },
+  {
+   "id": "N04",
+   "page": "pine",
+   "section": "03 The houses",
+   "name": "The houses: small, tall, turned away",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: 'Small, tall, turned away.' with the story of a travertine cube with a larch wing, plus a large interior photo; label '03 - The houses' and a note about each house having two floors.",
+   "spec": {
+    "section is absent on Lull House": "Pine Court has houses and slope; Lull House has plot, form, plan"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "architecture case study house description with photo"
+   ],
+   "shot": 45,
+   "box": [
+    0,
+    40,
+    100,
+    60
+   ]
+  },
+  {
+   "id": "N05",
+   "page": "pine",
+   "section": "04 Materials",
+   "name": "Materials: what the slope already had",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: dark section 'What the slope already had.' with a paragraph (travertine for walls, larch for wings and ceilings, dry-stone walls to hold the terraces, gravel paths) and a large detail photo.",
+   "spec": {
+    "layout": "text left, tall image right"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "materials section text and tall image architecture"
+   ],
+   "shot": 46,
+   "box": [
+    0,
+    60,
+    100,
+    40
+   ]
+  },
+  {
+   "id": "N06",
+   "page": "pine",
+   "section": "05 Measured",
+   "name": "Each house, its own number",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: 'Each house, its own number.' with four ruled rows: The parents' house, The children's house, The guest house, The path between, each with a one-line description and a dB figure with day or night.",
+   "spec": {
+    "rows": "4 ruled rows with dB at right"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "ruled list rows minimal architecture"
+   ],
+   "shot": 48,
+   "box": [
+    0,
+    0,
+    100,
+    60
+   ]
+  },
+  {
+   "id": "N07",
+   "page": "pine",
+   "section": "06 Next case",
+   "name": "Next case (Lull House) and Start a project",
+   "kind": "interaction",
+   "trigger": "click",
+   "what": "Captured live: a big link to Lull House using the same transition, then '06 - Your plot' with 'Start a project' and 'All projects', then the footer with the stone-wall TYSHA wordmark.",
+   "spec": {
+    "transition": "G15"
+   },
+   "difficulty": 1,
+   "lib": [
+    "native View Transitions API"
+   ],
+   "search": [
+    "next project link big case study"
+   ],
+   "shot": 49,
+   "box": [
+    0,
+    0,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "M01",
+   "page": "method",
+   "section": "Hero",
+   "name": "Split hero: dark left, photo right, 'Method' across both",
+   "kind": "ui",
+   "trigger": "load",
+   "what": "Corrected from live capture: the left half is black with the strap 'Silence is not luck. It is a process with five steps and one number at the end.' and the right half is a misty hills photo with a person beside a tripod. 'Method' is one cream word set large across the bottom of both halves; it does not change colour at the seam.",
+   "spec": {
+    "technique": "one large heading over a two-column split, a single colour; no blend mode needed"
+   },
+   "difficulty": 2,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "split screen hero giant heading across two halves"
+   ],
+   "responsive": "Stacks.",
+   "a11y": "H1.",
+   "portkey": "Cover with two-tone seam.",
+   "shot": 51,
+   "box": [
+    0,
+    60,
+    55,
+    38
+   ]
+  },
+  {
+   "id": "M02",
+   "page": "method",
+   "section": "01 Five steps",
+   "name": "Five steps with duration and dB step",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: '01 - Five steps' with 'From a plot to the first quiet night.' and numbered rows, each with a name, a paragraph, a duration, a dB step and a thumbnail: 01 Silence audit (7 days), 02 Concept, 03 Design and acoustics, then on the next screen 04 Construction and 05 The first night (1 night).",
+   "spec": {
+    "reveal": "G04"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "process steps with durations table layout"
+   ],
+   "responsive": "Single column.",
+   "a11y": "Ordered list.",
+   "portkey": "Booking steps.",
+   "shot": 52,
+   "box": [
+    0,
+    16,
+    100,
+    84
+   ]
+  },
+  {
+   "id": "M03",
+   "page": "method",
+   "section": "02 The promise",
+   "name": "Contractual promise: 25 dB",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "Captured live: dark section '02 - The promise' with the statement '25 dB or less in every bedroom. Written in the contract.' (second sentence muted), followed by the clause 'If the number is higher: we fix it at our cost. The measurement is done together with you, on the first night, in the bedroom.'",
+   "spec": {
+    "reveal": "G04"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "big promise statement section"
+   ],
+   "responsive": "Stack.",
+   "a11y": "Plain.",
+   "portkey": "What is included.",
+   "shot": 53,
+   "box": [
+    0,
+    50,
+    100,
+    50
+   ]
+  },
+  {
+   "id": "M04",
+   "page": "method",
+   "section": "03 Starting point",
+   "name": "Pricing rows",
+   "kind": "content",
+   "trigger": "in view",
+   "what": "Captured live: '03 - Starting point' with 'What it costs to begin.' and three ruled rows: Silence audit, Architecture and acoustics, Construction supervision, each with a price note at right (supervision is by agreement).",
+   "spec": {
+    "layout": "label, description, price row"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "pricing rows minimal editorial"
+   ],
+   "responsive": "Stack.",
+   "a11y": "Definition-list like.",
+   "portkey": "Price page.",
+   "shot": 54,
+   "box": [
+    0,
+    20,
+    100,
+    60
+   ]
+  },
+  {
+   "id": "M05",
+   "page": "method",
+   "section": "CTA",
+   "name": "Book a silence audit CTA",
+   "kind": "interaction",
+   "trigger": "click",
+   "what": "Pill button that opens the Start a project dialog.",
+   "spec": {
+    "cursor": "Next or label via data-cursor"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none"
+   ],
+   "search": [
+    "cta pill button"
+   ],
+   "responsive": "Full-width on phone.",
+   "a11y": "Button.",
+   "portkey": "Request an invite.",
+   "shot": 55,
+   "box": [
+    0,
+    0,
+    100,
+    45
+   ]
+  },
+  {
+   "id": "V01",
+   "page": "privacy",
+   "section": "Hero",
+   "name": "Privacy hero: giant title and the zero-strip",
+   "kind": "ui",
+   "trigger": "load",
+   "what": "Captured live: black page with the same header, a giant serif 'Privacy.', the strap 'What we keep, why, and for how long. Short, like everything we write.' and a bottom strip 'Updated 4 November 2026 - 0 cookies - 0 analytics - 0 trackers'.",
+   "spec": {
+    "type": "fluid serif title like Projects"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "giant serif title minimal legal page"
+   ],
+   "shot": 56,
+   "box": [
+    0,
+    40,
+    100,
+    60
+   ]
+  },
+  {
+   "id": "V02",
+   "page": "privacy",
+   "section": "01 Seven short answers",
+   "name": "Seven short answers list",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: a ruled list of numbered rows, left label and right paragraph: 01 What we collect (only what you type in the Start a project form, nothing else, no cookies or analytics), 02 Why, 03 Who sees it (the two partners and the acoustic engineer, messages stored by an email provider inside the EU).",
+   "spec": {
+    "pattern": "label left, paragraph right, hairline between"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "legal page ruled list two columns minimal"
+   ],
+   "shot": 57,
+   "box": [
+    0,
+    10,
+    100,
+    90
+   ]
+  },
+  {
+   "id": "V03",
+   "page": "privacy",
+   "section": "04 to 07",
+   "name": "How long, your rights, this browser, who we are",
+   "kind": "content",
+   "trigger": "scroll",
+   "what": "Captured live: 04 How long (twelve months after the last conversation); 05 Your rights (demonstration site, nothing is stored, data leaves your browser nowhere); 06 This browser (lists the exact storage keys: tysha-quiet in local storage; tysha-pre, tysha-sound, tysha-pos and tysha-vt in session storage; old tysha-cursor is deleted if found); 07 Who we are (an imagined bureau, concept project).",
+   "spec": {
+    "storage keys": "tysha-quiet (local); tysha-pre, tysha-sound, tysha-pos:, tysha-vt (session)"
+   },
+   "difficulty": 1,
+   "lib": [
+    "none needed"
+   ],
+   "search": [
+    "privacy page lists browser storage keys honestly"
+   ],
+   "shot": 58,
+   "box": [
+    0,
+    40,
+    100,
+    60
+   ]
+  }
+ ]
+}

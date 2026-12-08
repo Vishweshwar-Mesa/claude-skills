@@ -1,0 +1,5 @@
+.demo{margin-top:6px;height:170px;border-radius:8px;overflow:hidden;position:relative;background:#111;color:#E9E4DA;font-family:ui-monospace,Menlo,monospace}
+.demo .abs{position:absolute}
+.demo .cap{position:absolute;left:8px;bottom:6px;font-size:11px;color:#B9B2A2}
+.demo canvas{display:block;width:100%;height:100%}
+.demo .snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:44px;padding:0 18px;border:1px solid #E9E4DA;background:transparent;color:#E9E4DA;border-radius:22px;font:inherit;cursor:pointer}

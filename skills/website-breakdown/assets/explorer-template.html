@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#F5F1E8;--panel:#FFFFFF;--ink:#1B1A17;--mute:#5E584D;--line:#D9D2C2;--acc:#8A2A3B;--accInk:#FFFFFF;--hl:rgba(138,42,59,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--panel:#1C1B19;--ink:#EDE8DC;--mute:#B4AC9B;--line:#34312B;--acc:#E8A5B1;--accInk:#1B1A17;--hl:rgba(232,165,177,.2)}}
+:root[data-theme="dark"]{--bg:#121110;--panel:#1C1B19;--ink:#EDE8DC;--mute:#B4AC9B;--line:#34312B;--acc:#E8A5B1;--accInk:#1B1A17;--hl:rgba(232,165,177,.2)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit}
+header{max-width:1500px;margin:0 auto;padding:12px 24px 4px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:20px;line-height:1.2}
+.sub{margin:4px 0 0;color:var(--mute);max-width:860px;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+dialog .sub{display:block;-webkit-line-clamp:unset}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);border-radius:22px;cursor:pointer}
+.btn.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.btn:focus-visible,.row:focus-visible,.spot:focus-visible,.tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1500px;margin:0 auto;padding:8px 24px 24px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:20px;align-items:start}
+.left,.right{position:sticky;top:8px;height:calc(100vh - 84px);min-height:520px;display:flex;flex-direction:column;min-height:0}
+.right #list{flex:1 1 auto;overflow:auto;min-height:0;padding-right:4px}
+.right .filters{margin:0 0 10px;flex:none;flex-wrap:wrap;gap:6px}
+.right .chip{min-height:30px;padding:0 10px;font-size:12px}
+.right .filters input[type=search]{flex:1 1 100%}
+@media (max-width:980px){main{grid-template-columns:1fr}.left,.right{position:static;height:auto}.right #list{overflow:visible}.stage{height:60vh!important;flex:none!important}.card{height:auto!important;max-height:none!important;flex:none!important}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--panel);border-radius:20px;cursor:pointer;font-size:14px}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.stage{position:relative;border:1px solid var(--line);border-radius:10px;overflow:auto;background:#000;line-height:0;flex:1 1 56%;min-height:0}
+.shotwrap{position:relative;overflow:hidden;border-bottom:3px solid var(--acc)}
+.slab{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font:500 11px/1 ui-monospace,Menlo,monospace;padding:5px 8px;border-radius:10px;pointer-events:none}
+.stage img{width:100%;height:auto;display:block}
+.spot{position:absolute;border:2px solid var(--acc);border-radius:4px;background:transparent;cursor:pointer;padding:0;transition:background .15s}
+.spot:hover{background:var(--hl)}
+.spot.also{border-style:dashed}
+.spot.on{background:transparent;border-width:3px;border-color:#FFD23F;box-shadow:0 0 0 9999px rgba(0,0,0,.55);animation:pulse 1.2s ease-in-out 3;z-index:2}
+.spot.on .pin{background:#FFD23F;color:#111}
+@keyframes pulse{50%{box-shadow:0 0 0 9999px rgba(0,0,0,.4),0 0 0 6px rgba(255,210,63,.6)}}
+.spot .pin{position:absolute;left:-2px;top:-2px;transform:translate(-30%,-30%);min-width:26px;height:22px;border-radius:11px;background:var(--acc);color:var(--accInk);font:600 11px/22px ui-monospace,Menlo,monospace;text-align:center;padding:0 6px}
+.hint{margin:8px 0 0;color:var(--mute);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+.filters input[type=search]{flex:1 1 200px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;font:inherit}
+.chip{min-height:34px;padding:0 12px;border:1px solid var(--line);background:var(--panel);border-radius:17px;cursor:pointer;font-size:13px}
+.chip[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.list{display:flex;flex-direction:column;gap:6px}
+.sech{margin:14px 0 2px;font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center;min-height:46px;padding:6px 12px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer}
+.row:hover,.row.on{border-color:var(--acc)}
+.row input{width:20px;height:20px;accent-color:var(--acc);flex:none;cursor:pointer}
+.row .id{flex:none;font:600 11px ui-monospace,Menlo,monospace;color:var(--acc);min-width:34px}
+.row .nm{flex:1;font-size:14px;line-height:1.35}
+.row .k{flex:none;font:500 11px ui-monospace,Menlo,monospace;color:var(--mute)}
+.row .d{flex:none;font:500 11px ui-monospace,Menlo,monospace;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;flex:1 1 44%;min-height:0;overflow:auto;margin-top:10px}
+.card h2{margin:0 0 2px;font-size:18px;line-height:1.3}
+.meta{font:500 12px ui-monospace,Menlo,monospace;color:var(--mute)}
+.lab{margin:14px 0 4px;font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.card p{margin:0}
+table.spec{width:100%;border-collapse:collapse;font-size:13px}
+table.spec td{padding:4px 8px 4px 0;border-top:1px solid var(--line);vertical-align:top}
+table.spec td:first-child{white-space:nowrap;color:var(--mute);width:1%;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+pre{margin:0;padding:10px 12px;background:#0E0E10;color:#E9E4DA;border-radius:8px;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.demo{height:170px;border-radius:8px;overflow:hidden;position:relative;background:#111;color:#E9E4DA}
+.nodemo{height:170px;border-radius:8px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;padding:0 20px;text-align:center}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{padding:2px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mute)}
+a.s{color:var(--acc)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);width:min(720px,94vw);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog textarea{width:100%;height:340px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,Menlo,monospace}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+__DEMOCSS__
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="ttl"></h1>
+    <p class="sub" id="sum"></p>
+  </div>
+  <div class="bar">
+    <button class="btn" id="theme" type="button">Theme</button>
+    <button class="btn pri" id="brief" type="button">Selected: 0 &middot; Build brief</button>
+  </div>
+</header>
+<main>
+  <section class="left" aria-label="Site screens and description">
+    <div class="tabs" role="tablist" id="tabs" style="flex:none"></div>
+    <div id="stnote" class="hint" role="status" style="min-height:20px;margin:0 0 6px;flex:none"></div>
+    <div class="stage" id="stage" tabindex="0" aria-label="Scrollable screenshots of the site"></div>
+    <div class="card" id="detail" aria-label="Description"></div>
+  </section>
+  <aside class="right" aria-label="Items">
+    <div class="filters" id="filters"></div>
+    <div class="list" id="list"></div>
+  </aside>
+</main>
+<dialog id="dlg" aria-labelledby="dh">
+  <h2 id="dh" style="margin:0 0 6px">Replication brief</h2>
+  <p class="sub" style="margin:0 0 10px">Copy this into Claude. It lists what you picked and asks Claude to search for libraries, prompts and techniques and write a build prompt.</p>
+  <textarea id="ta" readonly></textarea>
+  <div class="bar" style="margin-top:10px"><button class="btn pri" id="copy" type="button">Copy</button><button class="btn" id="json" type="button">Copy selected as JSON</button><button class="btn" id="close" type="button">Close</button></div>
+</dialog>
+<script>
+const INV=__INVENTORY__;
+const SHOTS=__SHOTS__;
+__DEMOJS__
+(function(){
+var $=function(s){return document.querySelector(s)};
+var items=INV.items,sel={},curShot=0,pinned=null,stopDemo=null,fKind=null,fPage='all',q='';
+var pages=INV.meta.pages;
+$('#ttl').textContent=INV.meta.site+' — interactive breakdown';
+$('#sum').textContent=INV.meta.summary;
+document.title=INV.meta.site+' breakdown';
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+/* theme */
+$('#theme').onclick=function(){var r=document.documentElement,d=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',d==='dark'?'light':'dark')};
+/* tabs: one tab per page group; each group is a tall, scrollable stack of screens */
+var groups=[];SHOTS.forEach(function(s){s.group=s.group||s.label;if(groups.indexOf(s.group)<0)groups.push(s.group)});
+var curGroup=groups[0];
+function renderTabs(){var t=$('#tabs');t.innerHTML='';groups.forEach(function(g){var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',g===curGroup);b.textContent=g;b.onclick=function(){curGroup=g;renderTabs();renderStage();$('#stage').scrollTop=0};t.appendChild(b)})}
+function locs(it){var a=[];if(it.box&&it.shot!==undefined)a.push({shot:it.shot,box:it.box});(it.also||[]).forEach(function(x){a.push(x)});return a}
+function renderStage(){var st=$('#stage'),keep=st.scrollTop,h='';SHOTS.forEach(function(s,i){if(s.group!==curGroup)return;h+='<div class="shotwrap" data-i="'+i+'"><img src="'+s.src+'" alt="'+esc(s.label)+'"'+(s.w?' width="'+s.w+'" height="'+s.h+'"':'')+'><span class="slab">'+esc(s.label)+'</span>';items.forEach(function(it){locs(it).forEach(function(L,k){if(L.shot===i&&L.box){var b=L.box;h+='<button type="button" class="spot'+(pinned===it.id?' on':'')+(k?' also':'')+'" data-id="'+it.id+'" data-k="'+k+'" aria-label="'+esc(it.name+(k?' (also used here)':''))+'" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%"><span class="pin">'+it.id+(k?'+':'')+'</span></button>'}})});h+='</div>'});st.innerHTML=h;st.scrollTop=keep;st.querySelectorAll('.spot').forEach(function(sp){sp.onclick=function(){show(sp.getAttribute('data-id'),true,+sp.getAttribute('data-k'))}})}
+function flash(id,k){k=k||0;var sp=$('#stage .spot[data-id="'+id+'"][data-k="'+k+'"]'),st=$('#stage'),note=$('#stnote'),it=byId(id);if(sp){note.textContent='';var w=sp.parentElement;st.scrollTo({top:Math.max(0,w.offsetTop+w.clientHeight*(locs(it)[k].box[1]/100)-70),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});var r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)st.scrollIntoView({block:'nearest',behavior:'smooth'})}else{note.textContent=it&&it.page==='global'?'Site-wide system: it is not tied to one spot on a page. See the page items that use it.':'No marked spot for this item yet.'}}
+/* filters */
+function renderFilters(){var f=$('#filters'),h='<input type="search" id="q" placeholder="Search motions, buttons, code..." aria-label="Search items">';h+='<button type="button" class="chip" data-p="all" aria-pressed="'+(fPage==='all')+'">All pages</button>';pages.forEach(function(p){if(items.some(function(i){return i.page===p.id}))h+='<button type="button" class="chip" data-p="'+p.id+'" aria-pressed="'+(fPage===p.id)+'">'+esc(p.label)+'</button>'});Object.keys(INV.kinds).forEach(function(k){h+='<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(fKind===k)+'" title="'+esc(INV.kinds[k])+'">'+k+'</button>'});f.innerHTML=h;var qi=$('#q');qi.value=q;qi.oninput=function(){q=qi.value.toLowerCase();renderList()};f.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){fPage=b.getAttribute('data-p');renderFilters();renderList()}});f.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){fKind=fKind===b.getAttribute('data-k')?null:b.getAttribute('data-k');renderFilters();renderList()}})}
+function match(it){if(fPage!=='all'&&it.page!==fPage)return false;if(fKind&&it.kind!==fKind)return false;if(q){var s=(it.id+' '+it.name+' '+it.what+' '+it.section+' '+(it.search||[]).join(' ')+' '+(it.lib||[]).join(' ')).toLowerCase();if(s.indexOf(q)<0)return false}return true}
+function renderList(){var l=$('#list'),h='',last='';items.filter(match).forEach(function(it){var pg=pages.filter(function(p){return p.id===it.page})[0];var key=pg?pg.label+' — '+it.section:it.section;if(key!==last){h+='<div class="sech">'+esc(key)+'</div>';last=key}h+='<div class="row'+(pinned===it.id?' on':'')+'" tabindex="0" data-id="'+it.id+'"><input type="checkbox" aria-label="Select '+esc(it.name)+'"'+(sel[it.id]?' checked':'')+'><span class="id">'+it.id+'</span><span class="nm">'+esc(it.name)+'</span><span class="k">'+it.kind+'</span><span class="d" title="Difficulty 1 easy to 3 hard">'+'●'.repeat(it.difficulty||1)+'</span></div>'});l.innerHTML=h||'<p class="hint">Nothing matches.</p>';l.querySelectorAll('.row').forEach(function(r){var id=r.getAttribute('data-id');r.onclick=function(e){if(e.target.tagName==='INPUT')return;show(id,true)};r.onkeydown=function(e){if(e.key==='Enter'){show(id,true)}else if(e.key===' '&&e.target===r){e.preventDefault();toggle(id)}};r.querySelector('input').onchange=function(e){toggle(id,e.target.checked)}})}
+function toggle(id,v){sel[id]=v===undefined?!sel[id]:v;if(!sel[id])delete sel[id];count();renderList();if(pinned===id)renderDetail()}
+function count(){$('#brief').innerHTML='Selected: '+Object.keys(sel).length+' &middot; Build brief'}
+/* detail (fixed-size card; content swaps, size never changes) */
+function show(id,pin,k){k=k||0;pinned=id;var it=byId(id);var L=it&&locs(it)[k];if(L){var g=SHOTS[L.shot].group;if(g!==curGroup){curGroup=g;renderTabs()}}renderStage();renderList();renderDetail();flash(id,k)}
+function byId(id){return items.filter(function(i){return i.id===id})[0]}
+function renderDetail(){if(stopDemo){stopDemo();stopDemo=null}var d=$('#detail'),it=byId(pinned);if(!it){d.innerHTML='<h2>Pick an item</h2><p class="hint">Scroll the screenshots like the real page. Click a numbered box or a row: the spot lights up in yellow and the view jumps to it. Each item shows what it is, how it moves, the exact numbers, the code idea, how hard it is, and what to search for.</p>';return}
+var h='<div class="meta">'+it.id+' · '+it.kind+' · trigger: '+esc(it.trigger||'')+' · difficulty '+(it.difficulty||1)+'/3</div><h2>'+esc(it.name)+'</h2>';
+h+='<div style="margin:8px 0"><label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" id="pick" style="width:20px;height:20px;accent-color:var(--acc)"'+(sel[it.id]?' checked':'')+'> Select for replication</label></div>';
+h+=(it.demo&&D[it.demo])?'<div class="demo" id="demo"></div>':'<div class="nodemo">No live demo for this item. The spec below is what to build from.</div>';
+h+='<div class="lab">What it is</div><p>'+esc(it.what)+'</p>';
+if(it.spec){h+='<div class="lab">Exact spec</div><table class="spec">';Object.keys(it.spec).forEach(function(k){h+='<tr><td>'+esc(k)+'</td><td>'+esc(it.spec[k])+'</td></tr>'});h+='</table>'}
+if(it.code)h+='<div class="lab">Code idea</div><pre>'+esc(it.code)+'</pre>';
+if(it.responsive)h+='<div class="lab">Responsive</div><p>'+esc(it.responsive)+'</p>';
+if(it.a11y)h+='<div class="lab">Accessibility and motion safety</div><p>'+esc(it.a11y)+'</p>';
+if(it.also&&it.also.length){h+='<div class="lab">Also used at ('+it.also.length+' more places)</div><div class="tags">';it.also.forEach(function(x,k){h+='<button type="button" class="tag s alsob" data-k="'+(k+1)+'">'+esc((SHOTS[x.shot]?SHOTS[x.shot].label:'')+(x.label?' — '+x.label:''))+'</button>'});h+='</div>'}
+if(it.lib)h+='<div class="lab">Libraries that do this</div><div class="tags">'+it.lib.map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join('')+'</div>';
+if(it.search)h+='<div class="lab">Search these</div><div class="tags">'+it.search.map(function(x){return '<a class="tag s" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(x)+'">'+esc(x)+'</a>'}).join('')+'</div>';
+if(it.portkey)h+='<div class="lab">'+esc(INV.meta.mapLabel||'Use in your project')+'</div><p>'+esc(it.portkey)+'</p>';
+d.innerHTML=h;d.scrollTop=0;d.querySelectorAll('.alsob').forEach(function(b){b.onclick=function(){show(it.id,true,+b.getAttribute('data-k'))}});var pk=$('#pick');if(pk)pk.onchange=function(){toggle(it.id,pk.checked)};
+if(it.demo&&D[it.demo]){stopDemo=D[it.demo]($('#demo'))}}
+/* brief */
+function brief(){var ids=Object.keys(sel);var L=['I want to replicate these items from '+INV.meta.site+' ('+INV.meta.url+') in my own project.','','For each: (1) search the web for current libraries, CodePen or Codrops demos, GitHub repos and prompts that do this; (2) say which approach you recommend and why; (3) then write one build prompt for Claude Code that implements all of them together, honouring the gating rules (reduced motion, pointer:fine, mobile) and light plus dark themes.','','SELECTED ITEMS:'];ids.forEach(function(id){var it=byId(id);L.push('','['+it.id+'] '+it.name+' ('+it.kind+', difficulty '+it.difficulty+'/3)','What: '+it.what);if(it.spec)L.push('Spec: '+Object.keys(it.spec).map(function(k){return k+' = '+it.spec[k]}).join('; '));if(it.code)L.push('Code idea: '+it.code);if(it.search)L.push('Start searching: '+it.search.join(' | '))});if(!ids.length)L.push('(nothing selected yet)');return L.join('\n')}
+$('#brief').onclick=function(){$('#ta').value=brief();$('#dlg').showModal()};
+$('#close').onclick=function(){$('#dlg').close()};
+function copy(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){$('#ta').select();b.textContent='Select and copy'});setTimeout(function(){b.textContent=b.id==='copy'?'Copy':'Copy selected as JSON'},1800)}
+$('#copy').onclick=function(){copy($('#ta').value,$('#copy'))};
+$('#json').onclick=function(){copy(JSON.stringify(Object.keys(sel).map(byId),null,2),$('#json'))};
+renderTabs();renderStage();renderFilters();renderList();renderDetail();
+})();
+</script>
+</body>
+</html>
