@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-08 (new-thing rule)
+- Rule added: when a brand-new skill, bot or agent is created, ask the owner once whether to add it here; updates sync without asking. No weekly check. Why: owner wants control over what goes public. How: added to every SKILL.md, CLAUDE.md, AGENTS.md.
 ## 2026-12-08 (sync rule)
 - Added the mandatory repo-sync rule to every SKILL.md (last section), CLAUDE.md and AGENTS.md. Why: the owner wants every skill, bot or agent update to reach GitHub in the same turn without asking. How: appended the section, rebuilt zips and docs.
 ## 2026-12-08 (absolute links)
