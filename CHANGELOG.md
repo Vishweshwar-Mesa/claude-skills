@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-08 (navigation)
+- Every doc page and the Mondae page now has a sticky "All docs" back link to the landing page; the landing page has search and Skills/Bots/Agents filters with a live count.
+- Why: no way back from a doc, and the landing page was static. How: render_doc.py adds the link from the repo's feedback URL (or home_url in the spec); publish_to_repo.py builds the search and filters; tested locally in a browser. Stays on GitHub Pages (no Vercel needed).
 ## 2026-12-08 (new-thing rule)
 - Rule added: when a brand-new skill, bot or agent is created, ask the owner once whether to add it here; updates sync without asking. No weekly check. Why: owner wants control over what goes public. How: added to every SKILL.md, CLAUDE.md, AGENTS.md.
 ## 2026-12-08 (sync rule)

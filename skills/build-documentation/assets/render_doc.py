@@ -26,6 +26,7 @@ a{color:var(--accent)}
 header.top{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);z-index:10;padding:12px 20px;margin-inline:-20px}
 .topbar{max-width:980px;margin:0 auto;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .brand{font-family:"Fraunces";font-weight:700;font-size:1.2rem}
+.back{color:var(--accent);text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}.back:hover{text-decoration:underline}
 .topbar nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;flex:1}
 .topbar nav a{color:var(--fg-dim);text-decoration:none}.topbar nav a:hover{color:var(--accent)}
 .theme-btn{background:var(--surface-3);border:1px solid var(--rule);color:var(--fg-dim);font-size:.75rem;padding:4px 12px;border-radius:8px;cursor:pointer}
@@ -249,6 +250,9 @@ def credit_html(spec):
 
 def render(spec):
     secs = spec["sections"]
+    _m = re.match(r"https://github\.com/([^/]+)/([^/]+)", spec.get("feedback_url", "") or "")
+    _home = spec.get("home_url") or (f"https://{_m.group(1).lower()}.github.io/{_m.group(2)}/" if _m else "")
+    back = f'<a class="back" href="{esc(_home)}">&larr; All docs</a>' if _home else ""
     nav = "".join(f'<a href="#{esc(s["id"])}">{esc(s.get("nav", s["title"]))}</a>' for s in secs)
     out = []
     for si, s in enumerate(secs):
@@ -263,7 +267,7 @@ def render(spec):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header class="top"><div class="topbar"><span class="brand">{esc(spec.get("brand", spec["title"]))}</span><nav>{nav}</nav><button class="theme-btn" onclick="docTheme()">Theme</button></div></header>
+<header class="top"><div class="topbar">{back}<span class="brand">{esc(spec.get("brand", spec["title"]))}</span><nav>{nav}</nav><button class="theme-btn" onclick="docTheme()">Theme</button></div></header>
 <div class="wrap">
 <section class="hero" style="border-top:none"><div class="kicker">{esc(spec.get("kicker", ""))}</div><h1>{esc(spec["headline"])}</h1><p class="lead">{inline(spec.get("lead", ""))}</p><div class="meta-row">{pills}</div>{credit_html(spec)}</section>
 {"".join(out)}

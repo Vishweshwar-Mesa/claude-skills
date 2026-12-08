@@ -166,7 +166,7 @@ def site_index(repo):
                 acts.append(f'<a class="btn ghost" href="{esc(base + it["zip"])}" download>Download .skill</a>')
             if repo_url:
                 acts.append(f'<a class="btn ghost" href="{esc(repo_url)}/tree/main/{esc(it["src"])}">Source</a>')
-            cards.append(f'<div class="card"><h3>{esc(it["name"])}</h3><p>{esc(it["text"])}</p><div class="acts">{"".join(acts)}</div></div>')
+            cards.append(f'<div class="card" data-kind="{kind}" data-text="{esc((it["name"] + " " + it["text"]).lower())}"><h3>{esc(it["name"])}</h3><p>{esc(it["text"])}</p><div class="acts">{"".join(acts)}</div></div>')
         body = "".join(cards) or f'<p class="none">None filed yet.</p>'
         blocks.append(f'<section><h2>{names[kind]}</h2><div class="grid">{body}</div></section>')
     credit = f'<p class="credit">Created by <strong>{esc(creator)}</strong>' + (f' &middot; <a href="{esc(feedback)}">Feedback and issues</a>' if feedback else "") + "</p>" if creator else ""
@@ -181,9 +181,10 @@ def site_index(repo):
             ".card{background:var(--s);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}"
             ".card h3{margin:0;font:600 1rem ui-monospace,monospace}.card p{margin:0;color:var(--dim);font-size:.88rem;flex:1}"
             ".acts{display:flex;gap:8px;flex-wrap:wrap}.btn{background:var(--ac);color:#11161D;text-decoration:none;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:8px}"
-            ".btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--rule)}.none,.credit{color:var(--dim);font-size:.88rem}a{color:var(--ac)}</style></head><body><div class=\"w\">"
+            ".btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--rule)}.none,.credit{color:var(--dim);font-size:.88rem}.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 4px}#q{flex:1 1 240px;background:var(--s);color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;font:inherit}.chip{background:var(--s);color:var(--fg);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;margin-right:6px}.chip.on{background:var(--ac);color:#11161D;border-color:var(--ac);font-weight:600}.card.hide,section.hide{display:none}a{color:var(--ac)}</style></head><body><div class=\"w\">"
             "<h1>Skills, bots and agents</h1><p class=\"lead\">Each one has a doc that explains why it exists, how it works, how it was tested and how to copy it. Open the doc; the source and install files are one click away.</p>"
-            + "".join(blocks) + credit + "</div></body></html>")
+            "<div class=\"ctl\"><input id=\"q\" type=\"search\" placeholder=\"Search skills, bots and agents\" aria-label=\"Search\"><div id=\"chips\"><button class=\"chip on\" data-k=\"all\">All</button><button class=\"chip\" data-k=\"skill\">Skills</button><button class=\"chip\" data-k=\"bot\">Bots</button><button class=\"chip\" data-k=\"agent\">Agents</button></div><span id=\"n\" class=\"none\"></span></div>"
+            + "".join(blocks) + credit + "</div><script>(function(){var q=document.getElementById('q'),k='all',n=document.getElementById('n');function f(){var v=q.value.trim().toLowerCase(),c=0;document.querySelectorAll('.card').forEach(function(d){var ok=(k=='all'||d.dataset.kind==k)&&(!v||d.dataset.text.indexOf(v)>-1);d.classList.toggle('hide',!ok);if(ok)c++});document.querySelectorAll('section').forEach(function(s){s.classList.toggle('hide',!s.querySelector('.card:not(.hide)')&&(v||k!='all'))});n.textContent=c+' shown'}q.addEventListener('input',f);document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;k=b.dataset.k;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});f()});f()})()</script></body></html>")
     open(os.path.join(repo, "index.html"), "w", encoding="utf-8").write(html)
     open(os.path.join(repo, ".nojekyll"), "w").write("")
     return len(items)
