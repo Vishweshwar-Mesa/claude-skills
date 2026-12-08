@@ -16,3 +16,4 @@ Projects (portfolio): projects/<name>/doc/ holds each case study; generator sour
 
 - 2026-12-08: four project pages carry a 'Source case on Mesa Nexus' section (own-words summary + list of Nexus items). Original case files and answer keys intentionally not published. Phlatbot, Movie Match, Creator Outreach and Signal Monitor have no mapped Nexus case yet.
 - 2026-12-08: Case mapping confirmed from Nexus: T1 C01 Meera, C02 Kargo, C03 Aangan, C04 Chief of Staff (Mondae); T2 C01 Freshroots and C02 Sprinto (private repos), C03-05 All In Capital (private).
+- 2026-12-08: origin notes added to the four builds with no Nexus case.

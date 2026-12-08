@@ -58,6 +58,10 @@ Unit tests cover the rules, outbox, labeller and retries, and end-to-end evals r
 - [x] Guardrail table verified against tests and evals.
 - [ ] More real reply wording to widen the labeller's examples.
 
+## Where this build came from
+
+Built for a Mesa mid-term build assignment graded out of 100 marks: a working public link, case tests, expected outputs, exception handling, a demo video, a GitHub repo and a matching deployment. The case brief is not on Nexus, so this page describes only what was built.
+
 ## Code and how to reuse it
 
 The code is public: [glowleaf-creator-outreach on GitHub](https://github.com/Vishweshwar-Mesa/glowleaf-creator-outreach). The README has the API table and quick start that needs no keys.

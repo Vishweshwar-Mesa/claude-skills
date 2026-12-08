@@ -186,6 +186,17 @@
    ]
   },
   {
+   "id": "case",
+   "title": "Where this build came from",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A personal build from my own idea, not a course case: two people who cannot agree what to watch."
+    }
+   ],
+   "nav": "Origin"
+  },
+  {
    "id": "repo",
    "title": "Code and how to reuse it",
    "blocks": [

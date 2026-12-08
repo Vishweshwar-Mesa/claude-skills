@@ -54,6 +54,10 @@ It was verified by hand during the build, and the repo's context file logs the b
 
 - [ ] Add tests for the matching logic and the round transitions.
 
+## Where this build came from
+
+A personal build from my own idea, not a course case: two people who cannot agree what to watch.
+
 ## Code and how to reuse it
 
 The code is public: [Movie-Match on GitHub](https://github.com/Vishweshwar-Mesa/Movie-Match). `CLAUDE.md` holds the full flow, the design philosophy and the build notes.

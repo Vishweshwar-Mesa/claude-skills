@@ -207,6 +207,17 @@
    ]
   },
   {
+   "id": "case",
+   "title": "Where this build came from",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Built for a Mesa mid-term build assignment graded out of 100 marks: a working public link, case tests, expected outputs, exception handling, a demo video, a GitHub repo and a matching deployment. The case brief is not on Nexus, so this page describes only what was built."
+    }
+   ],
+   "nav": "Origin"
+  },
+  {
    "id": "repo",
    "title": "Code and how to reuse it",
    "blocks": [

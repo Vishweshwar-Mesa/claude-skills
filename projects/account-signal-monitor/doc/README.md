@@ -55,6 +55,10 @@ The repo has a test suite including the write-safety test, an eval folder, and a
 
 - [ ] The sign-in on the test build is open by design; real use needs proper auth.
 
+## Where this build came from
+
+Built as the end-term assignment for the AI and its Applications course, for a seller of workforce software. The brief is not on the course page in Nexus, so this page describes only what was built.
+
 ## Code and how to reuse it
 
 The code is public: [account-signal-monitor on GitHub](https://github.com/Vishweshwar-Mesa/account-signal-monitor). Read `docs/PROJECT_CONTEXT.md` first, then `docs/DECISIONS.md` and `docs/BUILD_CHECKLIST.md`.

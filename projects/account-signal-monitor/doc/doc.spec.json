@@ -190,6 +190,17 @@
    ]
   },
   {
+   "id": "case",
+   "title": "Where this build came from",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Built as the end-term assignment for the AI and its Applications course, for a seller of workforce software. The brief is not on the course page in Nexus, so this page describes only what was built."
+    }
+   ],
+   "nav": "Origin"
+  },
+  {
    "id": "repo",
    "title": "Code and how to reuse it",
    "blocks": [

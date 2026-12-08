@@ -75,6 +75,10 @@ def case_sec(course, title, when, summary, items):
                nav="Source case")
 
 
+def origin_sec(text):
+    return sec("case", "Where this build came from", None, P(text), nav="Origin")
+
+
 def repo_sec(repo, note):
     return sec("repo", "Code and how to reuse it", None,
                P(f"The code is public: [{repo} on GitHub]({GH}{repo}). {note}"),
@@ -300,6 +304,7 @@ mk("movie-match", "Movie-Match", "Movie Match",
        sec("tests", "Testing and what I learned", None,
            P("It was verified by hand during the build, and the repo's context file logs the bugs found and fixed. There is no automated test suite yet."),
            lst(("open", "Add tests for the matching logic and the round transitions."))),
+       origin_sec('A personal build from my own idea, not a course case: two people who cannot agree what to watch.'),
        repo_sec("Movie-Match", "`CLAUDE.md` holds the full flow, the design philosophy and the build notes."),
    ])
 
@@ -343,6 +348,7 @@ mk("account-signal-monitor", "account-signal-monitor", "Account Signal Monitor",
        sec("tests", "Testing and what I learned", None,
            P("The repo has a test suite including the write-safety test, an eval folder, and a documented checklist, decisions log, components map and demo script. The components map is kept as an image in the docs."),
            lst(("open", "The sign-in on the test build is open by design; real use needs proper auth."))),
+       origin_sec('Built as the end-term assignment for the AI and its Applications course, for a seller of workforce software. The brief is not on the course page in Nexus, so this page describes only what was built.'),
        repo_sec("account-signal-monitor", "Read `docs/PROJECT_CONTEXT.md` first, then `docs/DECISIONS.md` and `docs/BUILD_CHECKLIST.md`."),
    ])
 
@@ -387,6 +393,7 @@ mk("glowleaf-creator-outreach", "glowleaf-creator-outreach", "Creator Outreach",
              "A 54-second demo video and a full set of docs (architecture, guardrails, runbook, API, cost, testing) sit in the repo."),
            lst(("done", "Guardrail table verified against tests and evals."),
                ("open", "More real reply wording to widen the labeller's examples."))),
+       origin_sec('Built for a Mesa mid-term build assignment graded out of 100 marks: a working public link, case tests, expected outputs, exception handling, a demo video, a GitHub repo and a matching deployment. The case brief is not on Nexus, so this page describes only what was built.'),
        repo_sec("glowleaf-creator-outreach", "The README has the API table and quick start that needs no keys."),
    ])
 
