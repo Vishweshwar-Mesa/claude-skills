@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-08 (absolute links)
+- Landing page and Mondae skill-doc links are now absolute (https://vishweshwar-mesa.github.io/claude-skills/...). Why: opened from a download or chat preview the relative links resolved to the wrong host and showed a 404.
 ## 2026-12-08 (links)
 - GitHub Pages switched on (main, root). Landing page Source buttons now go to github.com/.../tree/main/<folder> because folders have no page on Pages. Mondae page: the five skill-doc links pointed at private claude.ai pages; they now open the public docs/<skill>/index.html pages.
 - Why: the batch must not hit 404 or sign-in errors. How: listed every link on the landing and bot pages and fixed the ones a stranger could not open.

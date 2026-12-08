@@ -100,6 +100,7 @@ def rebuild_index(repo):
     out.append("Each thing lives in its own folder with a Mondae-style doc (why, how, component map, stack, tests, replicate). "
                "Add one by running the build-documentation skill, never by hand-editing generated docs.\n")
     names = {"skill": "Skills", "bot": "Bots", "agent": "Agents"}
+    base = pages_url(feedback)  # absolute links, so the page also works when opened from a download, an email or a chat preview
     repo_url = re.sub(r"/issues/?$", "", feedback or "")  # folders have no page on GitHub Pages, so Source goes to github.com
     for kind, rows in sections:
         out.append(f"## {names[kind]}")
@@ -161,9 +162,9 @@ def site_index(repo):
         for it in [i for i in items if i["kind"] == kind]:
             acts = []
             if it["page"]:
-                acts.append(f'<a class="btn" href="{esc(it["page"])}">Open the doc</a>')
+                acts.append(f'<a class="btn" href="{esc(base + it["page"])}">Open the doc</a>')
             if it["zip"]:
-                acts.append(f'<a class="btn ghost" href="{esc(it["zip"])}" download>Download .skill</a>')
+                acts.append(f'<a class="btn ghost" href="{esc(base + it["zip"])}" download>Download .skill</a>')
             if repo_url:
                 acts.append(f'<a class="btn ghost" href="{esc(repo_url)}/tree/main/{esc(it["src"])}">Source</a>')
             cards.append(f'<div class="card"><h3>{esc(it["name"])}</h3><p>{esc(it["text"])}</p><div class="acts">{"".join(acts)}</div></div>')
