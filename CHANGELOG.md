@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-08 (evening)
+- Added `bots/mondae/tasks/` (six scheduled-task templates), `config.example.json` and a `.gitignore` for real config.
+- Repo rules changed from private-by-default to public, per the creator's confirmation that the course is fine with it.
+- Why: keep the bot reusable and scalable without exposing account details. How: logic and guardrails kept, every personal value turned into a placeholder, incident stories dropped; scan for names, emails, ids found none.
 ## 2026-12-08 (later)
 - Added `bots/mondae/` (scrubbed doc page and README) and Bots and Agents sections in the root README.
 - Why: skills, bots and agents are filed separately, one folder each. How: copied the scrubbed Mondae page, personal-detail check clean; task prompts left out on purpose.

@@ -4,4 +4,4 @@
 - Keep the creator credit and feedback link in each SKILL.md and doc spec. Run `scripts/scrub_pii.py --check` before anything is shared. Open items stay in the private edition.
 - Before installing a skill from anywhere else, run it through `skill-breakdown` (it also scans whole case packs and repos).
 - Every change: add a dated entry to CHANGELOG.md (what, why, how), update docs/PROJECT_CONTEXT.md, scan the diff for secrets, commit, push.
-- Private by default. `mesa-ai-build-checks-and-guardrails` is based on course material: get the course's OK before making the repo public.
+- Public repo. The creator confirmed on 2026-12-08 that the course and its instructor are fine with `mesa-ai-build-checks-and-guardrails` being maintained publicly. Still never commit personal details, account ids, emails or real task prompts: use the `{{PLACEHOLDER}}` templates in `bots/mondae/`.

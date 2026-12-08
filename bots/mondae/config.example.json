@@ -1,0 +1,11 @@
+{
+  "_note": "Copy to config.json (git-ignored) and fill in. Task templates use {{PLACEHOLDER}} names from this file. Never commit real values.",
+  "OWNER_NAME": "Your Name",
+  "TIMEZONE": "Asia/Kolkata",
+  "ALERT_EMAIL": "you@example.com",
+  "LMS_CONNECTOR": "school LMS MCP connector",
+  "MEMORY_PROJECT_PATH": "/projects/<project-id>",
+  "ATTENDANCE_TRACKER_ARTIFACT_SLUG": "<artifact-slug>",
+  "DOCS_INDEX_PROJECT_ID": "<doc-id>",
+  "BULK_ADDRESSES_NEVER_EMAIL": ["announcements@example.edu"]
+}

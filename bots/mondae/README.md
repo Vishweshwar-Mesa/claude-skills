@@ -6,4 +6,4 @@ Mondae is a personal automation system: ten scheduled tasks that watch a school 
 - Live page: https://claude.ai/artifact/27oMfYZ7Sfa81EsNNAiKyE
 - Created by Vishweshwar Gupta Komaravelli. Feedback and issues: https://github.com/Vishweshwar-Mesa/claude-skills/issues
 
-Task prompts are not stored in this repo. They hold account details and live only in the scheduler.
+Task templates: [tasks/](tasks/README.md), one file per scheduled task. Every account detail is a `{{PLACEHOLDER}}` defined in [config.example.json](config.example.json). Real values stay in your scheduler, never in this repo.

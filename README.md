@@ -15,7 +15,7 @@ My Claude skills, with a Mondae-style doc for each (why, how, component map, sta
 ## Bots
 | Bot | What it does | Docs |
 |---|---|---|
-| `mondae` | Ten scheduled cloud tasks that watch school LMS, email, calendar and meeting notes and send one digest. | [doc](bots/mondae/README.md) · [page](bots/mondae/index.html) |
+| `mondae` | Ten scheduled cloud tasks that watch school LMS, email, calendar and meeting notes and send one digest. | [doc](bots/mondae/README.md) · [page](bots/mondae/index.html) · [task templates](bots/mondae/tasks/README.md) |
 
 ## Agents
 None filed here yet. Each agent gets its own folder under `agents/<name>/` with a README and a doc page, the same way skills and bots do.
