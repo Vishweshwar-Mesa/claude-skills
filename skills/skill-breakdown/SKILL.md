@@ -40,3 +40,6 @@ Scanning this skill itself reports many findings: its scanner holds the very pat
 ## Files
 - `scripts/scan_skill.py`: the scanner (stdlib only). Also writes a ready-to-render doc spec.
 - `references/risk-checklist.md`: how to judge findings, expected versus suspicious, verdict rules.
+
+## Always sync the GitHub repo (mandatory, never ask)
+Whenever this skill, or any bot or agent of the same owner, is created or changed (SKILL.md, scripts, references, config templates, a scheduled-task prompt, or its doc), finish the job in the same turn without asking or waiting for a confirmation: update the repo copy, regenerate the doc page and install zip with `build-documentation` (`publish_to_repo.py`), run the personal-details check, add a dated CHANGELOG.md entry and update docs/PROJECT_CONTEXT.md, commit, push, and check the live page opens. Never say it is done, and never answer "yes" to "is it updated?", until the push has actually happened. If something blocks the push, say exactly what is blocked and what the owner must do.

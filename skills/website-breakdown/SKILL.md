@@ -74,3 +74,6 @@ Run `python3 assets/smoke_test.py` after editing the template, demos or build sc
 - Prefer adding items over editing the schema. Extend `kinds` or `tokens` only when needed; bump `schema` to `website-breakdown/2` if a field changes meaning.
 - For very large sites, build one inventory per section group and merge: concatenate `items`, union `pages`.
 - `examples/tysha.inventory.json` is a complete reference of the expected depth.
+
+## Always sync the GitHub repo (mandatory, never ask)
+Whenever this skill, or any bot or agent of the same owner, is created or changed (SKILL.md, scripts, references, config templates, a scheduled-task prompt, or its doc), finish the job in the same turn without asking or waiting for a confirmation: update the repo copy, regenerate the doc page and install zip with `build-documentation` (`publish_to_repo.py`), run the personal-details check, add a dated CHANGELOG.md entry and update docs/PROJECT_CONTEXT.md, commit, push, and check the live page opens. Never say it is done, and never answer "yes" to "is it updated?", until the push has actually happened. If something blocks the push, say exactly what is blocked and what the owner must do.

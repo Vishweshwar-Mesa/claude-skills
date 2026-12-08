@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-08 (sync rule)
+- Added the mandatory repo-sync rule to every SKILL.md (last section), CLAUDE.md and AGENTS.md. Why: the owner wants every skill, bot or agent update to reach GitHub in the same turn without asking. How: appended the section, rebuilt zips and docs.
 ## 2026-12-08 (absolute links)
 - Landing page and Mondae skill-doc links are now absolute (https://vishweshwar-mesa.github.io/claude-skills/...). Why: opened from a download or chat preview the relative links resolved to the wrong host and showed a 404.
 ## 2026-12-08 (links)

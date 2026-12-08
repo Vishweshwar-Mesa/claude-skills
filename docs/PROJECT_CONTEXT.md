@@ -9,3 +9,5 @@ Layout: skills/<name> (source), dist/ (install zips), docs/<name>/ (generated do
 Add a thing: `publish_to_repo.py . <folder> <spec> --kind skill|bot|agent`, or `--new bot|agent <name>`. Templates in bots/_template and agents/_template.
 
 Landing page: index.html at the root (built by publish_to_repo.py) lists every doc. Served by GitHub Pages once enabled in Settings > Pages (branch main, folder /root): https://vishweshwar-mesa.github.io/claude-skills/ . Doc pages work as plain web pages (download fallback in render_doc.py).
+
+HARD RULE: any change to a skill, bot or agent must be synced here in the same turn (docs, zip, CHANGELOG, this file, commit, push, verify live page). No asking, no claiming done before the push.

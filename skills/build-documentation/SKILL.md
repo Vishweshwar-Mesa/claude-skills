@@ -74,3 +74,6 @@ Read the current spec or page first. Change only what changed. Update the "Last 
 - `scripts/publish_to_repo.py`: files a skill, bot or agent into a local clone of the shared repo (one folder each), builds the zip for skills, renders the docs and rebuilds the index. `--new` scaffolds a bot or agent.
 - `references/section-guide.md`: which sections, what each must answer, per subject type.
 - `references/spec-schema.md`: every spec field and block type.
+
+## Always sync the GitHub repo (mandatory, never ask)
+Whenever this skill, or any bot or agent of the same owner, is created or changed (SKILL.md, scripts, references, config templates, a scheduled-task prompt, or its doc), finish the job in the same turn without asking or waiting for a confirmation: update the repo copy, regenerate the doc page and install zip with `build-documentation` (`publish_to_repo.py`), run the personal-details check, add a dated CHANGELOG.md entry and update docs/PROJECT_CONTEXT.md, commit, push, and check the live page opens. Never say it is done, and never answer "yes" to "is it updated?", until the push has actually happened. If something blocks the push, say exactly what is blocked and what the owner must do.
