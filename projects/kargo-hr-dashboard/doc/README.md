@@ -62,6 +62,21 @@ Eight automated tests cover the rules that must never break: redaction, the deci
 
 > **Note** This was a course assignment, so the repo also holds the course's case data. The page here describes the build in my own words.
 
+## Source case on Mesa Nexus
+
+Where this build started.
+
+This project answers a Mesa School of Business assignment: **Case 02: shortlisting candidates (Arjun)** (AI and its Application, 28 Sep 2026). A problem statement on screening CVs against job descriptions, learning from past hires, plus a components map to build against.
+
+| What Mesa provided on Nexus | Type |
+|---|---|
+| Problem statement (PDF) | Brief |
+| Components map (PNG) | Diagram |
+| Seed data: resumes, job descriptions, past hires | Link folders |
+| Session deck | Slides |
+
+> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.
+
 ## Code and how to reuse it
 
 The code is public: [kargo-hr-dashboard on GitHub](https://github.com/Vishweshwar-Mesa/kargo-hr-dashboard). Read `CONTEXT.md` first; it has the full build log, every deviation and every bug found.

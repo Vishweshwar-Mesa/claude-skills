@@ -13,3 +13,5 @@ Landing page: index.html at the root (built by publish_to_repo.py) lists every d
 HARD RULE: any change to a skill, bot or agent must be synced here in the same turn (docs, zip, CHANGELOG, this file, commit, push, verify live page). No asking, no claiming done before the push.
 
 Projects (portfolio): projects/<name>/doc/ holds each case study; generator source in projects/_source/make_projects.py. Public repos only; owner excluded expense-dashboard, broke-meter and chakhanasnacks. Private repos (portkey-passport-site, all-in-capital-screener, sprinto-outreach-agent, freshroots-demand-planning) are not filed until the owner makes them public.
+
+- 2026-12-08: four project pages carry a 'Source case on Mesa Nexus' section (own-words summary + list of Nexus items). Original case files and answer keys intentionally not published. Phlatbot, Movie Match, Creator Outreach and Signal Monitor have no mapped Nexus case yet.

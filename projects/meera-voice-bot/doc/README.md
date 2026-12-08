@@ -54,6 +54,21 @@ It was checked by hand against real notes while building. The repo has no automa
 - [ ] Add tests for the junk filter and the scoring threshold.
 - [ ] Log rejected notes so the threshold can be tuned from real data.
 
+## Source case on Mesa Nexus
+
+Where this build started.
+
+This project answers a Mesa School of Business assignment: **Case 01: Meera, a capture bot for messy ideas** (AI and its Application, 22 Sep 2026). A problem statement, a solution template and a Telegram setup guide, with seed data and test cases to check the build.
+
+| What Mesa provided on Nexus | Type |
+|---|---|
+| Problem statement (PDF) | Brief |
+| Solution template (DOCX) | Template |
+| Telegram setup guide (PDF) | Pre-read |
+| Seed data (PDF) and test cases folder | Data |
+
+> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.
+
 ## Code and how to reuse it
 
 The code is public: [meera-voice-bot on GitHub](https://github.com/Vishweshwar-Mesa/meera-voice-bot). The README has the file map and the pipeline diagram.

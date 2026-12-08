@@ -200,6 +200,44 @@
    ]
   },
   {
+   "id": "case",
+   "title": "Source case on Mesa Nexus",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This project answers a Mesa School of Business assignment: **Case 03: a voice agent on a calling platform** (AI and its Application, 7 Oct 2026). A problem statement for a voice agent that handles inbound calls, with seed data and platform invite codes."
+    },
+    {
+     "type": "table",
+     "head": [
+      "What Mesa provided on Nexus",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Problem statement (PDF)",
+       "Brief"
+      ],
+      [
+       "Seed data folder",
+       "Link"
+      ],
+      [
+       "Platform invite codes",
+       "Spreadsheet"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.",
+     "label": "Why the originals are not here"
+    }
+   ],
+   "dek": "Where this build started.",
+   "nav": "Source case"
+  },
+  {
    "id": "repo",
    "title": "Code and how to reuse it",
    "blocks": [

@@ -59,6 +59,20 @@ The re-score was evaluated against 19 labelled test calls: 19 of 19 agreed with 
 - [ ] Finish verifying the live phone webhook end to end (a signature problem was fixed but not re-verified when the notes were last updated).
 - [ ] Lock the login to an allow-list before real use.
 
+## Source case on Mesa Nexus
+
+Where this build started.
+
+This project answers a Mesa School of Business assignment: **Case 03: a voice agent on a calling platform** (AI and its Application, 7 Oct 2026). A problem statement for a voice agent that handles inbound calls, with seed data and platform invite codes.
+
+| What Mesa provided on Nexus | Type |
+|---|---|
+| Problem statement (PDF) | Brief |
+| Seed data folder | Link |
+| Platform invite codes | Spreadsheet |
+
+> **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.
+
 ## Code and how to reuse it
 
 The code is public: [Aangan-Inbound-Calls-Agent on GitHub](https://github.com/Vishweshwar-Mesa/Aangan-Inbound-Calls-Agent). Start with `CLAUDE.md`, then `docs/CONTEXT.md` and `docs/DECISIONS.md`.

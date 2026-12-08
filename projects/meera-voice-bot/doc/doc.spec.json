@@ -186,6 +186,48 @@
    ]
   },
   {
+   "id": "case",
+   "title": "Source case on Mesa Nexus",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This project answers a Mesa School of Business assignment: **Case 01: Meera, a capture bot for messy ideas** (AI and its Application, 22 Sep 2026). A problem statement, a solution template and a Telegram setup guide, with seed data and test cases to check the build."
+    },
+    {
+     "type": "table",
+     "head": [
+      "What Mesa provided on Nexus",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Problem statement (PDF)",
+       "Brief"
+      ],
+      [
+       "Solution template (DOCX)",
+       "Template"
+      ],
+      [
+       "Telegram setup guide (PDF)",
+       "Pre-read"
+      ],
+      [
+       "Seed data (PDF) and test cases folder",
+       "Data"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.",
+     "label": "Why the originals are not here"
+    }
+   ],
+   "dek": "Where this build started.",
+   "nav": "Source case"
+  },
+  {
    "id": "repo",
    "title": "Code and how to reuse it",
    "blocks": [

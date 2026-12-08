@@ -182,6 +182,40 @@
    ]
   },
   {
+   "id": "case",
+   "title": "Source case on Mesa Nexus",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This project answers a Mesa School of Business assignment: **AI x Ops Hackathon, Case 1** (Operations and Supply Chain, 26 Oct 2026). A team hackathon: submit a working MVP, a one-minute demo and an eight-slide deck, with the MVP kept live for judges to test with their own data."
+    },
+    {
+     "type": "table",
+     "head": [
+      "What Mesa provided on Nexus",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Hackathon overview document",
+       "Brief"
+      ],
+      [
+       "Submission format: doc with demo, MVP and deck links",
+       "Instructions"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.",
+     "label": "Why the originals are not here"
+    }
+   ],
+   "dek": "Where this build started.",
+   "nav": "Source case"
+  },
+  {
    "id": "repo",
    "title": "Code and how to reuse it",
    "blocks": [

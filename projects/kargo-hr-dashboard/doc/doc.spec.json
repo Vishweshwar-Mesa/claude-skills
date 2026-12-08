@@ -211,6 +211,48 @@
    ]
   },
   {
+   "id": "case",
+   "title": "Source case on Mesa Nexus",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This project answers a Mesa School of Business assignment: **Case 02: shortlisting candidates (Arjun)** (AI and its Application, 28 Sep 2026). A problem statement on screening CVs against job descriptions, learning from past hires, plus a components map to build against."
+    },
+    {
+     "type": "table",
+     "head": [
+      "What Mesa provided on Nexus",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Problem statement (PDF)",
+       "Brief"
+      ],
+      [
+       "Components map (PNG)",
+       "Diagram"
+      ],
+      [
+       "Seed data: resumes, job descriptions, past hires",
+       "Link folders"
+      ],
+      [
+       "Session deck",
+       "Slides"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.",
+     "label": "Why the originals are not here"
+    }
+   ],
+   "dek": "Where this build started.",
+   "nav": "Source case"
+  },
+  {
    "id": "repo",
    "title": "Code and how to reuse it",
    "blocks": [

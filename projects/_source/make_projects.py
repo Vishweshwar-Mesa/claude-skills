@@ -67,6 +67,14 @@ def sec(i, title, dek, *blocks, nav=None):
     return s
 
 
+def case_sec(course, title, when, summary, items):
+    return sec("case", "Source case on Mesa Nexus", "Where this build started.",
+               P(f"This project answers a Mesa School of Business assignment: **{title}** ({course}, {when}). {summary}"),
+               table(["What Mesa provided on Nexus", "Type"], items),
+               callout("The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.", "Why the originals are not here"),
+               nav="Source case")
+
+
 def repo_sec(repo, note):
     return sec("repo", "Code and how to reuse it", None,
                P(f"The code is public: [{repo} on GitHub]({GH}{repo}). {note}"),
@@ -118,6 +126,7 @@ mk("aangan-inbound-calls-agent", "Aangan-Inbound-Calls-Agent", "Aangan Leads",
            callout("This was an internal capability-testing build with no real customer data. The login was left in an open test mode on purpose and the repo notes say to set an allow-list before any real use.", label="Honest note"),
            lst(("open", "Finish verifying the live phone webhook end to end (a signature problem was fixed but not re-verified when the notes were last updated)."),
                ("open", "Lock the login to an allow-list before real use."))),
+       case_sec('AI and its Application', 'Case 03: a voice agent on a calling platform', '7 Oct 2026', 'A problem statement for a voice agent that handles inbound calls, with seed data and platform invite codes.', [['Problem statement (PDF)', 'Brief'], ['Seed data folder', 'Link'], ['Platform invite codes', 'Spreadsheet']]),
        repo_sec("Aangan-Inbound-Calls-Agent", "Start with `CLAUDE.md`, then `docs/CONTEXT.md` and `docs/DECISIONS.md`."),
    ])
 
@@ -167,6 +176,7 @@ mk("kargo-hr-dashboard", "kargo-hr-dashboard", "Hiring Dashboard",
                ["Bias-check page, cost dashboard, retention job", "Needed time, not safety"],
                ["Real email sending", "No sending key was available; sends are logged and recorded with a stub id"]]),
            callout("This was a course assignment, so the repo also holds the course's case data. The page here describes the build in my own words.", label="Note")),
+       case_sec('AI and its Application', 'Case 02: shortlisting candidates (Arjun)', '28 Sep 2026', 'A problem statement on screening CVs against job descriptions, learning from past hires, plus a components map to build against.', [['Problem statement (PDF)', 'Brief'], ['Components map (PNG)', 'Diagram'], ['Seed data: resumes, job descriptions, past hires', 'Link folders'], ['Session deck', 'Slides']]),
        repo_sec("kargo-hr-dashboard", "Read `CONTEXT.md` first; it has the full build log, every deviation and every bug found."),
    ])
 
@@ -208,6 +218,7 @@ mk("meera-voice-bot", "meera-voice-bot", "Voice Bot",
            P("It was checked by hand against real notes while building. The repo has no automated test suite yet, which is the first thing I would add: the scoring threshold and the junk filter are easy to pin down with tests."),
            lst(("open", "Add tests for the junk filter and the scoring threshold."),
                ("open", "Log rejected notes so the threshold can be tuned from real data."))),
+       case_sec('AI and its Application', 'Case 01: Meera, a capture bot for messy ideas', '22 Sep 2026', 'A problem statement, a solution template and a Telegram setup guide, with seed data and test cases to check the build.', [['Problem statement (PDF)', 'Brief'], ['Solution template (DOCX)', 'Template'], ['Telegram setup guide (PDF)', 'Pre-read'], ['Seed data (PDF) and test cases folder', 'Data']]),
        repo_sec("meera-voice-bot", "The README has the file map and the pipeline diagram."),
    ])
 
@@ -418,6 +429,7 @@ mk("franchise-engine", "franchise-engine", "Franchise Partner Engine",
            P("The repo has unit tests plus demo and end-to-end checks, a synthetic 30-applicant sheet with deliberate traps, and a change log that every change must update. "
              "The most useful lesson: writing the ground rules first made later decisions fast."),
            lst(("open", "Money terms in the onboarding demo are blank on purpose, because no real terms were given."))),
+       case_sec('Operations and Supply Chain', 'AI x Ops Hackathon, Case 1', '26 Oct 2026', 'A team hackathon: submit a working MVP, a one-minute demo and an eight-slide deck, with the MVP kept live for judges to test with their own data.', [['Hackathon overview document', 'Brief'], ['Submission format: doc with demo, MVP and deck links', 'Instructions']]),
        repo_sec("franchise-engine", "`CLAUDE.md` is the project context file: architecture, decisions, env vars, how to run and deploy, and the change log."),
    ])
 print("wrote 8 specs")
