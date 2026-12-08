@@ -100,8 +100,6 @@ def rebuild_index(repo):
     out.append("Each thing lives in its own folder with a Mondae-style doc (why, how, component map, stack, tests, replicate). "
                "Add one by running the build-documentation skill, never by hand-editing generated docs.\n")
     names = {"skill": "Skills", "bot": "Bots", "agent": "Agents"}
-    base = pages_url(feedback)  # absolute links, so the page also works when opened from a download, an email or a chat preview
-    repo_url = re.sub(r"/issues/?$", "", feedback or "")  # folders have no page on GitHub Pages, so Source goes to github.com
     for kind, rows in sections:
         out.append(f"## {names[kind]}")
         if not rows:
@@ -155,6 +153,7 @@ def site_index(repo):
     items, creator, feedback = collect(repo)
     esc = lambda t: (t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
     names = {"skill": "Skills", "bot": "Bots", "agent": "Agents"}
+    base = pages_url(feedback)  # absolute links, so the page also works when opened from a download, an email or a chat preview
     repo_url = re.sub(r"/issues/?$", "", feedback or "")  # folders have no page on GitHub Pages, so Source goes to github.com
     blocks = []
     for kind in KINDS:
