@@ -191,7 +191,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This project answers a Mesa School of Business assignment: **Case 01: Meera, a capture bot for messy ideas** (AI and its Application, 22 Sep 2026). A problem statement, a solution template and a Telegram setup guide, with seed data and test cases to check the build."
+     "text": "This project answers a Mesa School of Business assignment: **Term 1 Case 01: the Content Backlog** (AI and its Application, 22 Sep 2026). The founder of a skincare brand has a strong, science-led voice and a LinkedIn post that drove 340 profile visits in two days, but has not posted in eleven weeks. She drops two or three notes a week into a Telegram channel (about sixty captured fragments in eight months, none became posts) and has forty abandoned drafts; a hired writer did not fix it. She wants to keep the Telegram habit and have a system pick the notes worth developing, draft a post that references something current, and aim for three posts a week. The task: write an automation brief, work through the nine checks, map the components, and set up a Telegram bot."
     },
     {
      "type": "table",
@@ -201,7 +201,7 @@
      ],
      "rows": [
       [
-       "Problem statement (PDF)",
+       "Problem statement (PDF, 2 pages) with four deliverables: automation brief, nine checks, components map, Telegram bot",
        "Brief"
       ],
       [
@@ -213,7 +213,7 @@
        "Pre-read"
       ],
       [
-       "Seed data (PDF) and test cases folder",
+       "Seed data (PDF) and a test cases folder",
        "Data"
       ]
      ]

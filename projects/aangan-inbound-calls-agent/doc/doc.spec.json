@@ -205,7 +205,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "This project answers a Mesa School of Business assignment: **Case 03: a voice agent on a calling platform** (AI and its Application, 7 Oct 2026). A problem statement for a voice agent that handles inbound calls, with seed data and platform invite codes."
+     "text": "This project answers a Mesa School of Business assignment: **Term 1 Case 03: Unanswered Enquiries** (AI and its Application, 7 Oct 2026). A design studio with 60 people and 14 designers gets enquiries by phone, WhatsApp and a web form, but its front desk covers only 10am to 7pm and a third of enquiries arrive outside those hours. The founder's own numbers showed an enquiry answered within an hour converts at about four times the rate of one answered the next day, and roughly half get no reply within 48 hours. When an enquiry does reach a designer it is a forwarded message with no context, so the first call is spent re-asking what the front desk already asked. The task: build an agent that answers, qualifies and hands over cleanly."
     },
     {
      "type": "table",
@@ -215,16 +215,16 @@
      ],
      "rows": [
       [
-       "Problem statement (PDF)",
+       "Problem statement (PDF, 2 pages): the studio, its numbers and the ask",
        "Brief"
       ],
       [
-       "Seed data folder",
-       "Link"
+       "Seed data (external link folder)",
+       "Data"
       ],
       [
-       "Platform invite codes",
-       "Spreadsheet"
+       "Platform invite codes (spreadsheet)",
+       "Access"
       ]
      ]
     },

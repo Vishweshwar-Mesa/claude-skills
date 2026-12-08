@@ -38,3 +38,8 @@
 - What: added "Source case on Mesa Nexus" to Aangan Leads (Case 03), Hiring Dashboard (Case 02), Voice Bot (Case 01) and Franchise Partner Engine (AI x Ops Hackathon Case 1): the assignment in my own words plus a table of what Mesa provided on Nexus.
 - Why: portfolio pages should show the brief behind each build. Nexus exposes only file names and in-app links for uploaded case files, and the briefs, seed data and answer keys belong to Mesa, so originals are not republished.
 - How: `case_sec` helper in projects/_source/make_projects.py, specs regenerated and re-published with publish_to_repo.py (--kind project).
+
+## 2026-12-08 - Real case briefs on project pages
+- What: "Source case on Mesa Nexus" sections now hold own-words summaries of Term 1 Case 01 (Meera, content backlog), Case 02 (Kargo, hiring backlog) and Case 03 (Aangan, unanswered enquiries), read from the problem statements in Nexus, with the list of items Mesa provided.
+- Why: the first pass only had file names. Case 04 (Your Own Chief of Staff) is the Mondae build; Term 2 Case 01 (Freshroots demand planning) and Case 02 (Sprinto cold outreach) belong to the private repos.
+- How: read the PDFs in the Nexus viewer, updated `case_sec` calls in projects/_source/make_projects.py, regenerated and re-published. Originals and answer keys not republished.

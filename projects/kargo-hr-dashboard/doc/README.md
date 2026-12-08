@@ -66,14 +66,14 @@ Eight automated tests cover the rules that must never break: redaction, the deci
 
 Where this build started.
 
-This project answers a Mesa School of Business assignment: **Case 02: shortlisting candidates (Arjun)** (AI and its Application, 28 Sep 2026). A problem statement on screening CVs against job descriptions, learning from past hires, plus a components map to build against.
+This project answers a Mesa School of Business assignment: **Term 1 Case 02: the Hiring Backlog** (AI and its Application, 28 Sep 2026). A Series A logistics software company growing from 40 to 70 people has no HR function, so its founder is the hiring manager for every role. Two product roles have been open for eleven weeks: sixty applications, nineteen opened, no offers, and two strong candidates lost to slow replies. The problem is not volume but that every review starts from scratch. The task: build a tool that screens CVs against the role and the profile of past successful hires, and leaves the decision with the founder.
 
 | What Mesa provided on Nexus | Type |
 |---|---|
-| Problem statement (PDF) | Brief |
-| Components map (PNG) | Diagram |
-| Seed data: resumes, job descriptions, past hires | Link folders |
-| Session deck | Slides |
+| Problem statement (PDF, 3 pages) | Brief |
+| Components map (PNG): the blank map to fill in | Template |
+| Seed data: resumes, job descriptions, past hires (three link folders) | Data |
+| Session deck (PDF) | Slides |
 
 > **Why the originals are not here** The case briefs, seed data and answer keys belong to Mesa and are shared with enrolled students on Nexus. This page describes them in my own words and shows what I built; the originals stay on Nexus.
 

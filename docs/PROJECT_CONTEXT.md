@@ -15,3 +15,4 @@ HARD RULE: any change to a skill, bot or agent must be synced here in the same t
 Projects (portfolio): projects/<name>/doc/ holds each case study; generator source in projects/_source/make_projects.py. Public repos only; owner excluded expense-dashboard, broke-meter and chakhanasnacks. Private repos (portkey-passport-site, all-in-capital-screener, sprinto-outreach-agent, freshroots-demand-planning) are not filed until the owner makes them public.
 
 - 2026-12-08: four project pages carry a 'Source case on Mesa Nexus' section (own-words summary + list of Nexus items). Original case files and answer keys intentionally not published. Phlatbot, Movie Match, Creator Outreach and Signal Monitor have no mapped Nexus case yet.
+- 2026-12-08: Case mapping confirmed from Nexus: T1 C01 Meera, C02 Kargo, C03 Aangan, C04 Chief of Staff (Mondae); T2 C01 Freshroots and C02 Sprinto (private repos), C03-05 All In Capital (private).
