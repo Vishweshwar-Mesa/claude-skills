@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-08 (scale)
+- publish_to_repo.py now files skills, bots and agents (`--kind`), one folder each, rebuilds a three-table index, can scaffold a new bot or agent (`--new`), and is safe to re-run on a folder already in the repo (fixed a bug where it deleted its own source).
+- Added bots/_template and agents/_template (README, config.example.json, guardrails.md). build-documentation SKILL.md and zip updated; stale private-by-default line replaced.
+- Why: everything must scale and stay shareable by adding folders, not editing old ones. How: tested on a temp copy of the repo (skill re-publish, new agent, publish agent).
 ## 2026-12-08 (evening)
 - Added `bots/mondae/tasks/` (six scheduled-task templates), `config.example.json` and a `.gitignore` for real config.
 - Repo rules changed from private-by-default to public, per the creator's confirmation that the course is fine with it.

@@ -1,0 +1,7 @@
+{
+  "_note": "Copy to config.json (git-ignored). Every account detail is a placeholder here.",
+  "OWNER_NAME": "Your Name",
+  "ALERT_EMAIL": "you@example.com",
+  "TIMEZONE": "Asia/Kolkata",
+  "MEMORY_PROJECT_PATH": "/projects/<project-id>"
+}

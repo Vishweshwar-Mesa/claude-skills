@@ -5,8 +5,6 @@ description: "Use when the user wants a shareable, living doc for a bot, agent, 
 
 # Build documentation
 
-*Created by Vishweshwar Gupta Komaravelli. Feedback and issues: https://github.com/Vishweshwar-Mesa/claude-skills/issues*
-
 Turn something the user built (a bot, an agent, a skill, a build, an automation system) into a documentation page in the style of the Mondae doc: a single scrolling page that explains **why it exists, how it works, what is in it, how to replicate it, and what is still open**. The page is a living document. It is updated when the thing changes, not rewritten.
 
 ## What you produce (the bundle)
@@ -50,9 +48,9 @@ A doc, a zip and a repo are all shared artifacts, so they must not carry the own
 
 Every documented skill (and build) is also kept in one maintained repo so the zips, sources and docs live together and can be shared.
 
-- **Owner profile:** repo `YOUR-GITHUB-USER/claude-skills`, private by default (public only when the user says so, and never while it holds course or employer material). Change this line when the skill is reused by someone else.
+- **Owner profile:** repo `Vishweshwar-Mesa/claude-skills`, public, with the course's OK confirmed by the owner on 2026-12-08. Never commit personal details, account ids, emails or real task prompts: use `{{PLACEHOLDER}}` templates. Change this line when the skill is reused by someone else.
 - **Layout:** `skills/<name>/` (source), `dist/<name>.skill` (zip), `docs/<name>/` (`doc.spec.json`, `index.html`, `README.md`), root `README.md` (index table), `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `docs/PROJECT_CONTEXT.md`.
-- **How to upload:** clone the repo (create it first if missing; check the owner's repo list before creating). Run `python3 scripts/publish_to_repo.py <repo_dir> <skill_folder> <doc.spec.json>`. It copies the files, builds the zip, renders the docs and rebuilds the index. Then, in this order: (1) add a dated entry to `CHANGELOG.md` (what, why, how) and update `docs/PROJECT_CONTEXT.md`; (2) scan the diff for keys, tokens, emails and private links; (3) commit with a message that says what changed and why; (4) push; (5) confirm local and remote match.
+- **How to upload:** clone the repo (create it first if missing; check the owner's repo list before creating). Run `python3 scripts/publish_to_repo.py <repo_dir> <folder> <doc.spec.json> [--kind skill|bot|agent]` (default skill). Skills go to `skills/`, `dist/` and `docs/`; bots and agents each get their own folder `bots/<name>/` or `agents/<name>/` with the page and README in a `doc/` subfolder. It copies the files, renders the docs and rebuilds the three-table index, and it is safe to re-run on a folder already inside the repo. To start a new bot or agent from the template, run `python3 scripts/publish_to_repo.py <repo_dir> --new bot|agent <name>`. For anything with accounts or credentials, keep logic in the files and every personal value as a `{{PLACEHOLDER}}` listed in `config.example.json`; real `config.json` is git-ignored. Then, in this order: (1) add a dated entry to `CHANGELOG.md` (what, why, how) and update `docs/PROJECT_CONTEXT.md`; (2) scan the diff for keys, tokens, emails and private links; (3) commit with a message that says what changed and why; (4) push; (5) confirm local and remote match.
 - **Updating a skill:** change the skill, update its spec (new Open items line, new date), run the same script, same five steps. Never edit generated `index.html` or `README.md` by hand.
 - **Mondae and other non-skill docs:** keep a `docs/<name>/README.md` with the artifact link; copy the spec only if one exists.
 - **If git or the repo is not reachable:** say so in one line, still deliver the files, and list the git step under Open items.
@@ -73,6 +71,6 @@ Read the current spec or page first. Change only what changed. Update the "Last 
 - `assets/render_doc.py`: spec to HTML (and `--md` for markdown).
 - `scripts/package_bundle.py`: skill folder to `.skill` zip, with checks.
 - `scripts/scrub_pii.py`: makes the shareable, scrubbed edition and checks for leftovers.
-- `scripts/publish_to_repo.py`: copies a skill, zip and docs into a local clone of the skills repo and rebuilds its index.
+- `scripts/publish_to_repo.py`: files a skill, bot or agent into a local clone of the shared repo (one folder each), builds the zip for skills, renders the docs and rebuilds the index. `--new` scaffolds a bot or agent.
 - `references/section-guide.md`: which sections, what each must answer, per subject type.
 - `references/spec-schema.md`: every spec field and block type.

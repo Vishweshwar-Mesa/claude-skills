@@ -5,3 +5,5 @@ State (2026-12-08): 5 skills. Owner profile blocks in each SKILL.md hold placeho
 Next: first real update through publish_to_repo.py. Repo is public with the course's OK (confirmed by the creator 2026-12-08). Bot task templates live in bots/mondae/tasks with placeholders from bots/mondae/config.example.json.
 
 Layout: skills/<name> (source), dist/ (install zips), docs/<name>/ (generated docs), bots/<name>/ (bot docs), agents/<name>/ (none yet). Added bots/mondae 2026-12-08.
+
+Add a thing: `publish_to_repo.py . <folder> <spec> --kind skill|bot|agent`, or `--new bot|agent <name>`. Templates in bots/_template and agents/_template.
