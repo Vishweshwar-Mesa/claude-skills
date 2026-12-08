@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-08 (pages)
+- Added a root `index.html` landing page (a card per skill, bot and agent with Open the doc, Download .skill and Source buttons) and `.nojekyll`. publish_to_repo.py rebuilds both on every run; the README now leads with the live docs link.
+- render_doc.py: the Download buttons now also work on a plain web page (Blob fallback) so the pages work on GitHub Pages, not only inside claude.ai.
+- Why: people landing on the repo should open one page, not browse files. How: regenerated all five doc pages with the patched renderer; tested on a temp copy first. GitHub Pages itself must be switched on in repo Settings > Pages (main, / root); this session's proxy blocks that API.
 ## 2026-12-08 (scale)
 - publish_to_repo.py now files skills, bots and agents (`--kind`), one folder each, rebuilds a three-table index, can scaffold a new bot or agent (`--new`), and is safe to re-run on a folder already in the repo (fixed a bug where it deleted its own source).
 - Added bots/_template and agents/_template (README, config.example.json, guardrails.md). build-documentation SKILL.md and zip updated; stale private-by-default line replaced.

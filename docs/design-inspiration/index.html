@@ -179,7 +179,8 @@ Related tools, so they do not clash:
 <script>
 function docCopy(btn,id){try{var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy prompt';btn.classList.remove('copied')},1800)}).catch(function(){btn.textContent='Select the text'})}catch(e){btn.textContent='Select the text'}}
 var DOCOK=/\.(png|jpe?g|webp|gif|txt|json|md|csv|html|svg|pdf|zip)$/i;
-function docDl(fn,data){return claude.use('downloads').then(function(d){if(!d)throw 0;if(!DOCOK.test(fn))fn+='.txt';return d.save({filename:fn,data:data})})}
+function docAnchor(fn,data){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+function docDl(fn,data){if(typeof claude==='undefined'||!claude.use){return Promise.resolve().then(function(){docAnchor(fn,data)})}return claude.use('downloads').then(function(d){if(!d)throw 0;if(!DOCOK.test(fn))fn+='.txt';return d.save({filename:fn,data:data})})}
 function docSave(id,fn){try{var t=document.getElementById(id).innerText;docDl(fn,t).catch(function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=fn;document.body.appendChild(a);a.click();a.remove()})}catch(e){}}
 function docZip(btn,id,fn){try{var r=atob(document.getElementById(id).value.trim()),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);docDl(fn.replace(/\.skill$/,'.zip'),u).catch(function(e){if(e&&e.code==='declined')return;btn.textContent='Download blocked: copy files below'})}catch(e){btn.textContent='Download blocked: copy files below'}}
 function docMail(a){var m=a.getAttribute('data-r').split('').reverse().join('');a.textContent=m;a.href='mailto:'+m;a.removeAttribute('onclick');return false}

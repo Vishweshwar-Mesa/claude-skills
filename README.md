@@ -1,5 +1,7 @@
 # Skills, bots and agents
 
+**Open the docs: https://vishweshwar-mesa.github.io/claude-skills/** (one page per skill, bot and agent, no file browsing).
+
 Created by Vishweshwar Gupta Komaravelli. Feedback and issues: https://github.com/Vishweshwar-Mesa/claude-skills/issues
 
 Each thing lives in its own folder with a Mondae-style doc (why, how, component map, stack, tests, replicate). Add one by running the build-documentation skill, never by hand-editing generated docs.

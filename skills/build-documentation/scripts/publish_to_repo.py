@@ -92,6 +92,9 @@ def rebuild_index(repo):
                     rows.append(f"| `{n}` | {text} | {links(repo, kind, n)} |")
         sections.append((kind, rows))
     out = ["# Skills, bots and agents\n"]
+    site = pages_url(feedback)
+    if site:
+        out.append(f"**Open the docs: {site}** (one page per skill, bot and agent, no file browsing).\n")
     if creator:
         out.append(f"Created by {creator}." + (f" Feedback and issues: {feedback}" if feedback else "") + "\n")
     out.append("Each thing lives in its own folder with a Mondae-style doc (why, how, component map, stack, tests, replicate). "
@@ -113,7 +116,74 @@ def rebuild_index(repo):
                "Real accounts, ids and keys never go in this repo.\n")
     out.append("## Update rules\nSee `AGENTS.md`. Every change updates `CHANGELOG.md` and `docs/PROJECT_CONTEXT.md` first, then commits and pushes.\n")
     open(os.path.join(repo, "README.md"), "w", encoding="utf-8").write("\n".join(out))
+    site_index(repo)
     return sum(len(r) for _, r in sections)
+
+
+def pages_url(feedback):
+    m = re.match(r"https://github\.com/([^/]+)/([^/]+)", feedback or "")
+    return f"https://{m.group(1).lower()}.github.io/{m.group(2)}/" if m else ""
+
+
+def collect(repo):
+    """Every filed thing: kind, name, headline, page path, zip path, source folder."""
+    items, creator, feedback = [], "", ""
+    for kind, folder in KINDS.items():
+        root = os.path.join(repo, folder)
+        if not os.path.isdir(root):
+            continue
+        for n in sorted(os.listdir(root)):
+            p = os.path.join(root, n)
+            if not os.path.isdir(p) or n.startswith("_"):
+                continue
+            if kind == "skill" and not os.path.exists(os.path.join(p, "SKILL.md")):
+                continue
+            text, spec = headline(p if kind != "skill" else os.path.join(repo, "docs", n))
+            creator = creator or spec.get("creator", "")
+            feedback = feedback or spec.get("feedback_url", "")
+            cands = [f"docs/{n}/index.html"] if kind == "skill" else [f"{folder}/{n}/doc/index.html", f"{folder}/{n}/index.html"]
+            page = next((c for c in cands if os.path.exists(os.path.join(repo, c))), "")
+            z = f"dist/{n}.skill" if kind == "skill" and os.path.exists(os.path.join(repo, "dist", n + ".skill")) else ""
+            items.append(dict(kind=kind, name=n, text=text, page=page, zip=z, src=f"{folder}/{n}", updated=spec.get("updated", "")))
+    return items, creator, feedback
+
+
+def site_index(repo):
+    """Root index.html: a landing page so people open the docs instead of browsing files (GitHub Pages serves it)."""
+    items, creator, feedback = collect(repo)
+    esc = lambda t: (t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    names = {"skill": "Skills", "bot": "Bots", "agent": "Agents"}
+    blocks = []
+    for kind in KINDS:
+        cards = []
+        for it in [i for i in items if i["kind"] == kind]:
+            acts = []
+            if it["page"]:
+                acts.append(f'<a class="btn" href="{esc(it["page"])}">Open the doc</a>')
+            if it["zip"]:
+                acts.append(f'<a class="btn ghost" href="{esc(it["zip"])}" download>Download .skill</a>')
+            acts.append(f'<a class="btn ghost" href="{esc(it["src"])}/">Source</a>')
+            cards.append(f'<div class="card"><h3>{esc(it["name"])}</h3><p>{esc(it["text"])}</p><div class="acts">{"".join(acts)}</div></div>')
+        body = "".join(cards) or f'<p class="none">None filed yet.</p>'
+        blocks.append(f'<section><h2>{names[kind]}</h2><div class="grid">{body}</div></section>')
+    credit = f'<p class="credit">Created by <strong>{esc(creator)}</strong>' + (f' &middot; <a href="{esc(feedback)}">Feedback and issues</a>' if feedback else "") + "</p>" if creator else ""
+    html = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            "<title>Skills, bots and agents</title>"
+            "<style>:root{--bg:#11161D;--s:#182029;--fg:#E8E3D8;--dim:#9AA3AD;--rule:#2A3440;--ac:#D9A14D;color-scheme:dark}"
+            "@media(prefers-color-scheme:light){:root{--bg:#F0EEE8;--s:#fff;--fg:#1C2127;--dim:#5B6670;--rule:#D8D3C6;--ac:#B4793A;color-scheme:light}}"
+            "*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;padding:0 20px}"
+            ".w{max-width:980px;margin:0 auto;padding:48px 0 60px}h1{font:600 clamp(1.8rem,5vw,2.6rem)/1.15 Georgia,serif;margin:0 0 10px}"
+            "h2{font:600 1.3rem Georgia,serif;margin:34px 0 12px;border-top:1px solid var(--rule);padding-top:22px}"
+            ".lead{color:var(--dim);max-width:62ch}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}"
+            ".card{background:var(--s);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}"
+            ".card h3{margin:0;font:600 1rem ui-monospace,monospace}.card p{margin:0;color:var(--dim);font-size:.88rem;flex:1}"
+            ".acts{display:flex;gap:8px;flex-wrap:wrap}.btn{background:var(--ac);color:#11161D;text-decoration:none;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:8px}"
+            ".btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--rule)}.none,.credit{color:var(--dim);font-size:.88rem}a{color:var(--ac)}</style></head><body><div class=\"w\">"
+            "<h1>Skills, bots and agents</h1><p class=\"lead\">Each one has a doc that explains why it exists, how it works, how it was tested and how to copy it. Open the doc; the source and install files are one click away.</p>"
+            + "".join(blocks) + credit + "</div></body></html>")
+    open(os.path.join(repo, "index.html"), "w", encoding="utf-8").write(html)
+    open(os.path.join(repo, ".nojekyll"), "w").write("")
+    return len(items)
 
 
 def new_entry(repo, kind, name):
