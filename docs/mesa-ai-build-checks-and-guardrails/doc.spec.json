@@ -2,7 +2,7 @@
  "title": "mesa-ai-build-checks-and-guardrails: skill doc",
  "brand": "Build checks and guardrails",
  "kicker": "Skill collection \u00b7 skill \u00b7 Mesa AI builds",
- "headline": "This skill makes every Mesa AI case or build pass the same nine checks, five pre-build steps and one components map before any code is written.",
+ "headline": "This skill makes every Mesa AI case or build work through the same nine checks, five pre-build steps and one components map before any code is written.",
  "lead": "When the owner says \"build checks\", \"build guardrails\" or \"build requirements\", or starts a Mesa AI case, the skill reads the live playbook doc first, then produces two separate documents and a first Claude Code prompt that already contains the project files and the GitHub sync rule. It follows the course mentor's rules from the Mesa AI course.",
  "pills": [
   {
@@ -50,6 +50,14 @@
         "kind": "built"
        },
        "Part A, compulsory and in order. A failed kill-switch check stops the build."
+      ],
+      [
+       "Make sense, not just pass",
+       {
+        "pill": "built",
+        "kind": "built"
+       },
+       "Checks, guardrails and evals must make sense for the case and be explainable. Never tune or weaken a test just to turn it green; report failures honestly with a reason."
       ],
       [
        "Draw the components map as the answer-key PNG",

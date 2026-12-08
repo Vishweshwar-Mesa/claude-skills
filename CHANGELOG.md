@@ -53,3 +53,8 @@
 - What: Source-case sections with own-words briefs for Creator Outreach (Term 2 mid-term build, from the Drive folder linked in a Nexus announcement) and Account Signal Monitor (final examination problem statement, emailed 10 Oct). Movie Match note corrected to "starter build". Phlatbot brief (AI MRS build) not found in Nexus, Gmail or Drive; origin note kept. Section renamed "Source case from Mesa".
 - Why: owner said the briefs sit in announcements and emails; searched Nexus notifications and announcements, Gmail and Drive.
 - How: read the PDFs, updated projects/_source/make_projects.py, regenerated and re-published. Originals not republished.
+
+## 2026-12-08 - Build skill: make sense, not just pass
+- What: new ground rule in mesa-ai-build-checks-and-guardrails: checks, guardrails, evals and tests are mandatory for making sense and being explainable, not for all passing. Eval target in part-b.md reworded (failures fixed or understood, no tuning to go green). Doc headline and parts table updated; zip rebuilt.
+- Why: owner's rule: the crux is sense, not a green board.
+- How: edited SKILL.md, references/part-b.md and docs spec, re-published with publish_to_repo.py.

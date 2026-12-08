@@ -18,3 +18,4 @@ Projects (portfolio): projects/<name>/doc/ holds each case study; generator sour
 - 2026-12-08: Case mapping confirmed from Nexus: T1 C01 Meera, C02 Kargo, C03 Aangan, C04 Chief of Staff (Mondae); T2 C01 Freshroots and C02 Sprinto (private repos), C03-05 All In Capital (private).
 - 2026-12-08: origin notes added to the four builds with no Nexus case.
 - 2026-12-08: briefs added for Creator Outreach and Signal Monitor; Phlatbot brief not found; Movie Match is a starter build.
+- 2026-12-08: build skill rule 'make sense, not just pass' added (SKILL.md ground rules, part-b evals target). Owner must re-upload the .skill (Settings > Skills).

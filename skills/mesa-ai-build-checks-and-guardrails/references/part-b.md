@@ -28,7 +28,7 @@ Fine-tuning (ask only if the loop has plateaued): has the disagreement score pla
 - Are border cases covered? Per condition, five test types: deep valid, deep invalid, boundary high, boundary low, garbage or ambiguous input (flag to a human, do not hallucinate). Rough scale for a simple chatbot: 5 to 8 policy documents, 4 to 10 conditions each, 5 cases per condition, about 300 cases. Exhaustive coverage is the target; 100% is impossible.
 - Is there an eval at every judgment point in the flow?
 - Who generates the cases (an LLM told to be exhaustive, then a manual read-through) and who runs them (a different LLM than the one that built the app: maker-checker)?
-- Is there a harness that feeds inputs, captures output at each step, checks assertions, logs pass or fail and gives a report card? What is the target (iterate with root-cause analysis until 0 or 1 failures remain)?
+- Is there a harness that feeds inputs, captures output at each step, checks assertions, logs pass or fail and gives a report card? What is the target (iterate with root-cause analysis until every failure is either fixed or understood and explained; the evals must make sense for the case, and a green result that proves nothing is not the goal)?
 
 ## B4. Agents (only if the build is agentic)
 - Does this need an agent at all? If a simple pipeline works, use it.

@@ -2,7 +2,7 @@
 
 > Skill collection · skill · Mesa AI builds
 
-**This skill makes every Mesa AI case or build pass the same nine checks, five pre-build steps and one components map before any code is written.**
+**This skill makes every Mesa AI case or build work through the same nine checks, five pre-build steps and one components map before any code is written.**
 
 When the owner says "build checks", "build guardrails" or "build requirements", or starts a Mesa AI case, the skill reads the live playbook doc first, then produces two separate documents and a first Claude Code prompt that already contains the project files and the GitHub sync rule. It follows the course mentor's rules from the Mesa AI course.
 
@@ -17,6 +17,7 @@ The outcome: every build starts from the same compulsory pack, so the map matche
 | Job | Status | How |
 |---|---|---|
 | Run the 9 checks, 5 pre-build steps and components map | built | Part A, compulsory and in order. A failed kill-switch check stops the build. |
+| Make sense, not just pass | built | Checks, guardrails and evals must make sense for the case and be explainable. Never tune or weaken a test just to turn it green; report failures honestly with a reason. |
 | Draw the components map as the answer-key PNG | built | `scripts/draw_components_map.py`, JSON in, PNG out. Added and tested 2026-12-08. |
 | Cover guardrails, feedback loop, evals, cost, scraping, after launch | built | Part B, filled from the course mentor's defaults; assumed items are listed as Open items. |
 | Produce two separate documents | built | Document 1 is the course mentor's material. Document 2 is market-standard project files. |
