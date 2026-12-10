@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-10 (mesa-ai-build-checks-and-guardrails)
+- Skill now creates docs/company.md and docs/icp.md before any feature code, and every AI prompt that writes outreach or scores leads loads them. Added to SKILL.md (first-tasks list), references/output-docs.md, the doc page and the zip.
+- Why: class slide from the GTM Buildathon facilitator (not the mentor), example lead radar. Scope assumed. How: patched the sanitized repo copy; rebuilt the .skill zip.
 ## 2026-12-08 (projects)
 - New kind `project` (projects/<name>/): eight portfolio case studies for public repos (voice agent, hiring dashboard, Telegram post bot, flat-hunt app, movie picker, account signal monitor, creator outreach, franchise engine), each with brief, how it works, stack, guardrails, tests and a link to its GitHub repo. Landing page has a Projects filter; Source button links to the project's own repo.
 - Why: the page doubles as the owner's portfolio. How: read each repo's README and context files, wrote the pages in my own words (no client names, no personal names, no live URLs), scanned for secrets and personal details. Left out by owner's choice: expense-dashboard, broke-meter, chakhanasnacks. Private repos not included.
