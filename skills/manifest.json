@@ -1,0 +1,39 @@
+{
+  "skills": [
+    {
+      "name": "build-documentation",
+      "description": "Use when the user wants a shareable, living doc for a bot, agent, skill, automation or app they built: a Mondae-style page (why, how, component map, stack, parts, checks, replicate, open items) plus a markdown README and, for skills, the install zip. Triggers: 'document this build', 'make a Mondae doc', 'write the why and how doc', 'doc I can share'.",
+      "file": "dist/build-documentation.skill",
+      "sha256": "a933a3a8056eb532d33a014374268e0561c279a8c3daca90e601760e658d1d0c",
+      "updated": "2026-12-08T16:10:41+05:30"
+    },
+    {
+      "name": "design-inspiration",
+      "description": "Use for ANY UI, UX, design, layout, styling, theme, typography, component, page or animation request when building a website or app, in any style or none. Finds real references and agrees a direction before coding.",
+      "file": "dist/design-inspiration.skill",
+      "sha256": "e8c7f36b618f8c1793d16c205c2bff6260b637a593b06db329e48cd35b2cc180",
+      "updated": "2026-12-08T15:55:18+05:30"
+    },
+    {
+      "name": "mesa-ai-build-checks-and-guardrails",
+      "description": "Use when the owner says build checks, build guardrails or build requirements, or starts a Mesa AI case or build. Runs 9 checks, 5 pre-build steps, components map, guardrails, evals.",
+      "file": "dist/mesa-ai-build-checks-and-guardrails.skill",
+      "sha256": "d2c9945b520b9b2143b833c3232bdc1b03fbafad06502ae3d98b33ccd006dab3",
+      "updated": "2026-12-10T15:30:33+05:30"
+    },
+    {
+      "name": "skill-breakdown",
+      "description": "Use when the user wants to check, audit, review or understand a Claude skill they did not write (a downloaded .skill or zip, a folder, a GitHub skill) before installing it, or asks for a skill's info, hard rules and guardrails, bug sweep or security sweep. Triggers: \"scan this skill\", \"is this skill safe\", \"break down this skill\", \"audit a skill\".",
+      "file": "dist/skill-breakdown.skill",
+      "sha256": "0000ee885550d5705c2a8174059ba40430dc8ffed3f03eca5b4ed822c677448c",
+      "updated": "2026-12-08T15:55:18+05:30"
+    },
+    {
+      "name": "website-breakdown",
+      "description": "Break any website URL down page by page (every button, scroll, motion, code technique) into a structured inventory plus an interactive explorer, so the user can pick items to copy; then research libraries and write a build prompt. Use for \"break down this site\", \"how is this animation done\", \"I want to copy X from this website\", \"website breakdown\", or a URL plus a screenshot of one effect.",
+      "file": "dist/website-breakdown.skill",
+      "sha256": "9ac77bda0fccb102503389628345e2e51f1e15eaffd3aad334f85471368ef48d",
+      "updated": "2026-12-08T15:55:18+05:30"
+    }
+  ]
+}
