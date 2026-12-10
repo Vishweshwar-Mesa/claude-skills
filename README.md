@@ -35,6 +35,14 @@ None filed here yet. Each gets its own `agents/<name>/` folder.
 | `movie-match` | A movie and series matchmaker for two people who can never agree: each answers independently, both swipe, and a match shows exactly where to stream it in India. | [doc](projects/movie-match/doc/README.md) · [page](projects/movie-match/doc/index.html) |
 | `phlatbot` | A flat-search helper that captures each flatmate's constraints, filters listings with plain rules, and runs a blind vote. It never picks a flat for them. | [doc](projects/phlatbot/doc/README.md) · [page](projects/phlatbot/doc/index.html) |
 
+## Updating a skill
+Edit only under `skills/<name>/`, commit, push to `main`. The `Package skills` GitHub Action does the rest: it checks every `SKILL.md` (frontmatter `name` and `description` present, `name` equal to the folder name), rebuilds `dist/<name>.skill` as a deterministic zip with the skill folder at the top level, removes zips of deleted skills, rewrites `skills/manifest.json` (name, description, sha256 of the zip, last-updated commit date), adds the Download link and last-updated date to the doc pages and landing cards, and commits the result back as `github-actions[bot]` with `[skip ci]`.
+
+- Never edit a skill directly in a Claude account. The repo is the source; an account only receives a packaged `.skill`.
+- Pull before you edit, because the bot pushes to `main`.
+- To pull into another account: read `skills/manifest.json` (raw: https://raw.githubusercontent.com/Vishweshwar-Mesa/claude-skills/main/skills/manifest.json), compare each `sha256` with the one you already installed, and download only the `dist/<name>.skill` that changed.
+- If the build fails, the Actions log names the `SKILL.md` and the missing or mismatched field.
+
 ## Install a skill
 Download `dist/<name>.skill`, then add it in your Claude app under Settings, Skills. Each doc has a Replicate section with the exact steps and the files.
 

@@ -19,3 +19,4 @@ Projects (portfolio): projects/<name>/doc/ holds each case study; generator sour
 - 2026-12-08: origin notes added to the four builds with no Nexus case.
 - 2026-12-08: briefs added for Creator Outreach and Signal Monitor; Phlatbot brief not found; Movie Match is a starter build.
 - 2026-12-08: build skill rule 'make sense, not just pass' added (SKILL.md ground rules, part-b evals target). Owner must re-upload the .skill (Settings > Skills).
+- 2026-12-10: dist/*.skill and skills/manifest.json are now built by the Package skills Action (.github/workflows/package-skills.yml) on every push to skills/**, committed by github-actions[bot] with [skip ci]. Edit only under skills/<name>/; never edit a skill in a Claude account. Pull before editing. publish_to_repo.py still writes dist zips locally, but the Action's output replaces them on the next push.

@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-10 (packaging action)
+- Added `.github/workflows/package-skills.yml` (+ `.github/scripts/package_skills.py`, `inject_pages.py`, `.gitattributes`): on every push to `skills/**` it validates each SKILL.md, rebuilds dist/<name>.skill deterministically, drops stale zips, writes `skills/manifest.json`, and commits back with [skip ci]. Doc pages and landing cards get a Download .skill link and a last-updated date read from the manifest. README gained an Updating a skill section. No skill content changed.
+- Why: edits made here must always be packaged and ready to pull into another account. How: zip -X over a sorted file list with fixed timestamps so zips change only when content changes; tested locally for repeatable output and for the validation failure.
 ## 2026-12-10 (company.md and icp.md, deeper)
 - company.md now also holds identity, mission, vision and values, what the company holds dear, offer and work, timeline, leadership, testimonials, every published source link with date read, and build constraints; icp.md adds segments, personas, pains, buying journey, signals, language, scoring rubric and consent rules. Prompts load the relevant parts.
 - Why: the owner wanted the context files to carry everything a build must not contradict. How: patched SKILL.md and output-docs.md, refreshed the doc page, rebuilt the zip.

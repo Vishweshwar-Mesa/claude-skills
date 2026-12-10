@@ -1,0 +1,50 @@
+name: Package skills
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: package-skills
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main with full history
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Validate, package and write the manifest
+        run: python3 .github/scripts/package_skills.py
+
+      - name: Add download link and last-updated date to the Pages site
+        run: python3 .github/scripts/inject_pages.py
+
+      - name: Commit changes back to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dist skills/manifest.json docs index.html
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Package skills [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Ask GitHub Pages to rebuild (a [skip ci] push may not trigger it)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
