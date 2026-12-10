@@ -19,6 +19,7 @@ The outcome: every build starts from the same compulsory pack, so the map matche
 | Run the 9 checks, 5 pre-build steps and components map | built | Part A, compulsory and in order. A failed kill-switch check stops the build. |
 | Make sense, not just pass | built | Checks, guardrails and evals must make sense for the case and be explainable. Never tune or weaken a test just to turn it green; report failures honestly with a reason. |
 | Two context files first (company.md, icp.md) | built | Added 2026-12-10 from a class slide taught by the GTM Buildathon facilitator, not the mentor. Written before feature code; loaded by every AI prompt that writes outreach or scores leads; "not applicable" for internal tools. Scope assumed. |
+| Architecture files (ARCHITECTURE.md, DATA_ARCHITECTURE.md, DATA_MODEL.md) | built | Added 2026-12-10 at the owner's request, not a mentor rule. Document 2 only. Mermaid diagrams for the system, data flow and ER model, written before feature code and checked against the code. |
 | Draw the components map as the answer-key PNG | built | `scripts/draw_components_map.py`, JSON in, PNG out. Added and tested 2026-12-08. |
 | Cover guardrails, feedback loop, evals, cost, scraping, after launch | built | Part B, filled from the course mentor's defaults; assumed items are listed as Open items. |
 | Produce two separate documents | built | Document 1 is the course mentor's material. Document 2 is market-standard project files. |

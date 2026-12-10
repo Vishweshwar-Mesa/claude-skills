@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-10 (mesa-ai-build-checks-and-guardrails, architecture)
+- Skill now also creates docs/ARCHITECTURE.md (tech architecture), docs/DATA_ARCHITECTURE.md (data flow and stores) and docs/DATA_MODEL.md (tables and ER diagram) before feature code, with Mermaid diagrams checked against the code. Document 2 only.
+- Why: the owner wanted dedicated architecture steps and diagrams; the skill referenced docs/ARCHITECTURE.md but never created it. How: patched SKILL.md, references/output-docs.md, the doc page and spec; rebuilt the .skill zip.
 ## 2026-12-10 (mesa-ai-build-checks-and-guardrails)
 - Skill now creates docs/company.md and docs/icp.md before any feature code, and every AI prompt that writes outreach or scores leads loads them. Added to SKILL.md (first-tasks list), references/output-docs.md, the doc page and the zip.
 - Why: class slide from the GTM Buildathon facilitator (not the mentor), example lead radar. Scope assumed. How: patched the sanitized repo copy; rebuilt the .skill zip.
