@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-10 (company.md and icp.md, deeper)
+- company.md now also holds identity, mission, vision and values, what the company holds dear, offer and work, timeline, leadership, testimonials, every published source link with date read, and build constraints; icp.md adds segments, personas, pains, buying journey, signals, language, scoring rubric and consent rules. Prompts load the relevant parts.
+- Why: the owner wanted the context files to carry everything a build must not contradict. How: patched SKILL.md and output-docs.md, refreshed the doc page, rebuilt the zip.
 ## 2026-12-10 (mesa-ai-build-checks-and-guardrails, architecture)
 - Skill now also creates docs/ARCHITECTURE.md (tech architecture), docs/DATA_ARCHITECTURE.md (data flow and stores) and docs/DATA_MODEL.md (tables and ER diagram) before feature code, with Mermaid diagrams checked against the code. Document 2 only.
 - Why: the owner wanted dedicated architecture steps and diagrams; the skill referenced docs/ARCHITECTURE.md but never created it. How: patched SKILL.md, references/output-docs.md, the doc page and spec; rebuilt the .skill zip.
