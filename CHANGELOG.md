@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-14 (output shape)
+- Build skill now states the output shape: exactly two documents; the first Claude Code prompt is one code block inside Document 1 (before Open items), never a separate BUILD_PROMPT.md or third document; every repo file is created by Claude Code from instructions and starter content inside that one prompt.
+- Why: a recent run produced the prompt as its own file and the context files as extra deliverables, against the original structure. How: patched SKILL.md (A4) and references/output-docs.md.
 ## 2026-12-14 (default design file)
 - mesa-ai-build-checks-and-guardrails now creates docs/DESIGN.md before feature code so every build has at least a default design: direction (design-inspiration skill when available), light and dark tokens with a toggle, screens mapped to the components map, states, trust elements, accessibility and the functional flow. One line "no UI" for pure automations.
 - Why: the owner wanted every build to have an automatic design. How: patched SKILL.md and references/output-docs.md; the Package skills Action rebuilds the zip and manifest.

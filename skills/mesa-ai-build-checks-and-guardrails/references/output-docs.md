@@ -2,6 +2,8 @@
 
 Never mix these. Make each a separate document (a Claude Doc when the Docs type is available, otherwise a markdown file), titled with the project name.
 
+Exactly two documents, never three (rule from the owner, 14 Dec 2026). The first Claude Code prompt is NOT a separate file or document: it is the section of Document 1 just before Open items, written as ONE code block so the copy button copies all of it. Everything that belongs in the repo (AGENTS.md, CLAUDE.md, company.md, icp.md, ARCHITECTURE.md, DATA_ARCHITECTURE.md, DATA_MODEL.md, DESIGN.md, the changelog, the context file and the rest) is written inside that one prompt as instructions with starter content filled from the case, and Claude Code creates the files. None of them is delivered as its own document or file. Document 2 is only the reference copy of the same content.
+
 ## Document 1: the course mentor Build Pack (everything the course mentor taught)
 Sections in this order: Automation Brief; the 5 pre-build decisions; the 9 checks with the Cut; the components map (PNG plus table and hand-copy list); guardrails; feedback loop (quantified); evals; agents (if relevant); cost and scale; scraping (if relevant); build rules; production readiness; pricing (if relevant); after launch; delivery; first Claude Code prompt; open items. Only the course mentor's material and the owner's answers go in this document. Nothing from Document 2.
 
