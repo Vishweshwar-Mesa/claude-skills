@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-14 (default design file)
+- mesa-ai-build-checks-and-guardrails now creates docs/DESIGN.md before feature code so every build has at least a default design: direction (design-inspiration skill when available), light and dark tokens with a toggle, screens mapped to the components map, states, trust elements, accessibility and the functional flow. One line "no UI" for pure automations.
+- Why: the owner wanted every build to have an automatic design. How: patched SKILL.md and references/output-docs.md; the Package skills Action rebuilds the zip and manifest.
 ## 2026-12-10 (packaging action)
 - Added `.github/workflows/package-skills.yml` (+ `.github/scripts/package_skills.py`, `inject_pages.py`, `.gitattributes`): on every push to `skills/**` it validates each SKILL.md, rebuilds dist/<name>.skill deterministically, drops stale zips, writes `skills/manifest.json`, and commits back with [skip ci]. Doc pages and landing cards get a Download .skill link and a last-updated date read from the manifest. README gained an Updating a skill section. No skill content changed.
 - Why: edits made here must always be packaged and ready to pull into another account. How: zip -X over a sorted file list with fixed timestamps so zips change only when content changes; tested locally for repeatable output and for the validation failure.
