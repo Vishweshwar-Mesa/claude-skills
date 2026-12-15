@@ -28,6 +28,10 @@ Related tools, so they do not clash:
 - This skill finds and agrees the direction. If a general front-end design skill is available, use it for the craft of the build after the direction is agreed.
 - If the user wants a finished design deliverable (poster, mockup, screens to review and edit) and a Design artifact type is available, make that from the type, using the agreed direction.
 
+## Existing design check (do this before searching)
+
+If the project already has a design (a DESIGN.md, CSS variables or a Tailwind config, a theme provider, components, deployed pages), study it first, read-only, and do not start the inspiration search. Summarize the current direction in a few lines (palette, type, spacing, components, themes). Audit it against the Guardrails below: light and dark themes from tokens with a visible toggle that remembers the choice, states (loading, empty, error), contrast in both themes, and accessibility. Missing pieces (no dark theme or toggle, hard-coded colours, no DESIGN.md) are added without asking, in the project's own look. If the structure differs from the expected one (tokens in another place, another theme mechanism, a DESIGN.md with another layout), say what differs and why, then take one batched confirmation before moving or rewriting; never delete content, and leave unconfirmed items as they are. New references and a change of direction happen only when the person asks for a redesign or the project has no design yet. Update DESIGN.md in place and add only what improves the design; never create a second design file or pad it with generic guidance. When called from the mesa-ai-build-checks-and-guardrails skill in existing-project mode, hand the audit rows back to its audit table.
+
 ## Workflow
 
 1. **Pin down the target.** What is being designed (for example "SaaS landing page hero", "pricing section", "analytics dashboard") and the style words used. If the request is vague, make a sensible assumption and state it in one line. Do not ask a string of questions.

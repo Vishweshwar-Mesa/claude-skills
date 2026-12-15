@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-15 (existing project mode, update in place, credit optimization)
+- mesa-ai-build-checks-and-guardrails: EXISTING PROJECT MODE (study the repo read-only, audit table, create missing files, thicken thin ones, one batched confirmation before restructuring out-of-structure files, improvements per file, design kept as is and gaps filled); UPDATE IN PLACE, NO SLOP rule (no duplicate documents, no filler or decorative numbers); 4d CREDIT AND MODEL OPTIMIZATION (model routing, send less, do less, budgets, key hygiene, Claude Code credits, weekly review); prompt step 0 audit.
+- design-inspiration: existing design check before any inspiration search (audit against both themes, tokens, states; fill gaps; confirm before restructuring; update DESIGN.md in place).
+- Why: the owner wants repeat calls to improve what exists instead of creating new documents, and to keep AI slop and credit use down. How: patched both SKILL.md files; doc pages re-rendered; the Package skills Action rebuilds the zips.
 ## 2026-12-15 (cost, return and analytics page)
 - Build skill step 4b now also builds a cost vs return block (AI spend next to the human cost avoided, net saving, break-even volume) and a tool analytics block (primary metric against baseline, accept/edit/reject counts, early kill-switch rate, eval pass rate, review_events table) on the same dashboard, inside the first prompt.
 - Why: the owner asked whether the burn, cost-vs-return and analytics pages were in the skill; only burn was. How: patched SKILL.md (4b), references/part-b.md and references/output-docs.md; the Package skills Action rebuilds the zip.
