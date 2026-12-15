@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-15 (key security)
+- Build skill now has a KEY SECURITY block: docs/SECURITY.md, .gitignore then .env.example then a placeholder .env, least privilege, no secrets in the browser, mocks and sandbox keys in tests, gitleaks before every commit and in CI, a CI test that scans the repo and client bundle, leak response and a key register.
+- Why: the owner had keys leak in earlier builds and wants no leakage in storage or testing. How: patched SKILL.md (A4) and references/output-docs.md.
 ## 2026-12-14 (output shape)
 - Build skill now states the output shape: exactly two documents; the first Claude Code prompt is one code block inside Document 1 (before Open items), never a separate BUILD_PROMPT.md or third document; every repo file is created by Claude Code from instructions and starter content inside that one prompt.
 - Why: a recent run produced the prompt as its own file and the context files as extra deliverables, against the original structure. How: patched SKILL.md (A4) and references/output-docs.md.
