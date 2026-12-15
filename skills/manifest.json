@@ -18,8 +18,8 @@
       "name": "mesa-ai-build-checks-and-guardrails",
       "description": "Use when the owner says build checks, build guardrails or build requirements, or starts a Mesa AI case or build. Runs 9 checks, 5 pre-build steps, components map, guardrails, evals.",
       "file": "dist/mesa-ai-build-checks-and-guardrails.skill",
-      "sha256": "f8fb6161e1bdbc6405bfc2724ff310d03c39a37b9fc0e06cb00e536ad2263335",
-      "updated": "2026-12-14T23:52:44+05:30"
+      "sha256": "285d60f37df2ac39d7a85e9abc6c19a94b39e9b8264d38245e8e1aa8018f63ff",
+      "updated": "2026-12-15T16:43:05+05:30"
     },
     {
       "name": "skill-breakdown",
