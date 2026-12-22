@@ -1,4 +1,6 @@
 # Changelog
+## 2026-12-23 (voice exam doc page matches the skill)
+- Doc page: replaced "Edit the owner block" with the first-run questions and added the rubric scorecard step. Why: the page contradicted the skill. How: spec edit and re-render.
 ## 2026-12-23 (voice exam skill: student profile asked on first run)
 - mesa-voice-agent-exam: the owner block is replaced by a Student profile the skill fills itself on first run (name, GitHub username or none, submission route, Claude Code or terminal availability), from the chat, saved memory or one question batch with defaults. It never publishes to a GitHub account the student has not named.
 - Why: friends will not edit the skill file. How: rewrote the profile section and tied it to the ask-once batch; static audit passes; not yet tested in a fresh chat.

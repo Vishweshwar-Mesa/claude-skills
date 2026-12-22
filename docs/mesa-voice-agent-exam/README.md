@@ -47,6 +47,7 @@ The mode is picked from what the student pastes.
 8. **V6 Numbers and business note.**: Median and p95 latency, cost per call and per resolved call, saving against a human call.
 9. **V7 and V8 Submission.**: README, eval set, one-pager and deck outline. The Claude Code prompt is optional.
 10. **Improvement loop.**: After every test call: name the failure, tag it, change one thing, re-run the same eval row and then the full set, and log before and after.
+11. **Score yourself against the rubric.**: A scorecard runs after your first full test call, at 1:15 PM and before you submit. Per rubric line it shows the evidence, the band (1, 3 or 5) and the fix. It never promises a score; the grader decides.
 
 ## Component map
 
@@ -106,7 +107,7 @@ A skill is replicated by installing its files.
 
 1. **Get the zip.**: Download `mesa-voice-agent-exam.skill` from the Download button on the landing page or from `dist/` in the repo.
 2. **Add it in your own Claude account.**: Open Settings, find the Skills area and upload the file. Menu wording differs between web, desktop and mobile. Check it appears in the skill list.
-3. **Edit the owner block.**: In `SKILL.md`, replace the builder name and GitHub owner. Until you do, the skill will not publish to the original owner's account.
+3. **Answer the first-run questions.**: Nothing in SKILL.md is edited by hand. On first use the skill asks for your name, GitHub username (or none), submission route and whether Claude Code or a terminal is available, once, with defaults. It never publishes to a GitHub account you have not named.
 4. **Test it.**: Open a new chat and say: voice exam, what modes do you have? Then rehearse on the CareFirst practice case before exam day.
 5. **Keep one chat for the exam.**: The Claude history link is a submission item.
 

@@ -187,6 +187,10 @@
       {
        "t": "Improvement loop.",
        "d": "After every test call: name the failure, tag it, change one thing, re-run the same eval row and then the full set, and log before and after."
+      },
+      {
+       "t": "Score yourself against the rubric.",
+       "d": "A scorecard runs after your first full test call, at 1:15 PM and before you submit. Per rubric line it shows the evidence, the band (1, 3 or 5) and the fix. It never promises a score; the grader decides."
       }
      ]
     }
@@ -438,8 +442,8 @@
        "d": "Open Settings, find the Skills area and upload the file. Menu wording differs between web, desktop and mobile. Check it appears in the skill list."
       },
       {
-       "t": "Edit the owner block.",
-       "d": "In `SKILL.md`, replace the builder name and GitHub owner. Until you do, the skill will not publish to the original owner's account."
+       "t": "Answer the first-run questions.",
+       "d": "Nothing in SKILL.md is edited by hand. On first use the skill asks for your name, GitHub username (or none), submission route and whether Claude Code or a terminal is available, once, with defaults. It never publishes to a GitHub account you have not named."
       },
       {
        "t": "Test it.",
