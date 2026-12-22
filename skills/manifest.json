@@ -18,15 +18,15 @@
       "name": "mesa-ai-build-checks-and-guardrails",
       "description": "Use when the owner says build checks, build guardrails or build requirements, or starts a Mesa AI case or build. Runs 9 checks, 5 pre-build steps, components map, guardrails, evals.",
       "file": "dist/mesa-ai-build-checks-and-guardrails.skill",
-      "sha256": "067d22f481a7c7e0e4bf56d65828d70a6ab6a01c948a8d53b7d4a0f926ea147c",
-      "updated": "2026-12-22T23:22:56+05:30"
+      "sha256": "18b08c7fc6c219be031a487a013f5d9ad0fff394783f8254248daf0bb9536576",
+      "updated": "2026-12-23T00:07:16+05:30"
     },
     {
       "name": "mesa-voice-agent-exam",
       "description": "Use for the Mesa MRS 4 AI Assessment (Bolna voice agent exam, 23 Dec 2026) and any Bolna voice-agent build. Reads the assigned problem, then produces the agent prompt, tool JSON, tests, README, deck and submission pack.",
       "file": "dist/mesa-voice-agent-exam.skill",
-      "sha256": "62e0fdf2dec6baeba61171d3674d2ed5abf0f5ed4407b5c6d1b4b48c524d61f2",
-      "updated": "2026-12-23T00:04:26+05:30"
+      "sha256": "bbbafcd06b90e3618d23199f85405fc1ba546b7a0cd7dedcc4235927dbb28923",
+      "updated": "2026-12-23T00:07:16+05:30"
     },
     {
       "name": "skill-breakdown",
