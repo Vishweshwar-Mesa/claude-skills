@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-23 (voice exam skill: student profile asked on first run)
+- mesa-voice-agent-exam: the owner block is replaced by a Student profile the skill fills itself on first run (name, GitHub username or none, submission route, Claude Code or terminal availability), from the chat, saved memory or one question batch with defaults. It never publishes to a GitHub account the student has not named.
+- Why: friends will not edit the skill file. How: rewrote the profile section and tied it to the ask-once batch; static audit passes; not yet tested in a fresh chat.
 ## 2026-12-23 (voice exam skill: full-marks table and scorecard)
 - mesa-voice-agent-exam: rubric reference now has a per-line "what full marks looks like" table (bands 1, 3, 5 with proof to point at) and a SCORECARD run at three checkpoints; no score is promised.
 - Why: the owner wants students confident they meet the rubric. How: built from the brief rubric, the 1/3/5 class scale and the low-score reasons; the grader's exact scoring is not published.
