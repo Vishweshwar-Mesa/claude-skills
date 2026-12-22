@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-23 (voice exam skill: full-marks table and scorecard)
+- mesa-voice-agent-exam: rubric reference now has a per-line "what full marks looks like" table (bands 1, 3, 5 with proof to point at) and a SCORECARD run at three checkpoints; no score is promised.
+- Why: the owner wants students confident they meet the rubric. How: built from the brief rubric, the 1/3/5 class scale and the low-score reasons; the grader's exact scoring is not published.
 ## 2026-12-23 (voice exam skill: submission checklist)
 - mesa-voice-agent-exam: new references/submission-checklist.md (due-before-testing items, files to create, GitHub or Drive push, every form field with source and check, final checks) linked from V7.
 - Why: the owner asked for very clear instructions on what to create, push, upload and submit. How: built from the MRS 4 brief and guidelines.

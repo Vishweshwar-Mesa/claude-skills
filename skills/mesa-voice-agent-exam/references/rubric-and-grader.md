@@ -48,3 +48,20 @@ Also expect: "What happens when the API is down?" and "What did you try that did
 | Cannot explain latency or cost | Have the numbers from voice_metrics.py and the hop formula ready |
 | No tests or only one happy path | 10 or more rows covering failures, edges and safety |
 | Hidden limits not named | State limits in the README and one-pager (language coverage, seed-data only, no real payments, write retries) |
+
+# WHAT FULL MARKS LOOKS LIKE, LINE BY LINE (our reading of the class scale: 1 weak, 3 good, 5 excellent)
+The grader's exact scoring is not published; this is built from the brief's rubric table, the 1/3/5 scale and the low-score reasons. Use it as the scorecard target.
+
+| Line (pts) | 3 = good | 5 = excellent (aim here) | Proof to point at |
+|---|---|---|---|
+| Working agent (25) | Main flow completes live; a few retries | Main flow completes live on first try in a noisy and a quiet test, link opens in a private window, wallet funded, agent not paused | A recorded full call, Call History row, the call link |
+| Conversation quality (15) | Short turns, mostly natural | One question per turn, numbers as words, ids one character at a time, caller can interrupt, language switch keeps facts, tone fits the buyer | Transcript excerpts, the interruption test row |
+| Tools (15) | Right tool fires, errors handled | Every tool fires at the right moment with the right fields, writes only after a clear yes, each error code has a spoken fallback, no retry on writes | Execution logs per tool, the error map in the prompt, the "maybe" test row |
+| Latency and reliability (10) | Replies mostly fast | Median and worst latency measured and defended, filler line on every tool, fallback line when a tool or provider fails, one lever tried and its trade-off stated | Timeline numbers, voice_metrics.py output |
+| Edge cases and safety (10) | A few edge cases pass | Off-topic, forbidden promise, wrong verification twice, noise, human transfer with summary, "I do not know" all tested, with a failing case shown honestly | Eval rows and the test log |
+| Architecture, code, map (10) | Repo exists, map drawn | Public repo, clean tree, README with prompt, tool JSON, map that matches the build, setup in 5 steps, no key anywhere | The repo, the scan result |
+| Testing and metrics (10) | 10 cases run | 10 or more cases with pass and fail, pass rate, at least one fix made after a failure with before and after, metrics table | Test log with before and after |
+| Business (5) | Buyer and pain named | Buyer, pain, cost per resolved call against the human baseline, pilot go or no-go rule, price model, every number labelled real or example | The one-pager |
+
+# SCORECARD (run it, do not just say "ready")
+Run at three checkpoints: after the first full test call, at 1:15 PM, and before submitting. For each of the eight lines output: points | evidence found (name the file, log row or call) | band (1, 3 or 5) | the gap to the next band | the fix and its time cost. Rank fixes by marks gained per minute. Never write "this will score full marks": say which lines are at 5, which are at 3, and what is not yet evidenced. A line with no evidence is a 1 until the student shows it. Then walk the six grader questions and give the one-minute answer for this build.
