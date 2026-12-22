@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-23 (voice exam skill: ask once, one step at a time, verify after done)
+- mesa-voice-agent-exam: ASK ONCE per case replaces the never-ask rule; HOW TO DELIVER (what, why, exactly where, one step at a time, then wait for done); VERIFY AFTER DONE using the Bolna connector (read-only, extract fields with jq, never print tool headers), else the browser, else a screenshot; screen-guide has a connector field map; Bolna UI facts of 22 to 23 Dec added.
+- Why: the owner's feedback after reading the case flow. How: merged his edited copy, then reconciled the stale never-ask lines and added connector safety. Not yet tested in a fresh chat.
 ## 2026-12-23 (prompts for the app's own AI; improvement loop)
 - mesa-ai-build-checks-and-guardrails: new A4 item 4e, PROMPTS FOR THE APP'S OWN AI (Objective, Audience, Style and Tone, Context, Response format, version, docs/PROMPTS.md) with a written improvement loop tied to B2. Doc page and install zip regenerated.
 - mesa-voice-agent-exam: new IMPROVEMENT LOOP section (name the failure, tag it, change one thing, re-run, log before and after). Doc page and zip regenerated.

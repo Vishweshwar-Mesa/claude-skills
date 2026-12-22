@@ -6,6 +6,8 @@ Source: Bolna tutorial deck (16 Dec), Phase 1 and Phase 2 decks, 9 Dec session n
 Create agent (Agent Studio, three ways: from scratch, template, Auto Build) then Agent tab (prompt) then Intelligence (LLM) then Languages (voice and transcriber) then Engine and Calling then Tools then Test (Chat, Web Call, Get a call) then Phone numbers then Calls and batches then Call History. ALWAYS click Save agent before every test: a test runs the last saved version.
 
 ## Tabs and defaults
+Seen in the live UI on 22 to 23 Dec 2026 (the UI wins over the decks): new agents default to Hindi; the prompt is edited in a sectioned Canvas; the default voice is Eleven Turbo v2.5 (deprecated: use Eleven V4 Turbo). A Bolna connector exists in the directory (agents, call history, transcripts).
+
 
 | Tab | Setting | Default / rule |
 |---|---|---|

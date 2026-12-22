@@ -149,6 +149,10 @@
      "type": "steps",
      "items": [
       {
+       "t": "Ask once, deliver one step at a time, then verify.",
+       "d": "After reading the case the skill asks one short batch of case-specific questions with defaults. It then gives each prompt, tool or setting with what it is, why, and exactly where it goes, and when the student says done it checks the step with the Bolna connector or the browser."
+      },
+      {
        "t": "V0 Brief.",
        "d": "Domain, level, buyer, caller, the one job to finish, and what the agent will not do."
       },
@@ -276,11 +280,11 @@
      "rows": [
       [
        "SKILL.md",
-       "19994"
+       "22740"
       ],
       [
        "references/bolna-config.md",
-       "8512"
+       "8810"
       ],
       [
        "references/domains.md",
@@ -304,7 +308,7 @@
       ],
       [
        "references/screen-guide.md",
-       "3854"
+       "5617"
       ],
       [
        "references/setup-and-links.md",

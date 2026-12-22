@@ -1,5 +1,5 @@
 ---
-name: mesa-voice-agent-exam
+name: "mesa-voice-agent-exam"
 description: Use for the Mesa MRS 4 AI Assessment (Bolna voice agent exam, 23 Dec 2026) and any Bolna voice-agent build. Reads the assigned problem, then produces the agent prompt, tool JSON, tests, README, deck and submission pack.
 ---
 
@@ -16,7 +16,7 @@ The exam tests one thing: can you build a voice agent for a real business case t
 - Scripts: `scripts/voice_metrics.py` (median, p95 latency and cost per call from your numbers), `scripts/scan_secrets.py` (run before every push), `scripts/scaffold_repo.py` (creates the repo skeleton, scans, commits, and publishes a PUBLIC GitHub repo when `gh` is signed in).
 
 ## Ground rules (the student's standing rules, applied here)
-- NEVER ask the student questions. If a fact is missing, write "not in the case", use the default marked "Assumed (default)", list it under Open items, keep going. The only allowed question: one batched message listing files you are about to overwrite, sent before touching them.
+- ASK ONCE PER CASE: after reading the case and before building, send one short batch of at most five questions that are specific to this case (language and tone, what the student wants to add to the voice, anything the case leaves open). Offer a default for each. If unanswered, or the student says go, use the defaults marked "Assumed (default)". After that batch, ask nothing more except before overwriting files. Missing facts are "not in the case" and go under Open items.
 - Evidence only from the problem statement, the domain pack, the Sandbox API docs and the student's answers. Never invent endpoints, field names, seed records, amounts, the Mesa bot name or the student code. The domain pack and API contract arrive on exam morning; until they are pasted, every case fact is "sample, replace when the pack arrives".
 - MAKE SENSE, NOT JUST PASS: never weaken a test to turn it green. A failing test with a clear reason and a fix plan scores better than a fake green log. The grader asks "what didn't work".
 - KEY SECURITY (absolute): the class or sandbox key and the Bolna API key never appear in the repo, the README, the tool JSON in GitHub, the Drive folder, the Claude chat, screenshots or the test log. Repo copies of tool JSON use `Bearer <SANDBOX_KEY>`. The real key is pasted only inside Bolna tools, and the Bolna API key only in the submission form. Run `scripts/scan_secrets.py` before every push. If a key was ever pasted in chat, say so once and tell the student to rotate it.
@@ -27,7 +27,7 @@ The exam tests one thing: can you build a voice agent for a real business case t
 - TOOL-TYPE RULES (decide each tool once, write it in the prompt and the tool table): a read (GET, or a diagnostic POST such as a line test) = filler line, one retry, then the failure line. A customer-facing write (booking, ticket, notification) = clear yes first, never retried blind. An internal write the case requires (handoff summary) = no yes needed, never retried; if it fails, still transfer and say so aloud. The handoff summary is its own tool, called BEFORE Transfer Call, so the POST shows in Execution logs (the Transfer tool pre-call webhook is only a fallback). If unsure whether a POST changes data, treat it as a write.
 - CONFIRMATION MESSAGES: a notification about a booking the caller just agreed to needs no second yes (one question: "shall I send the confirmation to this number?" is enough if the channel or number is new). A message to a third party or a new channel needs a clear yes.
 - TRANSFER: always include the Transfer Call tool and a human-transfer rule, even if the case does not mention one; mark the destination "not in the case".
-- QUESTIONS FOR THE GRADER: list unclear points as a numbered block "Questions for the grader (10:20 to 11:00)" at the end of Open items. That is not asking the student.
+- QUESTIONS FOR THE GRADER: list unclear points as a numbered block "Questions for the grader (10:20 to 11:00)" at the end of Open items. That block goes to the student to take to the exam team; it is separate from the one ASK ONCE batch.
 - LANGUAGE (Hindi and English cases): the default language opens the call; the welcome message is bilingual (one short line in each) if the case does not choose. `pre_call_message` is a single fixed string, so write fillers as a short bilingual phrase. Say numbers as words in the language spoken (Hindi words for Hindi), never digits. Endpointing applies to Deepgram only; for a Sarvam Hindi transcriber note the setting is not available and test for cut-offs. Say amounts only from tool results, in whole rupees when the case says so.
 - PROMPT LENGTH: keep the pre-pack prompt near 600 words (`wc -w` on the block). Put filler lines only in the JSON `pre_call_message`; failure lines live only in the prompt, one shared line per tool class (read, write) unless a tool needs its own.
 - TOOL JSON: write the guessed method and path as text inside `description`; never add keys that Bolna does not define.
@@ -49,6 +49,21 @@ All routes: no keys anywhere. Without a shell the student checks every file by h
 ## GUIDE MODE (student is on a Bolna screen, or asks what to do next)
 Read references/screen-guide.md. Identify the tab from the screenshot or the student's words, then give DO, CHECK, COMMON MISTAKE and THEN for that tab only, with the exact values for the student's case. Apply DATA PLACEMENT in that file to every document or dataset the case mentions (prompt, knowledge base, Sandbox API tool, or eval only). Where the case gives no data, say "not in the case". Never type or ask for keys.
 
+## HOW TO DELIVER (every build)
+- Start by saying in plain words what is being built and the steps.
+- One step at a time. Never give a prompt, JSON or setting on its own: say what it is (explain terms like tool or eval set), why it is needed, and exactly where it goes (tab, button, paste, save). Then wait for "done".
+- The student drives. Do not fill or click in their account unless they ask.
+- Documents and delivery fit together: the plan and agent pack are still written up as Document 1 and Document 2 for the record, but the Bolna build is walked one step at a time from them. If the student says "give me everything", give it all at once, each item still with what, why and where.
+- Today's Bolna UI wins over the decks. Seen 22 Dec 2026: new agents default to Hindi (Canvas, plus sign, add English, make default); the prompt goes in the sectioned Canvas editor; use Eleven V4 Turbo, not v2.5.
+
+## VERIFY AFTER "DONE"
+"Done" is a claim to check, not a result. Check that the step was made and that it serves its purpose, before giving the next one:
+1. If a Bolna connector is connected, read the agent and its test executions with it. If it is not connected, offer it once.
+2. Else read the Bolna page in a signed-in browser tool.
+3. Else ask for a screenshot.
+CONNECTOR RULES (Bolna connector, read-only by default): use `get_user_info` to check wallet credit, `list_agents` to find the agent, `get_agent` to read the build, `list_agent_executions` and `get_execution` for test calls. Never call `create_agent`, `update_agent` or `delete_agent` unless the student asks in so many words. `get_agent` returns a very large result (about 100 KB): save it to a file and extract only what the step needs with jq (references/screen-guide.md has the field map). It can contain tool headers with the class key, and the Claude history is a submission item, so never print or quote the tool config; for tools verify through the execution results, and tell the student once if a key may have entered the history. Never repeat the account email or ids into the repo, docs or deck.
+After prompt or tools, have the student run a test call for that step and check the tool request and reply in Execution logs. Report pass or fail with the fix. Never read, type or repeat any key.
+
 ## Step 0: Read the live inputs
 1. If the Mesa Nexus tools exist, read the MRS 4 announcement, the brief and the guidelines again and use anything newer than this skill (dates, rules, rubric changes). If they cannot be read, say so in one line and use the baseline here.
 2. Pick the mode from what was pasted:
@@ -56,7 +71,8 @@ Read references/screen-guide.md. Identify the tab from the screenshot or the stu
    - Statement only, pack not released yet (the 10:00 situation): PRE-PACK MODE. Produce V0, V1, V2, V3 (lane table), the agent prompt, the eval set and tool JSON with `<BASE_URL_FROM_PACK>` / `<PATH_FROM_PACK>` placeholders, every tool name and field marked SAMPLE. Keep the prompt under about 600 words. Then say in one line: "paste the pack and I will update this pack in place". V6 in this mode is a list of what to collect, no numbers, and no test result is claimed. Also give a short Document 2 (file list, deck outline, form fields).
    - Nothing pasted: REHEARSAL MODE (references/exam-day.md) on the closest sample in references/domains.md, everything marked "sample".
 3. DOMAIN LABEL: the pasted case wins over `references/domains.md`, which is only a pattern library (its letters can differ from the case). If letter and content disagree, use the content and say so in the opening line. A pasted Medium case is built at the Medium pass line (80); never call it the wrong level.
-4. Open the pack with one line: which domain and level, which inputs were real and which are samples.
+4. ASK ONCE: send the one short batch of case-specific questions (see Ground rules) now, before building, with a default for each. Then continue with the answers, or the defaults if the student says go.
+5. Open the pack with one line: which domain and level, which inputs were real and which are samples.
 
 ## The pack (always in this order)
 

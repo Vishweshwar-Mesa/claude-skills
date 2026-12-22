@@ -37,15 +37,16 @@ The mode is picked from what the student pastes.
 | Full pack | Statement and domain pack with API contract | Complete pack with real paths and ids |
 | Submit | At the end | GitHub (web upload or Claude Code) or a Drive folder |
 
-1. **V0 Brief.**: Domain, level, buyer, caller, the one job to finish, and what the agent will not do.
-2. **V1 Five pre-build decisions.**: Outcome, baseline, workflow redesign, measurement plan and kill criterion.
-3. **V2 Nine checks.**: Kill switches, sizing and boundary checks adapted to voice, plus the one thing not to build.
-4. **V3 Components map.**: Swim lanes: Caller, Bolna, LLM, Sandbox API, outside action, human, monitoring.
-5. **V4 Bolna build sheet.**: Welcome message, prompt, settings and tools tab by tab, with a filler line and failure line per tool.
-6. **V5 Evals and test log.**: At least 10 cases from the seed records, run honestly after every change.
-7. **V6 Numbers and business note.**: Median and p95 latency, cost per call and per resolved call, saving against a human call.
-8. **V7 and V8 Submission.**: README, eval set, one-pager and deck outline. The Claude Code prompt is optional.
-9. **Improvement loop.**: After every test call: name the failure, tag it, change one thing, re-run the same eval row and then the full set, and log before and after.
+1. **Ask once, deliver one step at a time, then verify.**: After reading the case the skill asks one short batch of case-specific questions with defaults. It then gives each prompt, tool or setting with what it is, why, and exactly where it goes, and when the student says done it checks the step with the Bolna connector or the browser.
+2. **V0 Brief.**: Domain, level, buyer, caller, the one job to finish, and what the agent will not do.
+3. **V1 Five pre-build decisions.**: Outcome, baseline, workflow redesign, measurement plan and kill criterion.
+4. **V2 Nine checks.**: Kill switches, sizing and boundary checks adapted to voice, plus the one thing not to build.
+5. **V3 Components map.**: Swim lanes: Caller, Bolna, LLM, Sandbox API, outside action, human, monitoring.
+6. **V4 Bolna build sheet.**: Welcome message, prompt, settings and tools tab by tab, with a filler line and failure line per tool.
+7. **V5 Evals and test log.**: At least 10 cases from the seed records, run honestly after every change.
+8. **V6 Numbers and business note.**: Median and p95 latency, cost per call and per resolved call, saving against a human call.
+9. **V7 and V8 Submission.**: README, eval set, one-pager and deck outline. The Claude Code prompt is optional.
+10. **Improvement loop.**: After every test call: name the failure, tag it, change one thing, re-run the same eval row and then the full set, and log before and after.
 
 ## Component map
 
@@ -66,14 +67,14 @@ Plain files, no services.
 
 | File | Bytes |
 |---|---|
-| SKILL.md | 19994 |
-| references/bolna-config.md | 8512 |
+| SKILL.md | 22740 |
+| references/bolna-config.md | 8810 |
 | references/domains.md | 8246 |
 | references/exam-day.md | 6454 |
 | references/how-it-works.md | 3711 |
 | references/nine-checks.md | 1809 |
 | references/rubric-and-grader.md | 6724 |
-| references/screen-guide.md | 3854 |
+| references/screen-guide.md | 5617 |
 | references/setup-and-links.md | 3629 |
 | references/templates.md | 9059 |
 | references/worked-example-carefirst.md | 12314 |

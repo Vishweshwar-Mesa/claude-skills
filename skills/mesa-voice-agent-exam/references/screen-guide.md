@@ -5,7 +5,7 @@ For each tab give four things: DO (exact values for this case), CHECK (how to se
 
 | Tab | DO | CHECK | COMMON MISTAKE |
 |---|---|---|---|
-| Agent: welcome and prompt | Paste the welcome message and the prompt from the pack. Add a test value for every {{variable}}. Turn Hangup using a prompt ON and paste its rule | Chat with agent: greeting says AI and recording; no empty variable spoken | Forgetting Save agent; a variable with no test value |
+| Agent: welcome and prompt | New agents default to Hindi (seen 22 Dec): in the Canvas, use the plus sign, add English, make it default. The prompt goes in the sectioned Canvas editor. Paste the welcome message and the prompt from the pack. Add a test value for every {{variable}}. Turn Hangup using a prompt ON and paste its rule | Chat with agent: greeting says AI and recording; no empty variable spoken | Forgetting Save agent; a variable with no test value |
 | Intelligence | Pick the model and temperature the pack names; tokens per reply 300 | Cost per min in the header changed as expected | Large model chosen without testing speed |
 | Intelligence: Knowledge base | Only if DATA PLACEMENT below says so. Upload PDF or URL; wait for status "processed" | Ask a question only the document answers | Testing before it is processed; putting per-customer data here |
 | Languages | Voice and transcriber per language from the pack; add keywords (names of doctors, brands, places) | Speak a name from the keywords and read the transcript | Deprecated v2.5 Turbo voice |
@@ -24,3 +24,18 @@ For every file or data source the case or pack mentions, place it with this rule
 4. Historical data (past calls, transcripts, old tickets, sample logs): not uploaded to Bolna. Use it to (a) write eval cases, (b) set the baseline (cost, handle time), (c) pick the prompt's edge cases. Keep it out of the public repo if it holds personal data; the case companies are fictional, but do not publish seed records beyond what the README needs.
 5. Seed records and test phones from the pack: only in the eval set and test log.
 6. Nothing in the pack about a source: write "not in the case", use rule 1 or 3, never invent a document.
+
+# VERIFY WITH THE BOLNA CONNECTOR (read-only; fields seen on 23 Dec 2026)
+| Step the student says "done" for | Read with | Check |
+|---|---|---|
+| Wallet credit | get_user_info | wallet balance is above the cost of the planned test calls |
+| Agent exists | list_agents | name and status "processed" |
+| Welcome message | get_agent: agent_welcome_message | AI disclosure and recording notice present |
+| Prompt | get_agent: agent_prompts or composition_by_language | the four parts, the Objective line, no key; right language set as default |
+| Model, temperature, tokens | get_agent: tasks[0].tools_config.llm_agent.llm_config (model, provider, temperature, max_tokens) | match the pack |
+| Voice | get_agent: tasks[0].tools_config.synthesizer (provider, provider_config) | Eleven V4 Turbo, not v2.5 |
+| Transcriber and keywords | get_agent: tasks[0].tools_config.transcriber (provider, model, language, endpointing, keywords) | keywords include the case names |
+| Engine and calling settings | get_agent: tasks[0].task_config (hangup, silence, interruption words, noise cancellation) | match the pack |
+| Tools | get_agent: tasks[0].tools_config.api_tools (extract names and methods only, never headers) and a test call | each tool appears; tool request and reply in the execution |
+| A test call | list_agent_executions, get_execution | transcript, termination reason, cost, extracted data; pass or fail with the fix |
+Verify means: it was done AND it serves the purpose (for example the prompt is present and the call follows it). Use screenshots or the page text only if the connector is not connected.
