@@ -45,7 +45,7 @@
 - Why: class slide from the GTM Buildathon facilitator (not the mentor), example lead radar. Scope assumed. How: patched the sanitized repo copy; rebuilt the .skill zip.
 ## 2026-12-08 (projects)
 - New kind `project` (projects/<name>/): eight portfolio case studies for public repos (voice agent, hiring dashboard, Telegram post bot, flat-hunt app, movie picker, account signal monitor, creator outreach, franchise engine), each with brief, how it works, stack, guardrails, tests and a link to its GitHub repo. Landing page has a Projects filter; Source button links to the project's own repo.
-- Why: the page doubles as the owner's portfolio. How: read each repo's README and context files, wrote the pages in my own words (no client names, no personal names, no live URLs), scanned for secrets and personal details. Left out by owner's choice: expense-dashboard, broke-meter, chakhanasnacks. Private repos not included.
+- Why: the page doubles as the owner's portfolio. How: read each repo's README and context files, wrote the pages in my own words (no client names, no personal names, no live URLs), scanned for secrets and personal details. Some repos were left out by the owner's choice. Private repos not included.
 ## 2026-12-08 (navigation)
 - Every doc page and the Mondae page now has a sticky "All docs" back link to the landing page; the landing page has search and Skills/Bots/Agents filters with a live count.
 - Why: no way back from a doc, and the landing page was static. How: render_doc.py adds the link from the repo's feedback URL (or home_url in the spec); publish_to_repo.py builds the search and filters; tested locally in a browser. Stays on GitHub Pages (no Vercel needed).
@@ -85,7 +85,7 @@
 
 ## 2026-12-08 - Real case briefs on project pages
 - What: "Source case on Mesa Nexus" sections now hold own-words summaries of Term 1 Case 01 (Meera, content backlog), Case 02 (Kargo, hiring backlog) and Case 03 (Aangan, unanswered enquiries), read from the problem statements in Nexus, with the list of items Mesa provided.
-- Why: the first pass only had file names. Case 04 (Your Own Chief of Staff) is the Mondae build; Term 2 Case 01 (Freshroots demand planning) and Case 02 (Sprinto cold outreach) belong to the private repos.
+- Why: the first pass only had file names. Case 04 (Your Own Chief of Staff) is the Mondae build; the Term 2 cases belong to private repos.
 - How: read the PDFs in the Nexus viewer, updated `case_sec` calls in projects/_source/make_projects.py, regenerated and re-published. Originals and answer keys not republished.
 
 ## 2026-12-08 - Origin notes for builds without a Nexus case

@@ -10,8 +10,9 @@ Each thing lives in its own folder with a Mondae-style doc (why, how, component 
 | Skill | What it does | Docs | Install | Updated |
 |---|---|---|---|---|
 | `build-documentation` | build-documentation turns a bot, agent, skill or build into a Mondae-style page, a README and, for skills, an install zip. | [doc](docs/build-documentation/README.md) · [page](docs/build-documentation/index.html) | [zip](dist/build-documentation.skill) | 2026-12-08 |
-| `design-inspiration` | design-inspiration stops generic UI by finding real references first and agreeing a direction before any code. | [doc](docs/design-inspiration/README.md) · [page](docs/design-inspiration/index.html) | [zip](dist/design-inspiration.skill) | 2026-12-08 |
-| `mesa-ai-build-checks-and-guardrails` | This skill makes every Mesa AI case or build work through the same nine checks, five pre-build steps and one components map before any code is written. | [doc](docs/mesa-ai-build-checks-and-guardrails/README.md) · [page](docs/mesa-ai-build-checks-and-guardrails/index.html) | [zip](dist/mesa-ai-build-checks-and-guardrails.skill) | 2026-12-10 |
+| `design-inspiration` | design-inspiration stops generic UI by finding real references first and agreeing a direction before any code. | [doc](docs/design-inspiration/README.md) · [page](docs/design-inspiration/index.html) | [zip](dist/design-inspiration.skill) | 2026-12-15 |
+| `mesa-ai-build-checks-and-guardrails` | This skill makes every Mesa AI case or build work through the same nine checks, five pre-build steps and one components map before any code is written. | [doc](docs/mesa-ai-build-checks-and-guardrails/README.md) · [page](docs/mesa-ai-build-checks-and-guardrails/index.html) | [zip](dist/mesa-ai-build-checks-and-guardrails.skill) | 2026-12-15 |
+| `mesa-voice-agent-exam` | A skill that turns a Bolna voice-agent exam problem into a build pack, a tested prompt and a submission. | [doc](docs/mesa-voice-agent-exam/README.md) · [page](docs/mesa-voice-agent-exam/index.html) | [zip](dist/mesa-voice-agent-exam.skill) | 2026-12-22 |
 | `skill-breakdown` | This skill reads a Claude skill you did not write and tells you what it is, what it promises, what is broken and what looks dangerous, before you install it. | [doc](docs/skill-breakdown/README.md) · [page](docs/skill-breakdown/index.html) | [zip](dist/skill-breakdown.skill) | 2026-12-08 |
 | `website-breakdown` | website-breakdown turns any site into a clickable inventory of its motions and interactions, so you pick what to copy and get a build prompt for it. | [doc](docs/website-breakdown/README.md) · [page](docs/website-breakdown/index.html) | [zip](dist/website-breakdown.skill) | 2026-12-08 |
 
@@ -34,14 +35,6 @@ None filed here yet. Each gets its own `agents/<name>/` folder.
 | `meera-voice-bot` | A Telegram bot that turns a raw note into a LinkedIn post draft in the writer's own voice, and refuses to draft anything not worth posting. | [doc](projects/meera-voice-bot/doc/README.md) · [page](projects/meera-voice-bot/doc/index.html) |
 | `movie-match` | A movie and series matchmaker for two people who can never agree: each answers independently, both swipe, and a match shows exactly where to stream it in India. | [doc](projects/movie-match/doc/README.md) · [page](projects/movie-match/doc/index.html) |
 | `phlatbot` | A flat-search helper that captures each flatmate's constraints, filters listings with plain rules, and runs a blind vote. It never picks a flat for them. | [doc](projects/phlatbot/doc/README.md) · [page](projects/phlatbot/doc/index.html) |
-
-## Updating a skill
-Edit only under `skills/<name>/`, commit, push to `main`. The `Package skills` GitHub Action does the rest: it checks every `SKILL.md` (frontmatter `name` and `description` present, `name` equal to the folder name), rebuilds `dist/<name>.skill` as a deterministic zip with the skill folder at the top level, removes zips of deleted skills, rewrites `skills/manifest.json` (name, description, sha256 of the zip, last-updated commit date), adds the Download link and last-updated date to the doc pages and landing cards, and commits the result back as `github-actions[bot]` with `[skip ci]`.
-
-- Never edit a skill directly in a Claude account. The repo is the source; an account only receives a packaged `.skill`.
-- Pull before you edit, because the bot pushes to `main`.
-- To pull into another account: read `skills/manifest.json` (raw: https://raw.githubusercontent.com/Vishweshwar-Mesa/claude-skills/main/skills/manifest.json), compare each `sha256` with the one you already installed, and download only the `dist/<name>.skill` that changed.
-- If the build fails, the Actions log names the `SKILL.md` and the missing or mismatched field.
 
 ## Install a skill
 Download `dist/<name>.skill`, then add it in your Claude app under Settings, Skills. Each doc has a Replicate section with the exact steps and the files.

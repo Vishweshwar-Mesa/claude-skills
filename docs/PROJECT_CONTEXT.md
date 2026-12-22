@@ -12,10 +12,10 @@ Landing page: index.html at the root (built by publish_to_repo.py) lists every d
 
 HARD RULE: any change to a skill, bot or agent must be synced here in the same turn (docs, zip, CHANGELOG, this file, commit, push, verify live page). No asking, no claiming done before the push.
 
-Projects (portfolio): projects/<name>/doc/ holds each case study; generator source in projects/_source/make_projects.py. Public repos only; owner excluded expense-dashboard, broke-meter and chakhanasnacks. Private repos (portkey-passport-site, all-in-capital-screener, sprinto-outreach-agent, freshroots-demand-planning) are not filed until the owner makes them public.
+Projects (portfolio): projects/<name>/doc/ holds each case study; generator source in projects/_source/make_projects.py. Public repos only; some repos are left out by the owner's choice; private repos are not filed until the owner makes them public.
 
 - 2026-12-08: four project pages carry a 'Source case on Mesa Nexus' section (own-words summary + list of Nexus items). Original case files and answer keys intentionally not published. Phlatbot, Movie Match, Creator Outreach and Signal Monitor have no mapped Nexus case yet.
-- 2026-12-08: Case mapping confirmed from Nexus: T1 C01 Meera, C02 Kargo, C03 Aangan, C04 Chief of Staff (Mondae); T2 C01 Freshroots and C02 Sprinto (private repos), C03-05 All In Capital (private).
+- 2026-12-08: Case mapping confirmed from Nexus: T1 C01 Meera, C02 Kargo, C03 Aangan, C04 Chief of Staff (Mondae); the Term 2 cases are in private repos.
 - 2026-12-08: origin notes added to the four builds with no Nexus case.
 - 2026-12-08: briefs added for Creator Outreach and Signal Monitor; Phlatbot brief not found; Movie Match is a starter build.
 - 2026-12-08: build skill rule 'make sense, not just pass' added (SKILL.md ground rules, part-b evals target). Owner must re-upload the .skill (Settings > Skills).
