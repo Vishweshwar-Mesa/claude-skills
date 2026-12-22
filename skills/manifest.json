@@ -25,8 +25,8 @@
       "name": "mesa-voice-agent-exam",
       "description": "Use for the Mesa MRS 4 AI Assessment (Bolna voice agent exam, 23 Dec 2026) and any Bolna voice-agent build. Reads the assigned problem, then produces the agent prompt, tool JSON, tests, README, deck and submission pack.",
       "file": "dist/mesa-voice-agent-exam.skill",
-      "sha256": "5b6ece28c03e0b7e64cf4a2face7b06106adaa679502bb9a02af2b913ccfaa8a",
-      "updated": "2026-12-23T00:18:43+05:30"
+      "sha256": "445af4e58980ecaed03a45f19b947be1f02f4fb74b002f230cdaca1ef0d38bfa",
+      "updated": "2026-12-23T00:26:59+05:30"
     },
     {
       "name": "skill-breakdown",
