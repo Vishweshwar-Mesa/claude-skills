@@ -19,6 +19,7 @@ Built from the course mentor's AI sessions and the MESA Case 01 sample (problem 
 - GitHub owner for new repos: github.com/YOUR-GITHUB-USER. Default host: Vercel.
 - Live playbook doc (Step 0): Claude Docs id YOUR-PLAYBOOK-DOC-ID. Someone else reusing this skill has no access to it: Step 0 then falls back to the baseline in this skill and says so in one line.
 - Where things live: Part A and the GitHub rule are in this file. Part B is in references/part-b.md. The two output documents are described in references/output-docs.md. Read those files only when the trigger needs them.
+- VOICE AGENTS (Bolna, call agents, the voice exam): this skill does not run them. Hand off to the mesa-voice-agent-exam skill, which has the voice pre-build decisions, Bolna settings, tool JSON with filler and failure lines, eval set, latency and cost numbers, and the exam submission pack. Only the 9 checks and the swim-lane components map are shared: reuse scripts/draw_components_map.py from this skill for the voice map. The Vercel and local-code-to-GitHub flow does not apply to a Bolna agent, but the no-keys-in-repo, update-in-place and never-ask rules still do.
 
 ## Step 0: Read the live playbook first (so the owner never has to re-tell you)
 The owner's playbook is a living doc that a scheduled task updates after every the course mentor session: Claude Docs, id YOUR-PLAYBOOK-DOC-ID, link YOUR-PLAYBOOK-LINK. Before anything else:
