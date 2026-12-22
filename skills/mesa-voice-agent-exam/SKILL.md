@@ -104,5 +104,8 @@ One self-contained prompt. It must tell Claude Code to:
 4. Never paste any key anywhere; use placeholders.
 If the student uses ROUTE 1 or 3, skip this prompt and say so in one line: the student copies Document 2 into the repo or Drive folder by hand.
 
+## IMPROVEMENT LOOP (the feedback loop for the agent prompt)
+Run it after every test call, from the first call to 1:30 PM: (1) read the call in Call History (transcript, Timeline, Execution logs) and name the failure in one line; (2) tag it (hallucination, wrong tool call, latency, interruption, missing filler, wrong language, guardrail break); (3) change ONE thing in the prompt, tool JSON or settings; (4) Save agent and re-run the same eval row, then the full eval set before the final submit; (5) log before and after in the test log, keep the change only if the numbers or the call improve, and revert it if not. Say each change and why in one line; the grader asks "what did you change and why".
+
 ## Self-check gate before submit (score every line against the rubric)
 Walk references/rubric-and-grader.md: for each of the 8 rubric lines, name the evidence and the weakest point, then fix the weakest first. Then the safety checks: agent link opens in a private window; repo is public and clean; no key anywhere; Telegram `/start` done; Bolna wallet has credit; every tool has a filler line and a failure line; transfer works; the test log has 10 or more rows with honest results (rows are "not run" until tested; this gate applies at 1:30, not at 10:00).

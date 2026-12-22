@@ -45,6 +45,7 @@ The mode is picked from what the student pastes.
 6. **V5 Evals and test log.**: At least 10 cases from the seed records, run honestly after every change.
 7. **V6 Numbers and business note.**: Median and p95 latency, cost per call and per resolved call, saving against a human call.
 8. **V7 and V8 Submission.**: README, eval set, one-pager and deck outline. The Claude Code prompt is optional.
+9. **Improvement loop.**: After every test call: name the failure, tag it, change one thing, re-run the same eval row and then the full set, and log before and after.
 
 ## Component map
 
@@ -65,16 +66,17 @@ Plain files, no services.
 
 | File | Bytes |
 |---|---|
-| SKILL.md | 18727 |
+| SKILL.md | 19994 |
 | references/bolna-config.md | 8512 |
 | references/domains.md | 8246 |
 | references/exam-day.md | 6454 |
+| references/how-it-works.md | 3711 |
 | references/nine-checks.md | 1809 |
 | references/rubric-and-grader.md | 6724 |
 | references/screen-guide.md | 3854 |
 | references/setup-and-links.md | 3629 |
-| references/templates.md | 8609 |
-| references/worked-example-carefirst.md | 12003 |
+| references/templates.md | 9059 |
+| references/worked-example-carefirst.md | 12314 |
 | scripts/draw_components_map.py | 5594 |
 | scripts/scaffold_repo.py | 7593 |
 | scripts/scan_secrets.py | 3661 |
@@ -111,4 +113,4 @@ A skill is replicated by installing its files.
 Created by Vishweshwar Gupta Komaravelli | Feedback: https://github.com/Vishweshwar-Mesa/claude-skills/issues
 
 ---
-Last updated 2026-12-22
+Last updated 2026-12-23

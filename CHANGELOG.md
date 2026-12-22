@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-23 (prompts for the app's own AI; improvement loop)
+- mesa-ai-build-checks-and-guardrails: new A4 item 4e, PROMPTS FOR THE APP'S OWN AI (Objective, Audience, Style and Tone, Context, Response format, version, docs/PROMPTS.md) with a written improvement loop tied to B2. Doc page and install zip regenerated.
+- mesa-voice-agent-exam: new IMPROVEMENT LOOP section (name the failure, tag it, change one thing, re-run, log before and after). Doc page and zip regenerated.
+- Why: the owner asked for feedback loops in the prompts and for the new prompt lines to reach the other skills that write runtime prompts. How: edited both SKILL.md files, refreshed the embedded files and zips in the doc specs, re-rendered; other skills not changed and not yet re-tested.
 ## 2026-12-23 (voice exam skill: Objective and Who-is-calling lines)
 - mesa-voice-agent-exam: the voice prompt template and the CareFirst sample now carry an explicit Objective line and a Who-is-calling line, so Context, Objective, Style, Tone, Audience and Response format are all visible inside the four-part layout.
 - Why: the owner asked whether the prompts should follow a CO-STAR-style format. How: mapped CO-STAR onto the existing template and added the two missing lines; structure unchanged.

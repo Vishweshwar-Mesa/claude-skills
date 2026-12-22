@@ -24,7 +24,7 @@
  ],
  "search": "Claude skill for a Bolna voice agent exam. Modes: setup, guide, rehearsal, pre-pack, full pack. Produces brief, nine checks, components map, Bolna build sheet, tool JSON, evals, metrics, README and submission via GitHub or a Drive folder. Keys never go in the repo.",
  "footer": "mesa-voice-agent-exam \u00b7 skill doc",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "creator": "Vishweshwar Gupta Komaravelli",
  "feedback_url": "https://github.com/Vishweshwar-Mesa/claude-skills/issues",
  "feedback_label": "open an issue on GitHub",
@@ -179,6 +179,10 @@
       {
        "t": "V7 and V8 Submission.",
        "d": "README, eval set, one-pager and deck outline. The Claude Code prompt is optional."
+      },
+      {
+       "t": "Improvement loop.",
+       "d": "After every test call: name the failure, tag it, change one thing, re-run the same eval row and then the full set, and log before and after."
       }
      ]
     }
@@ -272,7 +276,7 @@
      "rows": [
       [
        "SKILL.md",
-       "18727"
+       "19994"
       ],
       [
        "references/bolna-config.md",
@@ -285,6 +289,10 @@
       [
        "references/exam-day.md",
        "6454"
+      ],
+      [
+       "references/how-it-works.md",
+       "3711"
       ],
       [
        "references/nine-checks.md",
@@ -304,11 +312,11 @@
       ],
       [
        "references/templates.md",
-       "8609"
+       "9059"
       ],
       [
        "references/worked-example-carefirst.md",
-       "12003"
+       "12314"
       ],
       [
        "scripts/draw_components_map.py",
