@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-23 (voice exam skill: Objective and Who-is-calling lines)
+- mesa-voice-agent-exam: the voice prompt template and the CareFirst sample now carry an explicit Objective line and a Who-is-calling line, so Context, Objective, Style, Tone, Audience and Response format are all visible inside the four-part layout.
+- Why: the owner asked whether the prompts should follow a CO-STAR-style format. How: mapped CO-STAR onto the existing template and added the two missing lines; structure unchanged.
 ## 2026-12-22 (voice exam skill: explain every step; portfolio sweep)
 - mesa-voice-agent-exam: new references/how-it-works.md (what each automated step does, the by-hand twin, Bolna click path, five-line viva) and an UNDERSTAND, DON'T JUST RUN rule. Added the skill doc page and landing card.
 - Portfolio sweep: removed a mentor name, a personal venture mention and private-repo names from public pages and notes; the creator credit stays.
