@@ -40,10 +40,10 @@ Medium: flight status and one-option rebook. Look up the PNR, say the status, of
 Hard: telecom support agent with warm handoff, INBOUND.
 - Verify by registered mobile plus last 4 digits of the account number.
 - Diagnose "no internet": check outage in the area, check plan and data balance, run a line test, create a ticket with priority.
-- Transfer to a human with a spoken and a written summary. POST the summary to the handoff endpoint BEFORE the transfer.
+- Transfer to a human with a spoken and a written summary: say a short summary to the caller before the transfer, and POST the written summary to the handoff endpoint BEFORE the transfer (the human reads the POSTed summary; the agent cannot speak to the human after Transfer Call).
 Design suggestion:
 - Tools: verify_customer (read), check_outage (read, by pincode), get_plan_and_balance (read), run_line_test (read or action), create_ticket (write, with priority), post_handoff_summary (write, before transfer), transfer.
-- Prompt specifics: diagnostic order is fixed (outage, then balance and plan, then line test, then ticket); priority rule stated explicitly (derive from the pack, else mark Assumed); summary template: who, what was checked and the results, what was tried, why transferring, ticket id; say the summary aloud in one sentence to the caller and to the human.
+- Prompt specifics: diagnostic order is fixed (outage, then balance and plan, then line test, then ticket); priority rule stated explicitly (derive from the pack, else mark Assumed); summary template: who, what was checked and the results, what was tried, why transferring, ticket id; say the summary aloud in one sentence to the caller before the transfer; the human reads the POSTed summary.
 - Edge cases: verification fails twice, outage active (do not create a duplicate ticket), data exhausted, line test fails, caller angry (transfer early), the handoff POST fails (still transfer, tell the human verbally, log it).
 - Business case: easy calls to the agent and complex or emotional calls to humans (the pitch that worked in the 9 Dec session), containment, handle time.
 Medium: data balance and outage agent. Verify the caller, say the data balance and plan expiry, check outage for the pincode, create a ticket if necessary.

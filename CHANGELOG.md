@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-23 (voice exam skill: fixes from the flow test)
+- mesa-voice-agent-exam: WALK ORDER (S0 to S9), where the written pack lives, ASK ONCE exemptions, verification time cap and screenshot hygiene, pre-pack no-invention marking, and the transfer summary rule (the human reads the POSTed summary).
+- Why: a fresh-agent test of ask-once, one-step-at-a-time and verify-after-done found clashes with the older two-document and pre-pack rules. How: patched SKILL.md, domains.md and screen-guide.md; static audit passes; the new flow is not yet tested live.
 ## 2026-12-23 (voice exam skill: ask once, one step at a time, verify after done)
 - mesa-voice-agent-exam: ASK ONCE per case replaces the never-ask rule; HOW TO DELIVER (what, why, exactly where, one step at a time, then wait for done); VERIFY AFTER DONE using the Bolna connector (read-only, extract fields with jq, never print tool headers), else the browser, else a screenshot; screen-guide has a connector field map; Bolna UI facts of 22 to 23 Dec added.
 - Why: the owner's feedback after reading the case flow. How: merged his edited copy, then reconciled the stale never-ask lines and added connector safety. Not yet tested in a fresh chat.

@@ -30,6 +30,7 @@ For every file or data source the case or pack mentions, place it with this rule
 |---|---|---|
 | Wallet credit | get_user_info | wallet balance is above the cost of the planned test calls |
 | Agent exists | list_agents | name and status "processed" |
+| Default language | get_agent: composition_by_language, tasks[0].task_config (language settings) and the transcriber language | the agent opens in the language the case needs (new agents default to Hindi) |
 | Welcome message | get_agent: agent_welcome_message | AI disclosure and recording notice present |
 | Prompt | get_agent: agent_prompts or composition_by_language | the four parts, the Objective line, no key; right language set as default |
 | Model, temperature, tokens | get_agent: tasks[0].tools_config.llm_agent.llm_config (model, provider, temperature, max_tokens) | match the pack |
