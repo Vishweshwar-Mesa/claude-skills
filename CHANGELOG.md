@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-23 (voice exam skill: submission checklist)
+- mesa-voice-agent-exam: new references/submission-checklist.md (due-before-testing items, files to create, GitHub or Drive push, every form field with source and check, final checks) linked from V7.
+- Why: the owner asked for very clear instructions on what to create, push, upload and submit. How: built from the MRS 4 brief and guidelines.
 ## 2026-12-23 (voice exam skill: fixes from the flow test)
 - mesa-voice-agent-exam: WALK ORDER (S0 to S9), where the written pack lives, ASK ONCE exemptions, verification time cap and screenshot hygiene, pre-pack no-invention marking, and the transfer summary rule (the human reads the POSTed summary).
 - Why: a fresh-agent test of ask-once, one-step-at-a-time and verify-after-done found clashes with the older two-document and pre-pack rules. How: patched SKILL.md, domains.md and screen-guide.md; static audit passes; the new flow is not yet tested live.
