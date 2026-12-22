@@ -12,7 +12,7 @@ The exam tests one thing: can you build a voice agent for a real business case t
 ## Owner profile (edit when sharing)
 - Builder: the owner. Mentor: the mentor. Grader: the grader.
 - GitHub owner: github.com/YOUR-GITHUB-USER. The exam repo MUST be public (exam rule), so the no-secrets rule below is absolute.
-- Read references only when needed: `references/rubric-and-grader.md` (marks, grader questions, answer shapes), `references/domains.md` (A to D, Hard and Medium), `references/bolna-config.md` (every setting and default), `references/templates.md` (prompt, tool JSON, eval set, test log, README, one-pager, deck), `references/exam-day.md` (clock, conduct, submission, key safety, rehearsal).
+- Read references only when needed: `references/rubric-and-grader.md` (marks, grader questions, answer shapes), `references/domains.md` (A to D, Hard and Medium), `references/bolna-config.md` (every setting and default), `references/templates.md` (prompt, tool JSON, eval set, test log, README, one-pager, deck), `references/exam-day.md` (clock, conduct, submission, key safety, rehearsal). `references/worked-example-carefirst.md` is a finished paste-ready pack (prompt, five tool JSONs, settings, 12-row test log) for the practice problem: copy its shape for any case.
 - Scripts: `scripts/voice_metrics.py` (median, p95 latency and cost per call from your numbers), `scripts/scan_secrets.py` (run before every push).
 
 ## Ground rules (the owner's standing rules, applied here)

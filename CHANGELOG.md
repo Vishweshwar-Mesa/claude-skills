@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-22 (voice exam skill: Bolna docs facts and worked example)
+- mesa-voice-agent-exam: added Bolna custom-function facts checked against Bolna's docs (mandatory fields, pre-call webhook for the telecom handoff, context variables, fixed source IPs, troubleshooting) and a worked example, a finished paste-ready CareFirst pack (prompt, five tool JSONs, settings, 12-row test log).
+- Why: the owner asked to check how Bolna works and see the output on a sample case. How: read Bolna docs, generated the JSON by script and validated it, scanned for keys.
 ## 2026-12-22 (new skill: mesa-voice-agent-exam)
 - New skill for the Bolna voice-agent assessment (MRS 4, 23 Dec 2026) and any Bolna voice build: reads the assigned problem and domain pack, then produces the brief, 5 voice pre-build decisions, 9 checks, components map, Bolna build sheet, tool JSON with filler and failure lines, eval set and test log, latency and cost numbers, business note, submission pack and one Claude Code prompt. References: rubric and grader questions, domains A to D (Hard and Medium), Bolna settings and traps, templates, exam-day clock, conduct, key safety and a rehearsal mode. Scripts: voice_metrics.py (median, p95, cost per call) and scan_secrets.py (pre-push secret scan).
 - Build skill: thin VOICE AGENTS hook that routes voice builds to the new skill (shared: 9 checks and the swim-lane map).

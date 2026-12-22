@@ -59,3 +59,12 @@ Create agent (Agent Studio, three ways: from scratch, template, Auto Build) then
 - Paused or broken agent at grading time: 24 hours to fix else 0; retest is out of 80.
 - Wallet empty mid-exam: add credit before 10:00.
 - Bolna accounts from earlier expired (9 Dec note): use an account that has credit.
+
+## Custom function facts from Bolna's own docs (checked 22 Dec)
+- Function calling follows the OpenAI spec. The LLM reads `name` and `description`, decides when to call, extracts parameters from the conversation, Bolna sends the HTTP request, the response goes back to the LLM. The description drives triggering: add synonyms and exact caller phrases.
+- Mandatory fields: `name`, `description`, `key`, `method`. `key` is always `custom_task`. Names in `properties` and `param` must match exactly (case-sensitive). Mark only truly essential parameters as required.
+- Schema extras: `value.pre_call_webhook_url` and `value.pre_call_webhook_param` notify your system before the tool's main call runs (the Transfer Call tool has the same pre-call webhook, for example to send a transfer reason). For domain C, use this or a separate summary tool to POST the handoff summary BEFORE the transfer; confirm the endpoint in the pack.
+- Context variables such as {{agent_id}}, {call_sid}, {{from_number}}, {{to_number}} and any prompt variable can feed function parameters, so the agent never re-asks what it already knows (useful for the airline "never repeat the PNR" rule). Variable syntax differs between the deck ({{name}}) and one docs page ({name}): use what the Agent tab Variables panel shows and test it.
+- Bolna calls from three fixed source IPs, shared with other customers; if the API sits behind a firewall allow them and add a secret header (for example X-Api-Secret) that your server checks.
+- Troubleshooting: tool not firing means the description does not match caller phrasing (broaden it); API errors mean check URL, auth and headers; missing parameters mean a name mismatch; variables not substituted mean the variable is not defined in the prompt.
+- Test the API with curl first, then paste into Bolna.
