@@ -263,7 +263,7 @@ Failure lines live in the prompt section "Slow or failed tools". Filler lines ar
 Cases 1 to 8 are the class's eight; 9 to 12 are added to cover the "maybe", interruption, out-of-scope and language rules. If error replies come back empty in cases 4 to 6, add the header `"X-Mesa-Soft-Errors": "1"` to that tool (class tip; confirm the exam pack says the same).
 
 ## V6. Numbers to collect (use scripts/voice_metrics.py)
-After 10 test calls: per-turn latency from Call History Timeline, tool time from Execution logs, Cost per min from the agent header, average call length, resolution rate. Class example (not your data): Rs 4.50 per minute, 3 minutes, Rs 13.50 per call, 70% resolved gives Rs 19.30 per resolved call vs a Rs 45 human call.
+After 10 test calls: per-turn latency from Call History Timeline, tool time from Execution logs, Cost per min from the agent header, average call length, resolution rate. Class example (not your data): Rs 4.50 per minute, 3 minutes, Rs 13.50 per call, 70% resolved gives Rs 19.29 per resolved call vs a Rs 45 human call.
 
 ## Open items
 - Not in the case: your real latency, cost and resolution numbers (collect them in Bolna).

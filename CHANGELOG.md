@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-22 (voice exam skill: tested on two fresh cases, setup and repo scaffold)
+- mesa-voice-agent-exam: added SETUP MODE and setup-and-links.md (links, first-time Bolna walkthrough), scripts/scaffold_repo.py (creates the repo skeleton, scans for keys, commits, publishes a PUBLIC repo with `gh`), PRE-PACK MODE (case pasted, pack not released), tool-type rules, SAMPLE marking inside tool JSON, bilingual and Hindi rules, a self-contained nine-checks.md and a bundled draw_components_map.py with text wrap.
+- Why: two behavioural tests (telecom Hard, clinic Medium, no pack) found missing modes, guessed fields and owner-specific text. How: fresh agents followed the skill; every finding patched; secret scan clean. `--publish` and live Bolna runs are untested.
 ## 2026-12-22 (voice exam skill: Bolna docs facts and worked example)
 - mesa-voice-agent-exam: added Bolna custom-function facts checked against Bolna's docs (mandatory fields, pre-call webhook for the telecom handoff, context variables, fixed source IPs, troubleshooting) and a worked example, a finished paste-ready CareFirst pack (prompt, five tool JSONs, settings, 12-row test log).
 - Why: the owner asked to check how Bolna works and see the output on a sample case. How: read Bolna docs, generated the JSON by script and validated it, scanned for keys.

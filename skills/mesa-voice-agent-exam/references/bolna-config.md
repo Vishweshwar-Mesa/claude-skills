@@ -45,7 +45,7 @@ Create agent (Agent Studio, three ways: from scratch, template, Auto Build) then
 - Report median and p95 (worst). Reduce endpointing first, then test with real callers who pause.
 
 ## Cost facts (for the one-pager)
-- Example per minute (class example numbers): telephony 0.70, STT 0.60, LLM 0.40, TTS 1.20, platform 1.60 = Rs 4.50 per minute. A 3-minute call = Rs 13.50. At 70% resolved = Rs 19.30 per resolved call. Human call example Rs 45.
+- Example per minute (class example numbers): telephony 0.70, STT 0.60, LLM 0.40, TTS 1.20, platform 1.60 = Rs 4.50 per minute. A 3-minute call = Rs 13.50. At 70% resolved = Rs 19.29 per resolved call. Human call example Rs 45.
 - Your real number: Cost per min in the Bolna header times call length, then divide by the resolution rate. TTS and platform fee are often the largest parts.
 - Pricing models: per minute, per call, per outcome, platform plus usage.
 

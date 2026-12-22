@@ -29,7 +29,7 @@ Build window per the brief: 10:15 to 1:30 (3 h 15 min).
 ## Key safety (absolute)
 - Sandbox or class key: only inside Bolna tool fields. Repo and Drive copies use `Bearer <SANDBOX_KEY>`.
 - Bolna API key: paste ONLY in the submission form. Never GitHub, Drive, chat, README or screenshots.
-- Claude "does not type keys or passwords" in the live-demo model of the class: the owner pastes keys himself.
+- Claude "does not type keys or passwords" in the live-demo model of the class: the student pastes keys themselves.
 - Run `python3 scripts/scan_secrets.py <repo-dir>` before every commit and push; fix any hit, and rotate any key that reached GitHub or chat.
 - `.gitignore` contains `.env`; `.env.example` has placeholders only.
 - The Claude history link is shared with the grader: do not paste keys into that chat either. If a key slips into it, tell the grader's team and rotate.
