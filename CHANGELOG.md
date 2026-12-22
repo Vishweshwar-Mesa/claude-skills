@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-22 (voice exam skill: GitHub or Drive submission routes)
+- mesa-voice-agent-exam: SUBMISSION ROUTE replaces the GitHub-only section: web-upload GitHub (default, no tools), Claude Code script (optional), or a Drive folder for non-technical students, as the MRS 4 brief allows. The Claude Code prompt (V8) is now optional.
+- Why: the owner pointed out the brief offers a Drive folder and Claude Code is not compulsory. How: read the brief wording, rewrote the section and V8.
 ## 2026-12-22 (voice exam skill: GUIDE MODE and data placement)
 - mesa-voice-agent-exam: GUIDE MODE plus references/screen-guide.md (per Bolna tab: do, check, common mistake) and DATA PLACEMENT (prompt vs knowledge base vs Sandbox API vs eval-only vs historical data).
 - Why: the owner asked for screen-by-screen help and for where case data goes. How: derived from bolna-config.md; untested against live Bolna screens.

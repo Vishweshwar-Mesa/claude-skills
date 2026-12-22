@@ -28,7 +28,7 @@ Use when someone says "set up", "get ready", "what do I need" or runs the skill 
 
 ## Telegram and GitHub
 - Telegram: install, log in, open the Mesa bot, send `/start <student_code>` once. The notify test will not work without it.
-- GitHub: sign in. In the exam: commit often; repo public; no keys. The skill's scaffold script (scripts/scaffold_repo.py) creates the repo skeleton and, if `gh` is signed in, publishes it.
+- GitHub: sign in. In the exam: commit often; repo public; no keys. See SUBMISSION ROUTE in SKILL.md: web upload, Claude Code script, or a Drive folder (the brief allows a Drive folder for non-technical students).
 
 ## Exam-morning setup (10 minutes before 10:00)
 Laptop charged, headphones, wallet credit, Bolna logged in, GitHub logged in, Telegram `/start` done, one Claude chat opened for the whole exam, every other app and messaging window closed, a private browser window ready for the final link test.
