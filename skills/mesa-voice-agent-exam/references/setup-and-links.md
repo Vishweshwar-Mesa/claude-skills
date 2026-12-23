@@ -32,3 +32,11 @@ Use when someone says "set up", "get ready", "what do I need" or runs the skill 
 
 ## Exam-morning setup (10 minutes before 10:00)
 Laptop charged, headphones, wallet credit, Bolna logged in, GitHub logged in, Telegram `/start` done, one Claude chat opened for the whole exam, every other app and messaging window closed, a private browser window ready for the final link test.
+
+
+## Bolna API key (needed for the submission form, not for testing)
+1. In the Bolna dashboard open Developers (platform.bolna.ai/developers), tab API Keys.
+2. Click "Create a new API Key", give it a name such as `mrs4-exam`, and copy the key when it is shown.
+3. Keep it in the submission form only. Never paste it in GitHub, Drive, a chat, the README or a screenshot. If it leaks, delete it on the same page and create a new one.
+4. This is a different key from the sandbox or class key in the exam pack. That one goes only inside the Bolna tool's authorization field as `Bearer <key>`.
+Seen live on 23 Dec 2026: the page lists key identifier, created date, last accessed and expiry, with a Create button. Button names can change; if it looks different, look for API Keys under Developers.

@@ -21,7 +21,7 @@ README.md (prompt, tool JSON with the key replaced by `Bearer <SANDBOX_KEY>`, ar
 |---|---|---|---|
 | Use case | The domain, level and one line (say "design document, no code" for D-Hard) | V0 | Matches the case |
 | Bolna agent ID | The agent's ID | Shown for the agent in Bolna; with the connector, `list_agents` returns it | Matches the agent you tested |
-| BOLNA API KEY | Your Bolna API key | Your Bolna account | Paste it ONLY here; never in GitHub, Drive, chat or screenshots |
+| BOLNA API KEY | Your Bolna API key | Bolna dashboard, Developers, API Keys, "Create a new API Key" (page: platform.bolna.ai/developers; seen live 23 Dec) | Create it before the exam so it is ready. Paste it ONLY in this form; never in GitHub, Drive, chat, screenshots or the README. Testing in Bolna (chat, web call, get a call) does not need it |
 | Call link | A web-call link or a test phone link the grader can open | Bolna Test tab, Web Call (or your test number) | Opens in a private window and the agent answers |
 | Pitch deck | Link to the deck | A (1) | Opens without login |
 | Eval set | The eval set | A (2) | Same file as in the repo |

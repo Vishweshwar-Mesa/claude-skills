@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-23 (voice exam skill: how to create the Bolna API key)
+- mesa-voice-agent-exam: added steps to create the Bolna API key (Developers, API Keys) and a walk step before the submission form; checklist row now says where it comes from and that testing does not need it.
+- Why: the skill said "from your Bolna account" with no steps. How: page checked live in the Bolna dashboard; static audit passes.
 ## 2026-12-23 (voice exam doc page matches the skill)
 - Doc page: replaced "Edit the owner block" with the first-run questions and added the rubric scorecard step. Why: the page contradicted the skill. How: spec edit and re-render.
 ## 2026-12-23 (voice exam skill: student profile asked on first run)
